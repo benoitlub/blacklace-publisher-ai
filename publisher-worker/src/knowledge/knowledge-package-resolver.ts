@@ -158,6 +158,9 @@ function rankItems(items: BlacklaceKnowledgeItem[], slug: string): BlacklaceKnow
 
   if (ranked.length === 0) return [];
 
+  // A product's own page outranks broad dossiers that merely mention it.
+  const exact = ranked.filter(({item}) => aliasesFor(slug).includes(normalizedText(item.title)));
+  if (exact.length) return exact.slice(0, 5).map(({item}) => item);
   const bestScore = ranked[0].score;
   const minimumScore = bestScore >= 20 ? Math.max(12, bestScore * 0.55) : bestScore;
 
@@ -167,17 +170,31 @@ function rankItems(items: BlacklaceKnowledgeItem[], slug: string): BlacklaceKnow
     .map(({ item }) => item);
 }
 
-function buildPrompt(slug: string, items: BlacklaceKnowledgeItem[]): string {
+// Reserve space in the provider's 16 KB input budget for the mission.
+// Keep source excerpts, never invent summaries or silently enlarge the limit.
+export function knowledgeExcerpt(text: string, maxBytes: number): string {
+  if (new TextEncoder().encode(text).byteLength <= maxBytes) return text;
+  let bytes = 0, excerpt = "";
+  for (const char of text) {
+    bytes += new TextEncoder().encode(char).byteLength;
+    if (bytes > maxBytes) break;
+    excerpt += char;
+  }
+  const boundary = excerpt.lastIndexOf("\n");
+  return (boundary > excerpt.length / 2 ? excerpt.slice(0, boundary) : excerpt).trimEnd();
+}
+
+export function buildPrompt(slug: string, items: BlacklaceKnowledgeItem[]): string {
   return [
     "KNOWLEDGE PACKAGE PUBLISHER VÉRIFIÉ — SOURCE DE VÉRITÉ FERMÉE",
     `Parcelle / produit : ${slug}`,
     "PÉRIMÈTRE STRICT : les seules connaissances autorisées sont les sources explicitement vérifiées ci-dessous.",
     "Ignore toute connaissance mémorisée, digérée ou provenant d'une autre parcelle, même si elle appartient au même écosystème Blacklace.",
-    ...items.map((item, index) => [
-      `SOURCE VÉRIFIÉE ${index + 1}: ${item.title}`,
-      `Univers: ${item.universe}`,
-      item.tags.length ? `Tags: ${item.tags.join(" | ")}` : "",
-      item.content,
+    ...items.slice(0, 5).map((item, index) => [
+      `SOURCE VÉRIFIÉE ${index + 1}: ${knowledgeExcerpt(item.title, 200)}`,
+      `Univers: ${knowledgeExcerpt(item.universe, 100)}`,
+
+      knowledgeExcerpt(item.content, Math.floor(6500 / Math.min(items.length, 5))),
     ].filter(Boolean).join("\n")),
     "Utilise uniquement les faits explicitement présents dans ces sources ou fournis dans la mission.",
     "N'ajoute aucune relation transmedia ou inter-univers qui ne soit pas explicitement écrite dans ces sources.",
@@ -246,7 +263,6 @@ export async function resolveKnowledgePackage(
   candidates: unknown[],
 ): Promise<ResolvedKnowledgePackage> {
   const slug = canonicalSlug(candidates);
-  const diagnostics = await fetchBlacklaceKnowledgeWithDiagnostics(env);
   const committed = await fetchCommittedKnowledgePack(slug);
   const committedItems = committed.items;
   if (committedItems.length > 0) {
@@ -263,6 +279,7 @@ export async function resolveKnowledgePackage(
     }
   }
 
+  const diagnostics = await fetchBlacklaceKnowledgeWithDiagnostics(env);
   let pool = diagnostics.items.filter((item) => !item.isMock);
   let items = rankItems(pool, slug);
   const discovered = new Map<string, BlacklaceKnowledgeItem>();
