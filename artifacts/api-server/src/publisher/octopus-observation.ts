@@ -1,4 +1,4 @@
-const DEFAULT_OCTOPUS_URL = "https://octopus-engine.onrender.com";
+import { octopusEndpoint } from "../config/endpoints";
 
 export interface PublisherObservationInput {
   id?: string;
@@ -121,7 +121,7 @@ export async function observeWithOctopus(input: PublisherObservationInput): Prom
   publisher: PublisherKnowledgeTranslation;
   octopus: OctopusMissionResponse;
 }> {
-  const octopusUrl = (process.env.OCTOPUS_ENGINE_URL?.trim() || DEFAULT_OCTOPUS_URL).replace(/\/$/, "");
+  const octopusUrl = octopusEndpoint();
   const observationId = input.id?.trim() || `publisher-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const operationId = `publisher-observation-${observationId}`;
   const controller = new AbortController();

@@ -1,3 +1,4 @@
+import { publicationVeto } from "./publication-veto";
 import { officialMediaBySeed } from "./official-media";
 
 /**
@@ -83,7 +84,7 @@ export function buildBufferBookQueueMutation(input: { postId: string; text: stri
 }
 
 export type BufferReservation = { fingerprint: string; status: string; post_id: string | null };
-export type BufferBookPackage = { harvestId: string; text: string; mediaUrl: string; channelId: string; publish: boolean; dryRun: boolean };
+export type BufferBookPackage = { humanVeto?: boolean; approval?: {status:string}; authorizationPolicy?: {externalAction:string}; harvestId: string; text: string; mediaUrl: string; channelId: string; publish: boolean; dryRun: boolean };
 export type BufferBookDependencies = {
   request: (query: string) => Promise<Record<string, any>>;
   load: () => Promise<BufferReservation[]>;
@@ -99,6 +100,7 @@ export class BufferTransportError extends Error {
 /** No automatic mutation retry: a lost create/edit response stays reserved. */
 export async function executeBufferBookPost(input: BufferBookPackage, deps: BufferBookDependencies) {
   const base = { provider: "buffer", harvestId: input.harvestId, scheduled: false, published: false, draftCreated: false, publishingEnabled: false, retryAllowed: false };
+  if (publicationVeto(input as unknown as Record<string,unknown>)) return {...base,status:"blocked",stage:"authorization",reason:"HUMAN_PUBLICATION_VETO"};
   let stage = "channel";
   let knownPostId: string | null = null;
   try {

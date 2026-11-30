@@ -1,3 +1,4 @@
+import { publisherEndpoint } from "../config/endpoints";
 import { forwardComposioMission } from "./composio-forward";
 import { STUDIO_CAPABILITIES, executeStudioMission } from "./studio/engine";
 import { forwardMetricoolPublication } from "./metricool-forward";
@@ -25,6 +26,7 @@ export const PUBLISHER_ADAPTER_CAPABILITIES = [
 export type PublisherAdapterCapability = (typeof PUBLISHER_ADAPTER_CAPABILITIES)[number];
 
 export interface OctopusAdapterMission {
+  authorizationPolicy?: {externalAction?: "allowed"|"requires-human-approval"};
   operationId: string;
   title: string;
   objective: string;
@@ -299,8 +301,8 @@ export async function executePublisherAdapter(envelope: OctopusAdapterEnvelope) 
       return { operationId: envelope.mission.operationId, status: "needs-input" as const,
         summary: "Décision et autorisation social.publish explicites requises.", output: { scheduled: false, executable: false, authorizationRequired: true } };
     }
-    const output = await forwardMetricoolPublication(request as Record<string, unknown>, {
-      workerUrl: process.env.PUBLISHER_URL || process.env.PUBLISHER_WORKER_URL || "https://blacklace-publisher-worker.benoitlubert.workers.dev",
+    const output = await forwardMetricoolPublication({...request as Record<string, unknown>, authorizationPolicy:envelope.mission.authorizationPolicy?.externalAction === "requires-human-approval" ? envelope.mission.authorizationPolicy : (request as Record<string,unknown>).authorizationPolicy}, {
+      workerUrl: publisherEndpoint(),
       token: process.env.METRICOOL_EXECUTION_TOKEN,
       bufferToken: process.env.BUFFER_DRAFT_WRITE_TOKEN,
     });

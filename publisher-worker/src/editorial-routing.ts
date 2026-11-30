@@ -1,3 +1,4 @@
+import { catalogBook } from "./book-catalog";
 /** Editorial destination selection, separate from transport availability.
  * Never use a games account as fallback for a book campaign.
  */
@@ -6,6 +7,7 @@ export function classifyEditorialTopic(input: {seedId?: string | null; title?: s
   const seed = String(input.seedId ?? "").toLowerCase();
   const title = String(input.title ?? "").toLowerCase();
   const text = String(input.text ?? "").toLowerCase();
+  if (catalogBook(seed) || catalogBook(title)) return "book";
   if (/terra|neverland|feulette|vacances.interdites|kiff.et.molla|gerard.et.gerard|roman|livre|book/.test(seed+" "+title)) return "book";
   if (/420.dice|feuch.dice|pro.hibited|ghost.frame|silent.link|jeu|game/.test(seed+" "+title)) return "game";
   if (/blacklace|aloisia|feuch.island|f[eé]e.belette/.test(seed+" "+title)) return "world";

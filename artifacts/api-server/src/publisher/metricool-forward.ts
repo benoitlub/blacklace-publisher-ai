@@ -21,6 +21,9 @@ export async function forwardMetricoolPublication(
   options: { workerUrl: string; token?: string; bufferToken?: string; fetchImpl?: typeof fetch; getToken?: () => Promise<string|null> },
 ): Promise<Record<string, unknown>> {
   const dryRun = publication.dryRun !== false;
+  const policy=publication.authorizationPolicy as {externalAction?:string}|undefined;
+  if(publication.humanVeto===true || (publication.approval as {status?:string}|undefined)?.status==='rejected' || (!dryRun && policy?.externalAction==='requires-human-approval'))
+    return {status:'blocked',stage:'authorization',reason:'HUMAN_PUBLICATION_VETO',scheduled:false,published:false};
   const transport = publication.transport ?? "metricool";
   if (transport !== "metricool" && transport !== "buffer") return { status: "rejected", stage: "destination", reason: "UNKNOWN_TRANSPORT", scheduled: false };
   let token = transport === "buffer" ? options.bufferToken : options.token;

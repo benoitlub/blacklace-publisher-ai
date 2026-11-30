@@ -1,3 +1,4 @@
+import { composioCallback } from "../config/endpoints";
 import type { Request, Response } from "express";
 import { Router } from "express";
 import {
@@ -20,13 +21,7 @@ function normalizeToolkit(value: unknown): string {
     .replace(/[^a-z0-9]+/g, "");
 }
 
-function callbackUrl(): string {
-  return (
-    process.env.COMPOSIO_CALLBACK_URL?.trim() ||
-    process.env.PUBLISHER_FRONTEND_URL?.trim() ||
-    "https://blacklace-publisher-web.onrender.com/"
-  );
-}
+const callbackUrl = composioCallback;
 
 function safeError(error: unknown): string {
   const message = error instanceof Error ? error.message : "Erreur inconnue";

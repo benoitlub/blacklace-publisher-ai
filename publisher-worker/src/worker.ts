@@ -1,3 +1,5 @@
+import { publicationVeto } from "./publication-veto";
+import { bookCatalog, catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
 import { generateGeminiText } from "./gemini-text";
 import { searchPublicWeb, fetchPublicPage } from "./public-web-discovery";
 import { generateCloudflareText, type TextAiBinding, type TextRequest } from "./cloudflare-text";
@@ -131,6 +133,15 @@ async function mistralApiKey(env: Env): Promise<string> {
 
 const app = new Hono<{ Bindings: Env }>();
 app.use("*", cors());
+// Every legacy social mutation route shares the explicit human veto boundary.
+app.use('/api/social/*', async (c, next) => {
+  if (c.req.method === 'POST') {
+    const body = await c.req.raw.clone().json().catch(() => ({}));
+    if (body && typeof body === 'object' && !Array.isArray(body) && publicationVeto(body as Record<string,unknown>))
+      return c.json({status:'blocked',reason:'HUMAN_PUBLICATION_VETO',scheduled:false,published:false},409);
+  }
+  await next();
+});
 app.route("/api/metaverse", metaverse);
 
 // Explicitly authenticated, opt-in Notion writing. It only creates research-only
@@ -1840,6 +1851,7 @@ async function metricoolAuthenticated(env: Env, authorization: string | undefine
 }
 
 async function finalizeSocialPublication(env: Env, input: Record<string, unknown>, authorization?: string) {
+  if (publicationVeto(input)) return {status:"blocked",stage:"authorization",reason:"HUMAN_PUBLICATION_VETO",scheduled:false,published:false};
   const transport = input.transport ?? "metricool"; // Existing Metricool missions remain compatible.
   if (transport === "metricool") return finalizeMetricoolPublication(env, input, await metricoolAuthenticated(env, authorization));
   const base = { provider: "buffer", scheduled: false, published: false, retryAllowed: false };
@@ -2304,12 +2316,13 @@ app.post("/api/social/transports/buffer/book-preflight", async (c) => {
   const configured = await resolveSecret(c.env.BUFFER_BOOK_CHANNEL_ID);
   const targetValid = !configured || configured === channelId;
   const keyConfigured = Boolean(await resolveSecret(c.env.BUFFER_API_KEY));
-  const ready = topic === "book" && targetValid && keyConfigured && Boolean(text.trim());
+  const catalogueIssues = bookIssues(catalogBook(seedId), "instagram", text);
+  const ready = topic === "book" && targetValid && keyConfigured && Boolean(text.trim()) && catalogueIssues.length === 0;
   return c.json({
     contract: "publisher-buffer-book-preflight-v1",
     status: ready ? "ready-for-controlled-test" : "blocked",
     topic, destination, channelId: targetValid ? channelId : null,
-    keyConfigured, textPresent: Boolean(text.trim()),
+    keyConfigured, textPresent: Boolean(text.trim()), catalogueIssues, connectionVerified:false,
     reason: !targetValid ? "channel-configuration-mismatch" : !keyConfigured ? "missing-buffer-key" : topic !== "book" ? "not-book-content" : !text.trim() ? "empty-copy" : null,
     publishingEnabled: false,
   });
@@ -2700,6 +2713,7 @@ app.post("/api/social/transports/buffer/book-draft", async (c) => {
   if (!secret || bearer !== "Bearer " + secret) return c.json({status:"unauthorized",draftCreated:false},401);
   const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   if (!body) return c.json({status:"invalid",draftCreated:false},400);
+  if (publicationVeto(body)) return c.json({status:"blocked",reason:"HUMAN_PUBLICATION_VETO",scheduled:false,published:false},409);
   const seedId = typeof body.seedId === "string" ? body.seedId.slice(0,150) : "";
   const title = typeof body.title === "string" ? body.title.slice(0,300) : "";
   const text = typeof body.text === "string" ? body.text.slice(0,5000) : "";
@@ -2710,8 +2724,10 @@ app.post("/api/social/transports/buffer/book-draft", async (c) => {
   if (!harvestId || !text.trim() || !/^https:\/\//.test(mediaUrl) || classifyEditorialTopic({seedId,title,text}) !== "book") {
     return c.json({status:"rejected",draftCreated:false,reason:"invalid-book-package"},422);
   }
-  const officialMedia = officialMediaBySeed[seedId.toLowerCase()];
-  if (!officialMedia || mediaUrl !== officialMedia) return c.json({status:"rejected",draftCreated:false,reason:"unverified-official-media"},422);
+  const issues = bookIssues(catalogBook(seedId), "instagram", text, mediaUrl);
+  if (issues.length) return c.json({status:"rejected",scheduled:false,published:false,reason:"BOOK_CATALOG_VALIDATION_FAILED",issues},422);
+  const reviewedBook = catalogBook(seedId);
+  if (!reviewedBook || !approvedBookMedia(reviewedBook).includes(mediaUrl)) return c.json({status:"rejected",draftCreated:false,reason:"unverified-official-media"},422);
   const configuredChannel = await resolveSecret(c.env.BUFFER_BOOK_CHANNEL_ID);
   const channelId = "6ac8c8226a5c39ccb65fdbf6";
   if (configuredChannel && configuredChannel !== channelId) return c.json({status:"blocked",draftCreated:false,reason:"channel-mismatch"},409);
@@ -2991,26 +3007,17 @@ app.post("/api/social/transports/buffer/preview", async (c) => {
 });
 
 app.get("/api/social/books/catalog", (c) => {
-  const references = bookDestinationsCatalog.references.map((entry) => {
-    const key = String(entry.seedId ?? "").trim().toLowerCase();
-    const mediaUrl = key ? officialMediaBySeed[key] ?? null : null;
-    return {
-      title: entry.title,
-      asin: entry.asin,
-      destination: entry.url,
-      destinationVerified: entry.verifiedMapping,
-      mediaUrl,
-      mediaReady: Boolean(mediaUrl),
-      readiness: mediaUrl && entry.verifiedMapping ? "ready-for-editorial-review" : "awaiting-official-cover",
-    };
-  });
-  return c.json({
-    contract: "publisher-books-catalog-v1",
-    status: "read-only",
-    count: references.length,
-    readyWithOfficialMedia: references.filter((entry) => entry.mediaReady).length,
-    references,
-  });
+  const references = bookCatalog.references.map(book => ({title:book.title,asin:book.asin,destination:book.url,
+    seedId:book.seedId,destinationVerified:book.verifiedMapping,mediaUrl:officialMediaBySeed[book.seedId] ?? null,
+    mediaReady:Boolean(officialMediaBySeed[book.seedId]),readiness:bookIssues(book).length ? "blocked" : "ready-for-editorial-review",issues:bookIssues(book)}));
+  return c.json({contract:"publisher-books-catalog-v1",status:"read-only",count:references.length,
+    readyWithOfficialMedia:references.filter(book=>book.readiness === "ready-for-editorial-review").length,
+    references,catalogue:bookCatalog,publishingEnabled:false});
+});
+app.get("/api/social/books/catalog/:seedId", async c => {
+  const book=catalogBook(c.req.param("seedId"));
+  if (!book) return c.json({status:"not-found",publishingEnabled:false},404);
+  return c.json({...await readPublisherBook(book,await resolveSecret(c.env.NOTION_API_KEY)),publishingEnabled:false});
 });
 
 /** Pure, testable editorial filter; IDs and seeds are independent exclusions. */
@@ -3037,6 +3044,7 @@ app.get("/api/social/bridge/next", async (c) => {
     const privateParcelIds = new Set(["project-yael-prospection"]);
     const excludedHarvestIds = new Set(String(c.req.query("excludeHarvestIds") ?? "").split(",").map((id) => id.trim()).filter(Boolean));
     const excludedSeedIds = new Set(String(c.req.query("excludeSeedIds") ?? "").split(",").map((id) => id.trim()).filter(Boolean));
+    const blockedBooks: Array<{harvestId:string;seedId:string;issues:string[]}> = [];
     const candidates = rows
       .filter((row) => isHarvestAllowedForSocialSelection(row, excludedHarvestIds, excludedSeedIds))
       .map((row) => ({ row, editorial: classifyHarvestForSocial(row), copy: extractSocialCopy(row.content) }))
@@ -3047,6 +3055,13 @@ app.get("/api/social/bridge/next", async (c) => {
         copy.text.length > 0 &&
         !excludedCopy.has(copy.text)
       )
+      .filter(({row,copy}) => {
+        if(classifyEditorialTopic({seedId:row.seed_id,title:row.title,text:copy.text}) !== "book") return true;
+        const book=catalogBook(String(row.seed_id??'')) ?? catalogBook(row.title);
+        const issues=bookIssues(book);
+        if(issues.length)blockedBooks.push({harvestId:row.id,seedId:String(row.seed_id??''),issues});
+        return issues.length===0;
+      })
       .sort((a, b) => b.editorial.score - a.editorial.score || String(b.row.created_at ?? "").localeCompare(String(a.row.created_at ?? "")));
 
     // An editorial decision may pin an eligible harvest by ID.
@@ -3057,7 +3072,7 @@ app.get("/api/social/bridge/next", async (c) => {
       : candidates[0];
     if (!selected) {
       return c.json({
-        status: "empty",
+        status: "empty", blockedBooks,
         contract: "gerard-metricool-bridge-next-v1",
         reason: excludedCopy.size ? "no-new-eligible-copy" : "no-eligible-harvest",
         guardrails: { draft: true, autoPublish: false, ...metricoolPublicationGuardrails() },
@@ -3110,9 +3125,12 @@ app.get("/api/social/bridge/next", async (c) => {
         guardrails: { draft: true, autoPublish: false, action: "do-not-schedule" },
       });
     }
-    const catalogDestination = catalogMatch?.url;
+    const identifiedBook = catalogMatch ?? catalogBook(String(selected.row.seed_id??'')) ?? catalogBook(selected.row.title);
+    if(classifyEditorialTopic({seedId:selected.row.seed_id,title:selected.row.title,text:selected.copy.text}) === "book" && !identifiedBook)
+      return c.json({status:"blocked",reason:"BOOK_NOT_IN_CATALOG",harvestId:selected.row.id,publishingEnabled:false});
+    const catalogDestination = identifiedBook?.verifiedMapping ? identifiedBook.url : undefined;
     const officialDestination = catalogDestination ?? mediaKeys.map((key) => officialDestinationBySeed[key]).find(Boolean);
-    const isBookPromotion = Boolean(catalogMatch) || mediaKeys.some((key) => key === "terra" || key.includes("book") || key.includes("livre"));
+    const isBookPromotion = Boolean(identifiedBook) || mediaKeys.some((key) => key === "terra" || key.includes("book") || key.includes("livre"));
     if (isBookPromotion && !officialDestination) {
       return c.json({
         status: "blocked", contract: "gerard-metricool-bridge-next-v1",
@@ -3127,8 +3145,8 @@ app.get("/api/social/bridge/next", async (c) => {
       : selected.copy;
     // Once a book is identified, use artwork registered for that exact book only.
     // Never fall back to another project's cover through a broad parcel/seed.
-    const officialUrl = catalogMatch
-      ? (catalogMatch.seedId ? officialMediaBySeed[catalogMatch.seedId.toLowerCase()] : undefined)
+    const officialUrl = identifiedBook
+      ? approvedBookMedia(identifiedBook)[0]
       : mediaKeys.map((key) => officialMediaBySeed[key]).find(Boolean);
     // Official covers are preferred, not mandatory for creative experiments.
     if (officialUrl) {

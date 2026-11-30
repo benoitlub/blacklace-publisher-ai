@@ -36,6 +36,7 @@ vi.mock("../services/composio", () => ({
 }));
 
 async function makeApp() {
+  process.env.COMPOSIO_CALLBACK_URL = "https://blacklace-publisher.example/return";
   const { default: router } = await import("../routes/production-connections");
   const app = express();
   app.use(express.json());

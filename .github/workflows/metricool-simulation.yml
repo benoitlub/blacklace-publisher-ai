@@ -8,6 +8,7 @@ on:
       - "artifacts/api-server/src/routes/octopus-adapter.ts"
       - "scripts/gerard-metricool-e2e.test.mts"
       - "scripts/gerard-buffer-e2e.test.mts"
+      - "scripts/operation-lecteurs-e2e.test.mts"
       - ".github/workflows/metricool-simulation.yml"
 
 permissions:
@@ -18,6 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout reviewed Octopus policy
+        uses: actions/checkout@v4
+        with:
+          repository: benoitlub/octopus-engine
+          ref: 4a12665bca39815f27d733381a4d8a2e1ae82c8c
+          path: _test/lecteurs-octopus
+          persist-credentials: false
+      - name: Checkout reviewed Gerard book client
+        uses: actions/checkout@v4
+        with:
+          repository: benoitlub/poulpe-fiction
+          ref: fe2465162b72ce12fc59c7428abcedf2469ea57b
+          path: _test/lecteurs-poulpe
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -25,5 +40,22 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
       - run: npm ci --no-audit --no-fund
         working-directory: publisher-worker
+      - run: npm ci --no-audit --no-fund
+        working-directory: _test/lecteurs-octopus
+      - run: npm run build
+        working-directory: _test/lecteurs-octopus
       - name: Exercise existing Octopus and both Publisher adapters offline
+        env:
+          GERARD_CLIENT_PATH: ${{ github.workspace }}/_test/lecteurs-poulpe/scripts/gerard-metricool-publication.mjs
         run: pnpm --filter @workspace/scripts exec tsx --test ./gerard-metricool-e2e.test.mts ./gerard-buffer-e2e.test.mts
+      - name: Exercise reviewed catalogue to Buffer preview with zero publication mutations
+        env:
+          OCTOPUS_APP_PATH: ${{ github.workspace }}/_test/lecteurs-octopus/dist/app.js
+          GERARD_BOOK_CLIENT_PATH: ${{ github.workspace }}/_test/lecteurs-poulpe/scripts/gerard-metricool-publication.mjs
+          LECTEURS_PROOF_PATH: /tmp/operation-lecteurs-proof.json
+        run: pnpm --filter @workspace/scripts exec tsx --test ./operation-lecteurs-e2e.test.mts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operation-lecteurs-dryrun-proof
+          path: /tmp/operation-lecteurs-proof.json
+          if-no-files-found: error
