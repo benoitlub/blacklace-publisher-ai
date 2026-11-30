@@ -271,7 +271,8 @@
       "seedId": "kif-et-molla",
       "title": "Les enquêtes approximatives de Kif & Molla",
       "aliases": [
-        "les-enquêtes-approximatives-de-kif-&-molla"
+        "les-enquêtes-approximatives-de-kif-&-molla",
+        "kiff-et-molla"
       ],
       "asin": "B0H69ZMTK9",
       "url": "https://www.amazon.fr/dp/B0H69ZMTK9",
@@ -283,16 +284,17 @@
         "allowPromotion": true
       },
       "availability": {
-        "status": "in-revision",
+        "status": "available",
         "source": "author-notion",
         "independentlyVerified": false
       },
       "source": {
         "url": "https://app.notion.com/p/3873911972538163a692f6967947c747",
         "pageId": "3873911972538163a692f6967947c747",
-        "lastEditedAt": "2026-10-27T11:32:52.189Z",
+        "lastEditedAt": "2026-11-30T22:31:38.887Z",
         "checkedAt": "2026-11-30",
-        "reader": "chatgpt-notion-connector"
+        "reader": "chatgpt-notion-connector",
+        "decision": "Author instruction: available and promotion allowed, 2026-11-30; saved in Notion."
       },
       "fallbacks": [
         {
@@ -318,7 +320,7 @@
           "url": "https://www.amazon.fr/dp/B0HCDXP266",
           "source": "previous-publisher-catalogue",
           "verifiedForCurrentCampaign": false,
-          "note": "Previous paperback mapping retained for reconciliation; current Notion link is the Kindle edition. Work is in revision."
+          "note": "Previous paperback mapping retained for reconciliation; current Notion link is the Kindle edition."
         }
       ]
     },
@@ -386,7 +388,7 @@
       "editorialAngle": "Roman d’aventure publié par Benoît Lubert.",
       "editorial": {
         "approved": true,
-        "allowPromotion": false
+        "allowPromotion": true
       },
       "availability": {
         "status": "available",
@@ -396,9 +398,10 @@
       "source": {
         "url": "https://app.notion.com/p/41139119725381e29df2efec1037012b",
         "pageId": "41139119725381e29df2efec1037012b",
-        "lastEditedAt": "2026-11-07T11:26:13.340Z",
+        "lastEditedAt": "2026-11-30T22:31:33.754Z",
         "checkedAt": "2026-11-30",
-        "reader": "chatgpt-notion-connector"
+        "reader": "chatgpt-notion-connector",
+        "decision": "Author instruction: available and promotion allowed, 2026-11-30; saved in Notion."
       },
       "fallbacks": [
         {
@@ -407,7 +410,7 @@
           "approved": true
         }
       ],
-      "destinationNote": "Historical author mapping; current Notion page has no confirmed ASIN and promotion is disabled.",
+      "destinationNote": "Historical author mapping; current Notion page has no confirmed ASIN. Promotion authorized by author on 2026-11-30; destination remains unverified.",
       "inScope": true,
       "media": {
         "cover": null,

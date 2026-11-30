@@ -6,7 +6,7 @@ Cette modification prépare les campagnes littéraires à partir de données éd
 
 `publisher-worker/src/book-destinations-catalog.json` contient huit ouvrages et une neuvième référence hors campagne (La crotte de nez magique). Chaque fiche conserve son identifiant, ses alias, sa source Notion datée, ses textes approuvés, sa destination, son état de disponibilité et ses médias autorisés. `verifiedMapping` établit la correspondance déclarée par l'auteur entre livre et destination ; `availability.independentlyVerified` distingue la vérification commerciale indépendante, non acquise pendant cet audit.
 
-TERRA et Gérard & Gérard disposent de couvertures officielles réellement téléchargées. Les six autres livres restent soumis à leurs données manquantes : aucune couverture n'est inventée. Kif & Molla est en révision ; Les Vacances Interdites est explicitement exclu de la promotion par l'auteur. La crotte de nez magique reste hors périmètre, malgré un ancien statut « Disponible » dans Notion.
+TERRA et Gérard & Gérard disposent de couvertures officielles réellement téléchargées. Les six autres livres restent soumis à leurs données manquantes : aucune couverture n'est inventée. Sur instruction de l’auteur du 30 novembre, Kif & Molla et Les Vacances Interdites sont désormais disponibles et autorisés à la promotion dans Notion et dans les deux copies du catalogue. Leurs médias et la destination des Vacances Interdites restent à confirmer indépendamment. La crotte de nez magique reste hors périmètre, malgré un ancien statut « Disponible » dans Notion.
 
 Ajouter un livre ne demande plus de modifier la liste de deux titres dans le code : renseigner une fiche complète, revue par l'auteur, dans le catalogue. Le catalogue exposé par Publisher est relu par Gérard ; sa copie validée locale reste disponible en secours. Les modifications de données et de textes sont soumises à revue, jamais approuvées par une simple réponse HTTP 200.
 
@@ -33,7 +33,7 @@ Le veto humain est conservé dans les enveloppes Gérard/Octopus/Publisher et v�
 
 Les anciens défauts Render de l'API sont remplacés par les URLs Cloudflare déjà utilisées. Les surcharges de déploiement et le développement local restent possibles. Le callback Composio exige `COMPOSIO_CALLBACK_URL` ou `PUBLISHER_FRONTEND_URL` explicitement configuré en HTTPS ; aucune URL OAuth n'a été inventée et aucune connexion de compte n'a été changée.
 
-Le PDF de Claude et ses deux fichiers patch ne sont pas disponibles. La branche distante `chore/remove-render-dependencies` supprime uniquement `render.yaml` ; elle ne contient pas la centralisation des endpoints. Les corrections de cette PR sont reconstruites à partir du code inspecté et ne sont pas présentées comme l'application de ces patchs.
+Le rapport de Claude (PDF et Markdown) et ses deux patchs ont été reçus puis lus après l’ouverture des PR. La centralisation et les suppressions Render recouvrent les corrections déjà présentes ; leurs contextes empêchent une application intégrale automatique. Les compléments vérifiés ont été intégrés : priorité existante de `PUBLISHER_URL`, refus HTTP 503 explicite d’un callback absent ou invalide avant toute initiation Composio, et mise à jour du contrat de déploiement Poulpe directement depuis le patch. La comparaison et les empreintes des fichiers reçus figurent dans le rapport central ; aucun `git am` intégral n’est revendiqué.
 
 ## Reproduction hors ligne
 
@@ -54,4 +54,4 @@ pnpm --filter @workspace/scripts exec tsx --test \
 
 Les appels externes, les réponses SQL, Notion, Composio, Metricool et Buffer sont tous simulés dans ces scénarios ; toute destination réseau inattendue fait échouer le test. Le nouveau scénario importe les trois implémentations réelles et exige zéro mutation de publication, zéro appel payant et un veto opérationnel. Les anciennes simulations Buffer et Metricool vérifient aussi la conservation des circuits de jeux et du dédoublonnage.
 
-Résultats locaux : API 105/105 ; Worker 185 réussis, 1 ignoré préexistant (186 au total) ; scénarios entre dépôts 4/4 ; vérifications TypeScript séparées. Voir le rapport central dans la PR Poulpe Fiction pour les preuves réelles, les blocages et les trois brouillons.
+Résultats locaux : API 106/106 ; Worker 185 réussis, 1 ignoré préexistant (186 au total) ; scénarios entre dépôts 4/4 ; vérifications TypeScript séparées. Voir le rapport central dans la PR Poulpe Fiction pour les preuves réelles, les blocages et les trois brouillons.

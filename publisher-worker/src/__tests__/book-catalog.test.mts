@@ -32,8 +32,18 @@ test('book selection excludes a missing cover before all image generation and le
 test('eight requested books are data records; Crotte stays outside the campaign and editorial decisions remain active',()=>{
  assert.equal(bookCatalog.references.filter(b=>b.inScope).length,8);
  assert.equal(bookCatalog.references.filter(b=>bookIssues(b).length===0).length,2);
- assert.ok(bookIssues(catalogBook('kif-et-molla')).includes('AVAILABILITY_UNCONFIRMED'));
- assert.ok(bookIssues(catalogBook('vacances-interdites')).includes('OWNER_VETO_OR_REVIEW_REQUIRED'));
+ assert.equal(catalogBook('kiff-et-molla')?.id,'kif-et-molla');
+ for(const id of ['kif-et-molla','vacances-interdites']) {
+  const book=catalogBook(id)!;const issues=bookIssues(book);
+  assert.equal(book.availability.status,'available');assert.equal(book.editorial.allowPromotion,true);
+  assert.ok(!issues.includes('AVAILABILITY_UNCONFIRMED'));assert.ok(!issues.includes('OWNER_VETO_OR_REVIEW_REQUIRED'));
+  assert.ok(issues.includes('APPROVED_MEDIA_REQUIRED'));
+  const revised=structuredClone(book);revised.availability.status='in-revision';
+  assert.ok(bookIssues(revised).includes('AVAILABILITY_UNCONFIRMED'));
+  const withdrawn=structuredClone(book);withdrawn.editorial.allowPromotion=false;
+  assert.ok(bookIssues(withdrawn).includes('OWNER_VETO_OR_REVIEW_REQUIRED'));
+ }
+ assert.ok(bookIssues(catalogBook('vacances-interdites')).includes('DESTINATION_UNVERIFIED'));
  assert.ok(bookIssues(catalogBook('crotte-de-nez-magique')).includes('BOOK_OUTSIDE_CAMPAIGN'));
  assert.ok(bookIssues(book).includes('DESTINATION_UNVERIFIED'));
 });
