@@ -57,3 +57,9 @@ Les appels externes, les réponses SQL, Notion, Composio, Metricool et Buffer so
 Résultats locaux : API 106/106 ; Worker 185 réussis, 1 ignoré préexistant (186 au total) ; scénarios entre dépôts 4/4 ; vérifications TypeScript séparées. Poulpe actualisé : 272/272. Voir le [contrôle différentiel du 1er décembre](https://github.com/benoitlub/poulpe-fiction/blob/fix/operation-lecteurs-20261130/docs/audits/operation-lecteurs-2026-12-01.md) pour les preuves réelles, les blocages et les trois brouillons.
 
 Le dryRun réel a récupéré le média TERRA, passé le précontrôle Publisher et atteint Octopus ; le finaliseur a refusé la suite avec `BUFFER_UNAUTHORIZED`, sans programmation. La preuve réelle bloquée est distincte du scénario simulé complet. Reprendre cette validation, après les intégrations autorisées, depuis le parcours possédant l'authentification existante ; ne jamais supprimer ce contrôle ni placer une clé dans les métadonnées publiques des missions.
+
+## Comparer l'intégration Notion avec le partage de la fiche
+
+Une recherche Notion vide ne prouve pas que la fiche n'est pas partagée. Le diagnostic indique maintenant qu'aucune page n'est **visible** pour ce jeton. L'absence de visibilité peut venir d'un autre jeton/espace de travail, de la connexion sélectionnée ou des droits de lecture ; aucune de ces causes n'est déclarée certaine sur le seul statut 404.
+
+Une lecture explicite de `GET /api/connectors/knowledge-source/preview?includeIdentity=true` ajoute `integration.status`, `integration.id` et `integration.name`, obtenus par le Worker avec son propre `NOTION_API_KEY` via `GET /v1/users/me`. Comparer cette identité avec la connexion affichée dans la fiche Notion. La route sans paramètre conserve son contrat ; elle ne lit pas ce profil. Le diagnostic ne renvoie ni clé, ni courriel, ni propriétaire, ni nom d'espace de travail. Aucun secret ou partage n'est modifié et une erreur/limitation n'est pas retentée.

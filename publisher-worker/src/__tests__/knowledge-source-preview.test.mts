@@ -5,9 +5,9 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { knowledgeSourcePreview } from "../worker.ts";
+import workerModule, { knowledgeSourcePreview } from "../worker.ts";
 import { fetchBlacklaceKnowledgeWithDiagnostics } from "../knowledge/notion.ts";
-import { knowledgeSourceDiagnostics } from "../knowledge/notion-preview.ts";
+import { knowledgeSourceDiagnostics, notionIntegrationIdentity } from "../knowledge/notion-preview.ts";
 
 function item(id: string, content = "contenu") {
   return { id, title: `Titre ${id}`, universe: "Blacklace", content, tags: [], isMock: false };
@@ -138,15 +138,47 @@ test("l'échantillon reste borné : une recherche, puis un appel de blocs par pa
   }
 });
 
-test("un jeton valide sans page partagée le dit, au lieu d'un vert trompeur", async () => {
+test("une recherche vide rapporte les pages visibles sans déduire l'état du partage", async () => {
   const restore = stubNotion((url) => (url.endsWith("/search") ? json({ results: [] }) : json({ results: [] })));
   try {
     const preview = knowledgeSourcePreview(await knowledgeSourceDiagnostics({ NOTION_API_KEY: "clé" }));
     assert.equal(preview.connected, false);
-    assert.match(preview.error ?? "", /aucune page n'est partagée/);
+    assert.match(preview.error ?? "", /aucune page n'est visible/);
+    assert.doesNotMatch(preview.error ?? "", /n'est partagée/);
   } finally {
     restore();
   }
+});
+
+test('le diagnostic opt-in identifie le propre bot du Worker sans exposer de clé ni de données propriétaire',async t=>{
+  const key='fixture-notion-secret-value';
+  let identities=0;
+  t.mock.method(globalThis,'fetch',async(input:any,init:any)=>{
+    assert.equal(new Headers(init?.headers).get('Authorization'),`Bearer ${key}`);
+    const url=String(input);
+    if(url.endsWith('/search'))return json({results:[]});
+    assert.equal(url,'https://api.notion.com/v1/users/me');identities++;
+    return json({type:'bot',id:'01234567-89ab-cdef-0123-456789abcdef',name:'Publisher integration',
+      bot:{workspace_name:'private workspace',owner:{user:{email:'private@example.test'}}},credential:key});
+  });
+  const worker='fetch' in workerModule?workerModule:workerModule.default;
+  const env={NOTION_API_KEY:{get:async()=>key}};
+  const normal=await (await worker.fetch(new Request('https://publisher.test/api/connectors/knowledge-source/preview'),env as never)).json() as any;
+  assert.equal(identities,0);assert.equal(normal.integration,undefined);
+  const response=await worker.fetch(new Request('https://publisher.test/api/connectors/knowledge-source/preview?includeIdentity=true'),env as never);
+  const body=await response.json() as any;
+  assert.equal(response.status,200);assert.equal(identities,1);assert.equal(body.connected,false);
+  assert.deepEqual(body.integration,{status:'identified',id:'01234567-89ab-cdef-0123-456789abcdef',name:'Publisher integration'});
+  const output=JSON.stringify(body);
+  for(const secret of [key,'private workspace','private@example.test'])assert.equal(output.includes(secret),false);
+});
+
+test('un refus ou quota de lecture identité reste borné, sans répétition ni fuite du corps fournisseur',async t=>{
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async()=>{calls++;return new Response('private-provider-error',{status:429});});
+  assert.equal((await notionIntegrationIdentity({})).status,'not-configured');assert.equal(calls,0);
+  const result=await notionIntegrationIdentity({NOTION_API_KEY:'fixture-key'});
+  assert.deepEqual(result,{status:'unavailable',id:null,name:null,httpStatus:429});assert.equal(calls,1);
 });
 
 test("un ancien identifiant ne masque pas la connexion workspace active", async () => {

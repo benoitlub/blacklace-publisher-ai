@@ -120,10 +120,9 @@ async function searchDiagnostics(apiKey: string): Promise<NotionDiagnostics> {
     });
   }
 
-  // Aucune page partagée avec l'intégration : techniquement connecté, mais
-  // sans rien à lire. Le dire plutôt que d'afficher un vert trompeur.
+  // An empty search establishes visibility, not the page's actual sharing settings.
   if (!items.length) {
-    return mockDiagnostics("Le jeton Notion fonctionne, mais aucune page n'est partagée avec cette intégration.");
+    return mockDiagnostics("Notion répond, mais aucune page n'est visible via la recherche de cette intégration.");
   }
 
   return {
@@ -135,6 +134,22 @@ async function searchDiagnostics(apiKey: string): Promise<NotionDiagnostics> {
     error: null,
     items,
   };
+}
+
+/** Optional connection diagnosis: identify this token's bot, never return credentials or owner data. */
+export async function notionIntegrationIdentity(env: KnowledgeEnv) {
+  if (!env.NOTION_API_KEY) return {status:'not-configured',id:null,name:null};
+  try {
+    const response=await fetch(`${NOTION_API_URL}/users/me`,{
+      method:'GET',headers:headers(env.NOTION_API_KEY),signal:AbortSignal.timeout(5000),
+    });
+    if(!response.ok)return {status:'unavailable',id:null,name:null,httpStatus:response.status};
+    const data=await response.json() as {type?:unknown;id?:unknown;name?:unknown};
+    if(data.type!=='bot'||typeof data.id!=='string'||!/^[a-f0-9-]{32,36}$/i.test(data.id))
+      return {status:'unavailable',id:null,name:null,error:'NOTION_IDENTITY_INVALID_RESPONSE'};
+    const name=typeof data.name==='string'?data.name.split(env.NOTION_API_KEY).join('[redacted]').slice(0,160):null;
+    return {status:'identified',id:data.id,name};
+  }catch{return {status:'unavailable',id:null,name:null,error:'NOTION_IDENTITY_UNAVAILABLE'};}
 }
 
 export async function knowledgeSourceDiagnostics(env: KnowledgeEnv): Promise<NotionDiagnostics> {
