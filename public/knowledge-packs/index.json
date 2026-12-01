@@ -1,78 +1,78 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T17:01:58.872Z",
+  "generatedAt": "2026-12-01T23:58:06.976Z",
   "packs": [
     {
       "slug": "terra",
       "status": "verified",
-      "sourceCount": 3,
-      "generatedAt": "2026-11-30T17:01:19.233Z"
+      "sourceCount": 4,
+      "generatedAt": "2026-12-01T23:57:39.220Z"
     },
     {
       "slug": "gerard-et-gerard",
       "status": "verified",
       "sourceCount": 10,
-      "generatedAt": "2026-11-30T17:01:30.534Z"
+      "generatedAt": "2026-12-01T23:57:46.258Z"
     },
     {
       "slug": "neverland-ltd",
       "status": "verified",
       "sourceCount": 2,
-      "generatedAt": "2026-11-30T17:01:31.963Z"
+      "generatedAt": "2026-12-01T23:57:47.010Z"
     },
     {
       "slug": "la-feulette-tachetee",
       "status": "verified",
       "sourceCount": 6,
-      "generatedAt": "2026-11-30T17:01:34.122Z"
+      "generatedAt": "2026-12-01T23:57:49.504Z"
     },
     {
       "slug": "420-dice",
       "status": "verified",
       "sourceCount": 7,
-      "generatedAt": "2026-11-30T17:01:36.967Z"
+      "generatedAt": "2026-12-01T23:57:52.433Z"
     },
     {
       "slug": "pro-hibited-online",
       "status": "verified",
       "sourceCount": 10,
-      "generatedAt": "2026-11-30T17:01:42.243Z"
+      "generatedAt": "2026-12-01T23:57:57.000Z"
     },
     {
       "slug": "blacklace-dice",
       "status": "verified",
       "sourceCount": 8,
-      "generatedAt": "2026-11-30T17:01:44.579Z"
+      "generatedAt": "2026-12-01T23:57:58.914Z"
     },
     {
       "slug": "creature-sync",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-11-30T17:01:51.963Z"
+      "generatedAt": "2026-12-01T23:57:59.558Z"
     },
     {
       "slug": "feuch-institute",
       "status": "verified",
       "sourceCount": 5,
-      "generatedAt": "2026-11-30T17:01:53.264Z"
+      "generatedAt": "2026-12-01T23:58:00.717Z"
     },
     {
       "slug": "bazar-du-feuch",
       "status": "verified",
       "sourceCount": 8,
-      "generatedAt": "2026-11-30T17:01:56.099Z"
+      "generatedAt": "2026-12-01T23:58:03.763Z"
     },
     {
       "slug": "poulpe-fiction",
       "status": "verified",
       "sourceCount": 4,
-      "generatedAt": "2026-11-30T17:01:58.092Z"
+      "generatedAt": "2026-12-01T23:58:05.159Z"
     },
     {
       "slug": "observatory-user-sources",
       "status": "empty",
       "sourceCount": 0,
-      "generatedAt": "2026-11-30T17:01:58.871Z"
+      "generatedAt": "2026-12-01T23:58:06.975Z"
     }
   ]
 }
