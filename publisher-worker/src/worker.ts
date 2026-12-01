@@ -40,6 +40,7 @@ import {
   markObservatorySourcesProcessed,
   rememberInnovationCandidates,
   listInnovationMemory,
+  readTentacleLearning,
   recordIteration,
   setObservatoryDecision,
   upsertObservatorySource,
@@ -3770,13 +3771,15 @@ function generateLandingPage(request: { title?: string; input?: Record<string, u
 // autonomous under the authorization policy restored in poulpe-fiction.
 // ============================================================================
 
-function buildImprovePrompt(tentacle: TentacleRow, previous: { content: string | null } | null, groundingText: string): string {
+function buildImprovePrompt(tentacle: TentacleRow, previous: { content: string | null } | null, groundingText: string, learning: string): string {
   const parts = [
     `Graine : ${tentacle.title}`,
     `Objectif : ${tentacle.objective || "non précisé"}`,
     `Première récolte visée : ${tentacle.first_harvest || "non précisée"}`,
     `Faits vérifiés disponibles :\n${groundingText}`,
     previous?.content ? `Récolte précédente (à approfondir sans la répéter) :\n${previous.content.slice(0, 900)}` : "Aucune récolte précédente — c'est le premier passage.",
+    learning,
+    "Formule une hypothèse testable pour cette itération. Change une seule variable par rapport à la récolte précédente quand elle existe et indique le résultat observable qui permettrait de juger l'essai.",
     "Produis un livrable court, concret et directement exploitable pour cette étape (angle, accroche ou premier élément de contenu).",
     "N'invente aucun fait vérifiable : pas de chiffre, pas de témoignage, pas de preuve sociale, pas de nom de personne réelle.",
     "N'invente aucun concept, protocole, méthodologie, univers narratif ou cadre fictif qui ne figure pas explicitement dans les faits vérifiés ci-dessus. Toute idée créative doit rester une reformulation ou un prolongement direct de ce qui est déjà écrit dans les faits vérifiés — jamais une nouvelle construction qui s'en éloigne.",
@@ -3819,7 +3822,12 @@ async function runImproveCycle(env: Env, sql: Awaited<ReturnType<typeof getSql>>
   // Notion fiable — corrigé ici à la racine plutôt que côté client seul.
   if (knowledge.verified) {
     try {
-      const artifact = await executePublisherText(env, { title: tentacle.title, prompt: buildImprovePrompt(tentacle, previous, knowledge.prompt) });
+      const history = await readTentacleLearning(sql, tentacle.seed_id).catch(() => []);
+      const stats = history.find((row) => row.mode === "improve");
+      const learning = stats && stats.recent_attempts >= 3 && stats.baseline_attempts >= 3
+        ? `Historique opérationnel (deux fenêtres de sept jours) : ${stats.recent_deliveries}/${stats.recent_attempts} livrables présents récemment contre ${stats.baseline_deliveries}/${stats.baseline_attempts} auparavant. La présence d'un livrable ne renseigne ni sur sa qualité ni sur son audience.`
+        : "Historique insuffisant pour départager les approches. Garde l'hypothèse ouverte.";
+      const artifact = await executePublisherText(env, { title: tentacle.title, prompt: buildImprovePrompt(tentacle, previous, knowledge.prompt, learning) });
       content = artifact.content;
       textStatus = "success";
     } catch (error) {
@@ -5035,7 +5043,25 @@ app.get("/media/books/terra/teaser.mp4", async (c) => {
 
 export default {
   fetch: app.fetch,
-  async scheduled(_event: unknown, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }) {
+  async scheduled(event: { cron: string }, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }) {
+    if (event.cron === "37 * * * *") {
+      ctx.waitUntil((async () => {
+        if (!(await isDatabaseConfigured(env))) {
+          console.info("publisher-learning", { status: "database-unavailable" });
+          return;
+        }
+        const sql = await getSql(env);
+        const cohorts = await readTentacleLearning(sql);
+        console.info("publisher-learning", {
+          status: cohorts.length ? "observed" : "no-observations",
+          cohorts: cohorts.length,
+          comparable: cohorts.filter((row) => row.recent_attempts >= 3 && row.baseline_attempts >= 3).length,
+          recentAttempts: cohorts.reduce((sum, row) => sum + row.recent_attempts, 0),
+          recentDeliveries: cohorts.reduce((sum, row) => sum + row.recent_deliveries, 0),
+        });
+      })().catch(() => console.error("publisher-learning", { status: "observation-failed" })));
+      return;
+    }
     ctx.waitUntil(runTentacleCycle(env, { limit: 1 }).catch(() => {}));
     // Octopus keeps adapters in an in-memory Map that does not survive isolate
     // recycling, so the registration has to be renewed. Every cron tick is the

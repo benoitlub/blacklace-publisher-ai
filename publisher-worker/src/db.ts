@@ -284,6 +284,30 @@ export async function latestIteration(sql: NeonQueryFunction<false, false>, seed
   return (rows[0] as unknown as IterationRow) ?? null;
 }
 
+/** Compare completed time windows per seed and mode using stored deliverables. */
+export async function readTentacleLearning(sql: NeonQueryFunction<false, false>, seedId: string | null = null) {
+  const rows = await sql`
+    SELECT seed_id, mode,
+      count(*) FILTER (WHERE created_at >= date_trunc('hour', now()) - interval '7 days')::int AS recent_attempts,
+      count(*) FILTER (WHERE created_at >= date_trunc('hour', now()) - interval '7 days'
+        AND (nullif(trim(content), '') IS NOT NULL OR nullif(trim(visual_url), '') IS NOT NULL))::int AS recent_deliveries,
+      count(*) FILTER (WHERE created_at < date_trunc('hour', now()) - interval '7 days')::int AS baseline_attempts,
+      count(*) FILTER (WHERE created_at < date_trunc('hour', now()) - interval '7 days'
+        AND (nullif(trim(content), '') IS NOT NULL OR nullif(trim(visual_url), '') IS NOT NULL))::int AS baseline_deliveries
+    FROM tentacle_iterations
+    WHERE created_at >= date_trunc('hour', now()) - interval '14 days'
+      AND created_at < date_trunc('hour', now())
+      AND (${seedId}::text IS NULL OR seed_id = ${seedId}::text)
+    GROUP BY seed_id, mode
+    ORDER BY seed_id, mode
+  `;
+  return rows as Array<{
+    seed_id: string; mode: TentacleMode;
+    recent_attempts: number; recent_deliveries: number;
+    baseline_attempts: number; baseline_deliveries: number;
+  }>;
+}
+
 const BASE_COOLDOWN_MS = 20 * 60 * 1000;
 const MAX_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
