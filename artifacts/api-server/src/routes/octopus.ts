@@ -1,3 +1,4 @@
+import { octopusEndpoint } from "../config/endpoints";
 import { Router } from "express";
 import { sendMissionToOctopus, checkOctopusHealth } from "../octopus/octopus-client";
 import { GraftManager } from "../octopus/grafts/graft-manager";
@@ -101,7 +102,7 @@ router.post("/mission", async (req, res) => {
     const result = await sendMissionToOctopus(payload);
     return res.status(200).json({
       transport: "http",
-      engineUrl: process.env["OCTOPUS_ENGINE_URL"] || "https://octopus-engine.onrender.com",
+      engineUrl: octopusEndpoint(),
       ...result,
     });
   } catch (error) {

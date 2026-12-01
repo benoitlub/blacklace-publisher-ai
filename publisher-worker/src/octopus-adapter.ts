@@ -1,3 +1,4 @@
+import { publicationVeto } from "./publication-veto";
 import { businessCandidates } from "./composio-discovery";
 import { resolveKnowledgePackage } from "./knowledge/knowledge-package-resolver";
 import { buildObservatoryToolPack, getSql } from "./db";
@@ -264,7 +265,9 @@ export async function executeAdapterMission(
         return { operationId, status: "needs-input", summary: "La demande de publication structurée ou son exécuteur est indisponible.",
           output: { capability, executable: false, authorizationRequired: false, provider: isRecord(publication) ? publication.transport ?? "metricool" : null } };
       }
-      const outcome = await deps.publishSocial({ ...publication, operationId: stringValue(publication.operationId) ?? operationId });
+      const policy = (mission as typeof mission & {authorizationPolicy?: unknown}).authorizationPolicy;
+      if (publicationVeto(publication) || publicationVeto({...publication,authorizationPolicy:policy})) return {operationId,status:"needs-input",summary:"Validation humaine requise.",output:{scheduled:false,published:false,reason:"HUMAN_PUBLICATION_VETO"}};
+      const outcome = await deps.publishSocial({ ...publication, authorizationPolicy:policy ?? publication.authorizationPolicy, operationId: stringValue(publication.operationId) ?? operationId });
       const output = isRecord(outcome) ? outcome : { status: "unconfirmed", scheduled: false };
       const confirmed = typeof output.postId === "string" && Boolean(output.postId.trim()) &&
         ((output.status === "confirmed-scheduled" && output.scheduled === true) || (output.status === "confirmed-published" && output.published === true));

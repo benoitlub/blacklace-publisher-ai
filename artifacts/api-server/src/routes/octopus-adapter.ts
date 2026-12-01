@@ -10,7 +10,7 @@ import {
 } from "../publisher/octopus-observation";
 
 const router = Router();
-const DEFAULT_OCTOPUS_URL = "https://octopus-engine.onrender.com";
+import { octopusEndpoint } from "../config/endpoints";
 
 type AdapterTrace = {
   missionId: string | null;
@@ -102,7 +102,7 @@ function validObservation(value: unknown): PublisherObservationInput | null {
 }
 
 async function engineHealth() {
-  const octopusUrl = (process.env.OCTOPUS_ENGINE_URL?.trim() || DEFAULT_OCTOPUS_URL).replace(/\/$/, "");
+  const octopusUrl = octopusEndpoint();
   const startedAt = Date.now();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12_000);

@@ -121,7 +121,9 @@ for (const withMedia of [false, true]) test(`real Gerard -> Octopus -> Publisher
     await fetch("https://octopus.test/mission", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...fixture.mission, operationId: fixture.mission.operationId + "-check" }) });
   }
   assert.equal(writes, 1, "status checks must never schedule again");
-  assert.equal(mediaReads, withMedia ? 1 : 0);
+  // The actual Gerard client also validates media before each of the two
+  // handoffs; the Worker performs its independent check before scheduling.
+  assert.equal(mediaReads, withMedia ? (process.env.GERARD_CLIENT_PATH ? 3 : 1) : 0);
   assert.equal(state.value.reservations[0].state, "scheduled");
   const status = await (await octopus.request(`/missions/${missionId}`)).json() as any;
   assert.equal(status.status, "completed");

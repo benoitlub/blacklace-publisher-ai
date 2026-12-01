@@ -36,6 +36,7 @@ vi.mock("../../services/composio", () => ({
 }));
 
 async function makeApp() {
+  process.env.COMPOSIO_CALLBACK_URL = "https://blacklace-publisher.example/return";
   const { default: router } = await import("../production-connections");
   const app = express();
   app.use(express.json());
@@ -58,7 +59,23 @@ describe("production connections route", () => {
       raw: {},
     };
     composio.initiateInput = null;
+    vi.unstubAllEnvs();
     vi.resetModules();
+  });
+
+  it("refuses an unconfigured or invalid callback with 503 before starting any connection", async () => {
+    const { server, baseUrl } = await makeApp();
+    vi.stubEnv('PUBLISHER_FRONTEND_URL', '');
+    try {
+      for (const callback of ['', 'not-an-url']) {
+        vi.stubEnv('COMPOSIO_CALLBACK_URL', callback);
+        const response = await fetch(`${baseUrl}/production/connections/canva/connect`, {method:'POST'});
+        expect(response.status).toBe(503);
+        const body = await response.json() as {error: string};
+        expect(body.error).toBe(callback ? 'COMPOSIO_CALLBACK_URL_INVALID' : 'COMPOSIO_CALLBACK_URL_REQUIRED');
+        expect(composio.initiateInput).toBeNull();
+      }
+    } finally { server.close(); }
   });
 
   it("returns the real Composio authorization URL", async () => {

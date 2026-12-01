@@ -1,3 +1,4 @@
+import { composioCallback } from "../config/endpoints";
 import type { Request, Response } from "express";
 import { Router } from "express";
 import {
@@ -20,13 +21,7 @@ function normalizeToolkit(value: unknown): string {
     .replace(/[^a-z0-9]+/g, "");
 }
 
-function callbackUrl(): string {
-  return (
-    process.env.COMPOSIO_CALLBACK_URL?.trim() ||
-    process.env.PUBLISHER_FRONTEND_URL?.trim() ||
-    "https://blacklace-publisher-web.onrender.com/"
-  );
-}
+const callbackUrl = composioCallback;
 
 function safeError(error: unknown): string {
   const message = error instanceof Error ? error.message : "Erreur inconnue";
@@ -80,12 +75,20 @@ async function initiate(toolkit: string) {
     };
   }
 
+  let callback: string;
+  try {
+    callback = callbackUrl();
+  } catch (error) {
+    const code = error instanceof Error && error.message === 'COMPOSIO_CALLBACK_URL_REQUIRED'
+      ? 'COMPOSIO_CALLBACK_URL_REQUIRED' : 'COMPOSIO_CALLBACK_URL_INVALID';
+    return {status:503,body:{status:'failed',toolkit,userId:COMPOSIO_USER_ID,error:code}};
+  }
   const authConfigId = await findComposioAuthConfig(toolkit);
   const request = await initiateComposioConnection({
     userId: COMPOSIO_USER_ID,
     toolkitSlug: toolkit,
     authConfigId,
-    callbackUrl: callbackUrl(),
+    callbackUrl: callback,
   });
 
   if (!request.redirectUrl) {
@@ -109,7 +112,7 @@ async function initiate(toolkit: string) {
       userId: COMPOSIO_USER_ID,
       connectedAccountId: request.id,
       redirectUrl: request.redirectUrl,
-      callbackUrl: callbackUrl(),
+      callbackUrl: callback,
     },
   };
 }

@@ -1,58 +1,519 @@
 {
-  "version": 1,
-  "updatedAt": "2026-10-14",
-  "source": "author-supplied",
-  "status": "titles-mapped",
-  "note": "Author-supplied title/URL mappings. Only independently confirmed seed IDs are assigned; unrelated parcels remain unmapped.",
+  "version": 2,
+  "contract": "author-book-editorial-catalog-v1",
+  "updatedAt": "2026-12-01",
+  "source": "author-notion-and-existing-reviewed-assets",
+  "note": "Editorial snapshots, not a live commercial availability certification. No generated covers. Publisher integration access is independently verified at read time.",
   "references": [
     {
+      "id": "terra",
+      "seedId": "terra",
+      "title": "TERRA",
+      "aliases": [],
       "asin": "B0H4CN5MSH",
       "url": "https://www.amazon.fr/dp/B0H4CN5MSH",
-      "title": "TERRA",
-      "seedId": "terra",
-      "verifiedMapping": true
+      "verifiedMapping": true,
+      "summary": "Une fable cosmique sur l’observation, la transmission, l’enfance et les mondes qu’on confie à ceux qui viennent après nous.",
+      "editorialAngle": "Une fable cosmique sur l’observation, la transmission, l’enfance et les mondes qu’on confie à ceux qui viennent après nous.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/38739119725381d68ecefd85494ebd6e",
+        "pageId": "38739119725381d68ecefd85494ebd6e",
+        "lastEditedAt": "2026-08-08T14:19:20.761Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "TERRA\n\nUne fable cosmique sur l’observation, la transmission, l’enfance et les mondes qu’on confie à ceux qui viennent après nous.\n\nhttps://www.amazon.fr/dp/B0H4CN5MSH",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/terra/1000045325.jpg",
+          "approved": true,
+          "source": "existing-reviewed-author-cover"
+        },
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": false
+      }
     },
     {
+      "id": "gerard-et-gerard",
+      "seedId": "gerard-et-gerard",
+      "title": "Gérard & Gérard",
+      "aliases": [
+        "gérard-et-gérard"
+      ],
       "asin": "B0H68811RL",
       "url": "https://www.amazon.fr/dp/B0H68811RL",
-      "title": "Gérard et Gérard",
-      "seedId": "gerard-et-gerard",
-      "verifiedMapping": true
+      "verifiedMapping": true,
+      "summary": "Brève histoire d’une simulation oubliée : deux vieux amis observent l’humanité entre deux verres de Frunch.",
+      "editorialAngle": "Brève histoire d’une simulation oubliée : deux vieux amis observent l’humanité entre deux verres de Frunch.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/38739119725381ee8a9ff1318f030b55",
+        "pageId": "38739119725381ee8a9ff1318f030b55",
+        "lastEditedAt": "2026-08-08T14:19:46.601Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "Gérard & Gérard\n\nBrève histoire d’une simulation oubliée : deux vieux amis observent l’humanité entre deux verres de Frunch.\n\nhttps://www.amazon.fr/dp/B0H68811RL",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/Gerard_et_Gerard_couverture_retouchee.jpg",
+          "approved": true,
+          "source": "existing-reviewed-author-cover"
+        },
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": false
+      }
     },
     {
-      "asin": "B0HCDXP266",
-      "url": "https://www.amazon.fr/dp/B0HCDXP266",
-      "title": "Kiff et molla",
-      "seedId": null,
-      "verifiedMapping": true
+      "id": "flute-et-reflute",
+      "seedId": "flute-et-reflute",
+      "title": "FLÛTE ET RE-FLÛTE !",
+      "aliases": [
+        "ema",
+        "flute-et-re-flute"
+      ],
+      "asin": "B0HRVW1KS1",
+      "url": "https://www.amazon.fr/dp/B0HRVW1KS1",
+      "providedUrl": "https://amzn.eu/d/0bt1OSA2",
+      "verifiedMapping": false,
+      "summary": "Dans un futur où chaque risque semble maîtrisé, les maladresses d'Ema déclenchent une chaîne de surprises qui ébranle une société trop parfaite. Avec Sébastien et Cata R6, elle défend le droit de se tromper et de laisser une place à l'imprévu.",
+      "editorialAngle": "Le droit de se tromper, le libre arbitre et les imperfections humaines.",
+      "hook": "Le monde était parfait. Puis Ema a éternué.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "unconfirmed",
+        "source": "author-notion",
+        "independentlyVerified": false,
+        "physicalCopiesReportedByAuthor": 4
+      },
+      "source": {
+        "url": "https://app.notion.com/p/419391197253818db8aec2cac86f991e",
+        "pageId": "419391197253818db8aec2cac86f991e",
+        "lastEditedAt": "2026-12-01T17:01:46.031Z",
+        "checkedAt": "2026-12-01",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "Le monde était parfait. Puis Ema a éternué.",
+          "approved": true
+        },
+        {
+          "id": "right-to-mistakes",
+          "text": "Une comédie de science-fiction sur l'imprévu, le libre arbitre et les imperfections humaines.",
+          "approved": true
+        },
+        {
+          "id": "author-library",
+          "text": "J'ai passé des années à inventer des mondes. Maintenant, j'aimerais y inviter quelques lecteurs.",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/poulpe-fiction/main/assets-import/books/flute-et-re-flute.jpg",
+          "approved": true,
+          "source": "author-provided-kdp-cover-front-extract",
+          "sourceCommit": "79df81aab98736726b93b4645f0b6ae858cdee8b",
+          "sha256": "9a2be951e7630291bccf7754c8e3c72e5f637f50a5fdffcfefe8f3d38414c802",
+          "bytes": 145660,
+          "checkedAt": "2026-12-01",
+          "contentType": "image/jpeg"
+        },
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [
+          "SOL-3",
+          "Jupiter",
+          "Ilvaard",
+          "Ploustroïdes"
+        ],
+        "approvedCopyOnly": true
+      },
+      "subtitle": "L'art de provoquer l'imprévu",
+      "author": "Benoît Lubert",
+      "campaignPriority": 1,
+      "alternateProvidedUrls": [
+        {
+          "url": "https://amzn.eu/d/04mModzU",
+          "source": "poulpe-fiction main / PR269",
+          "verifiedMapping": false
+        }
+      ],
+      "campaignDrafts": [
+        {
+          "id": "hook",
+          "mediaKind": "official-cover",
+          "dayOffset": 0,
+          "approved": false,
+          "text": "Le monde était parfait. Puis Ema a éternué. 🤧\n\nDans un futur où les IA prévoient presque tout, Ema, une femme attachante et maladroite, remet de l'imprévu dans une société trop parfaite. Une comédie de science-fiction tendre et décalée, où les petites catastrophes prennent de grandes proportions."
+        },
+        {
+          "id": "author-library",
+          "mediaKind": "library-photo",
+          "dayOffset": 7,
+          "approved": false,
+          "text": "J'ai passé des années à inventer des mondes. Maintenant, j'aimerais y inviter quelques lecteurs.\n\nParmi ces livres, FLÛTE ET RE-FLÛTE ! ouvre une porte sur un futur un peu trop parfait, avec Ema et Cata R6. Quel univers auriez-vous envie de découvrir en premier ?"
+        },
+        {
+          "id": "right-to-mistakes",
+          "mediaKind": "book-photo-or-text",
+          "dayOffset": 14,
+          "approved": false,
+          "text": "Et si nos plus belles découvertes naissaient de nos erreurs ?\n\nDans FLÛTE ET RE-FLÛTE !, tout est prévu, sécurisé et parfaitement ennuyeux. Jusqu'à ce qu'Ema provoque une chaîne de petits incidents.\n\nEt vous, quelle maladresse a déjà débouché sur une belle surprise ?"
+        }
+      ]
     },
     {
-      "asin": "B0HJNC4GQK",
-      "url": "https://www.amazon.fr/dp/B0HJNC4GQK",
-      "title": "Les vacances interdites",
-      "seedId": null,
-      "verifiedMapping": true
-    },
-    {
+      "id": "neverland-ltd-1",
+      "seedId": "neverland-ltd-1",
+      "title": "Neverland Ltd. — Volume 1",
+      "aliases": [
+        "neverland-ltd-vol1",
+        "neverland-ltd-—-volume-1"
+      ],
       "asin": "B0GWHDTG6N",
       "url": "https://www.amazon.fr/dp/B0GWHDTG6N",
-      "title": "Neverland ltd vol1",
-      "seedId": null,
-      "verifiedMapping": true
+      "verifiedMapping": true,
+      "summary": "Un thriller contemporain inspiré de Peter Pan, où le véritable champ de bataille est psychologique.",
+      "editorialAngle": "Un thriller contemporain inspiré de Peter Pan, où le véritable champ de bataille est psychologique.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/38739119725381c2a00af14a5e0ca437",
+        "pageId": "38739119725381c2a00af14a5e0ca437",
+        "lastEditedAt": "2026-06-22T17:26:38.034Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "Neverland Ltd. — Volume 1\n\nUn thriller contemporain inspiré de Peter Pan, où le véritable champ de bataille est psychologique.\n\nhttps://www.amazon.fr/dp/B0GWHDTG6N",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": null,
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": false
+      }
     },
     {
+      "id": "neverland-ltd-2",
+      "seedId": "neverland-ltd-2",
+      "title": "Neverland Ltd. — Volume 2",
+      "aliases": [
+        "neverland-ltd-vol2",
+        "neverland-ltd-—-volume-2"
+      ],
       "asin": "B0H4RP6T4V",
       "url": "https://www.amazon.fr/dp/B0H4RP6T4V",
-      "title": "Neverland ltd vol2",
-      "seedId": null,
-      "verifiedMapping": true
+      "verifiedMapping": true,
+      "summary": "Peter, Wendy et Darya poursuivent leur combat entre Lyon et Londres, entre enquêtes, écologie et IA sarcastique.",
+      "editorialAngle": "Peter, Wendy et Darya poursuivent leur combat entre Lyon et Londres, entre enquêtes, écologie et IA sarcastique.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/387391197253819c871bf7c83078c2e5",
+        "pageId": "387391197253819c871bf7c83078c2e5",
+        "lastEditedAt": "2026-06-22T17:26:38.034Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "Neverland Ltd. — Volume 2\n\nPeter, Wendy et Darya poursuivent leur combat entre Lyon et Londres, entre enquêtes, écologie et IA sarcastique.\n\nhttps://www.amazon.fr/dp/B0H4RP6T4V",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": null,
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": false
+      }
     },
     {
+      "id": "kif-et-molla",
+      "seedId": "kif-et-molla",
+      "title": "Les enquêtes approximatives de Kif & Molla",
+      "aliases": [
+        "les-enquêtes-approximatives-de-kif-&-molla",
+        "kiff-et-molla"
+      ],
+      "asin": "B0H69ZMTK9",
+      "url": "https://www.amazon.fr/dp/B0H69ZMTK9",
+      "verifiedMapping": true,
+      "summary": "Deux détectives interdimensionnels aussi sincères qu’incompétents transforment les petits tracas du quotidien en affaires d’État.",
+      "editorialAngle": "Deux détectives interdimensionnels aussi sincères qu’incompétents transforment les petits tracas du quotidien en affaires d’État.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/3873911972538163a692f6967947c747",
+        "pageId": "3873911972538163a692f6967947c747",
+        "lastEditedAt": "2026-11-30T22:31:38.887Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector",
+        "decision": "Author instruction: available and promotion allowed, 2026-11-30; saved in Notion."
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "Les enquêtes approximatives de Kif & Molla\n\nDeux détectives interdimensionnels aussi sincères qu’incompétents transforment les petits tracas du quotidien en affaires d’État.\n\nhttps://www.amazon.fr/dp/B0H69ZMTK9",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": null,
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": false
+      },
+      "historicalDestinations": [
+        {
+          "asin": "B0HCDXP266",
+          "url": "https://www.amazon.fr/dp/B0HCDXP266",
+          "source": "previous-publisher-catalogue",
+          "verifiedForCurrentCampaign": false,
+          "note": "Previous paperback mapping retained for reconciliation; current Notion link is the Kindle edition."
+        }
+      ]
+    },
+    {
+      "id": "feulette-tachetee",
+      "seedId": "feulette-tachetee",
+      "title": "La Feulette tachetée",
+      "aliases": [
+        "la-feulette-tachetée",
+        "la-feulette-tachetee"
+      ],
       "asin": "B0GYSSLZX4",
       "url": "https://www.amazon.fr/dp/B0GYSSLZX4",
-      "title": "La feulette tachetée",
-      "seedId": null,
-      "verifiedMapping": true
+      "verifiedMapping": true,
+      "summary": "Une fable satirique sur l’influence, l’économie de l’attention et les créatures qui en ont assez de sauver les humains d’eux-mêmes.",
+      "editorialAngle": "Une fable satirique sur l’influence, l’économie de l’attention et les créatures qui en ont assez de sauver les humains d’eux-mêmes.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/387391197253816bbcbcdc691c984444",
+        "pageId": "387391197253816bbcbcdc691c984444",
+        "lastEditedAt": "2026-06-22T17:26:38.034Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "La Feulette tachetée\n\nUne fable satirique sur l’influence, l’économie de l’attention et les créatures qui en ont assez de sauver les humains d’eux-mêmes.\n\nhttps://www.amazon.fr/dp/B0GYSSLZX4",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": null,
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [
+          "crotte de nez magique"
+        ],
+        "approvedCopyOnly": false
+      }
+    },
+    {
+      "id": "vacances-interdites",
+      "seedId": "vacances-interdites",
+      "title": "Les Vacances Interdites",
+      "aliases": [
+        "les-vacances-interdites"
+      ],
+      "asin": "B0HJNC4GQK",
+      "url": "https://www.amazon.fr/dp/B0HJNC4GQK",
+      "verifiedMapping": false,
+      "summary": "Roman d’aventure publié par Benoît Lubert.",
+      "editorialAngle": "Roman d’aventure publié par Benoît Lubert.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/41139119725381e29df2efec1037012b",
+        "pageId": "41139119725381e29df2efec1037012b",
+        "lastEditedAt": "2026-11-30T22:31:33.754Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector",
+        "decision": "Author instruction: available and promotion allowed, 2026-11-30; saved in Notion."
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "Les Vacances Interdites\n\nRoman d’aventure publié par Benoît Lubert.\n\nhttps://www.amazon.fr/dp/B0HJNC4GQK",
+          "approved": true
+        }
+      ],
+      "destinationNote": "Historical author mapping; current Notion page has no confirmed ASIN. Promotion authorized by author on 2026-11-30; destination remains unverified.",
+      "inScope": true,
+      "media": {
+        "cover": null,
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": false
+      }
+    },
+    {
+      "id": "crotte-de-nez-magique",
+      "seedId": "crotte-de-nez-magique",
+      "title": "La crotte de nez magique",
+      "aliases": [
+        "la-crotte-de-nez-magique"
+      ],
+      "asin": "B0G4F4639R",
+      "url": "https://www.amazon.fr/dp/B0G4F4639R",
+      "verifiedMapping": true,
+      "summary": "Une aventure jeunesse absurde autour d’un pouvoir inattendu, pour les petits héros et les grandes catastrophes nasales.",
+      "editorialAngle": "Une aventure jeunesse absurde autour d’un pouvoir inattendu, pour les petits héros et les grandes catastrophes nasales.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": false
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion",
+        "independentlyVerified": false
+      },
+      "source": {
+        "url": "https://app.notion.com/p/38739119725381989d33e43a2c8f118d",
+        "pageId": "38739119725381989d33e43a2c8f118d",
+        "lastEditedAt": "2026-06-22T17:26:38.034Z",
+        "checkedAt": "2026-11-30",
+        "reader": "chatgpt-notion-connector"
+      },
+      "fallbacks": [
+        {
+          "id": "author-pitch",
+          "text": "La crotte de nez magique\n\nUne aventure jeunesse absurde autour d’un pouvoir inattendu, pour les petits héros et les grandes catastrophes nasales.\n\nhttps://www.amazon.fr/dp/B0G4F4639R",
+          "approved": true
+        }
+      ],
+      "inScope": false,
+      "media": {
+        "cover": null,
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [
+          "feulette tachetée"
+        ],
+        "approvedCopyOnly": false
+      }
     }
   ]
 }

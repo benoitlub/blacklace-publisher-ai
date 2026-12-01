@@ -9,7 +9,7 @@ function createMissingDatabaseProxy(): never {
   return new Proxy({}, {
     get() {
       throw new Error(
-        "DATABASE_URL is not set. Database-backed routes are unavailable until the Render database is linked.",
+        "DATABASE_URL is not set. Database-backed routes are unavailable until DATABASE_URL is configured.",
       );
     },
   }) as never;

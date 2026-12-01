@@ -4,7 +4,7 @@
     "harvestId": "buffer-book-simulation",
     "seedId": "gerard-et-gerard",
     "copy": {
-      "text": "Le texte exact choisi par Gérard pour son livre."
+      "text": "Le texte exact choisi par Gérard pour son livre.\n\nhttps://www.amazon.fr/dp/B0H68811RL"
     },
     "media": {
       "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/Gerard_et_Gerard_couverture_retouchee.jpg"
@@ -23,7 +23,7 @@
     }
   },
   "mission": {
-    "operationId": "gerard-buffer-572513c112253652925ad2e09c3ae7132131643706d8ad28b656c86f4d9a0b81-1792670400000",
+    "operationId": "gerard-buffer-b3b8abf8ba123cd1c2ecdabbcd13cdd9e12d50a2f6fcd455b586dfff58cdeee1-1792670400000",
     "title": "Programmer la récolte buffer-book-simulation",
     "objective": "Exécuter la décision Buffer de Gérard, du brouillon au statut confirmé, sans remplacement du transport.",
     "requiredCapabilities": [
@@ -38,11 +38,11 @@
       "metadata": {
         "source": "gerard-cycle",
         "socialPublication": {
-          "operationId": "gerard-buffer-572513c112253652925ad2e09c3ae7132131643706d8ad28b656c86f4d9a0b81",
+          "operationId": "gerard-buffer-b3b8abf8ba123cd1c2ecdabbcd13cdd9e12d50a2f6fcd455b586dfff58cdeee1",
           "transport": "buffer",
           "harvestId": "buffer-book-simulation",
           "mediaHarvestId": "buffer-book-simulation",
-          "text": "Le texte exact choisi par Gérard pour son livre.",
+          "text": "Le texte exact choisi par Gérard pour son livre.\n\nhttps://www.amazon.fr/dp/B0H68811RL",
           "media": [
             "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/Gerard_et_Gerard_couverture_retouchee.jpg"
           ],

@@ -1,13 +1,9 @@
-const DEFAULT_OCTOPUS_ENGINE_URL = "https://octopus-engine-app.benoitlubert.workers.dev";
+import { octopusEndpoint } from "../config/endpoints";
 
 export type OctopusMissionPayload = Record<string, unknown>;
 export type OctopusMissionResult = Record<string, unknown>;
 
-function baseUrl(): string {
-  return String(process.env["OCTOPUS_ENGINE_URL"] || DEFAULT_OCTOPUS_ENGINE_URL)
-    .trim()
-    .replace(/\/$/, "");
-}
+const baseUrl = octopusEndpoint;
 
 async function readPayload(response: Response): Promise<unknown> {
   const text = await response.text();
