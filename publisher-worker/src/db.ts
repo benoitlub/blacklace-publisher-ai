@@ -555,7 +555,7 @@ export async function buildObservatoryToolPack(
 ): Promise<{ version: number; seedId: string; deliverable: string; generatedAt: string; context: Record<string, unknown>; tools: Array<Record<string, unknown>>; source: string }> {
   await ensureObservatorySchema(sql);
   const rows = await listObservatorySources(sql, { limit: 500 });
-  const normalize = (value: unknown) => String(value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const normalize = (value: unknown) => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const records = (value: unknown) => Array.isArray(value) ? value.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
   const garden = input.gardenContext && input.gardenContext.contract === "garden-context-v1" ? input.gardenContext : {};
   const seeds = records(garden.seeds);
@@ -587,15 +587,16 @@ export async function buildObservatoryToolPack(
       const capabilities = Array.isArray(pack.capabilities) ? pack.capabilities.map(String) : row.tags;
       const recipe = typeof pack.recipe === "string" ? pack.recipe : undefined;
       const haystack = normalize([row.name, row.category, row.summary, row.value, ...row.tags, ...capabilities, recipe].filter(Boolean).join(" "));
+      let relevance = 0;
       let score = Math.max(1, Math.round(row.average_confidence * 10));
-      for (const token of [...seed.split(" "), ...deliverable.split(" ")].filter((token) => token.length > 2)) if (haystack.includes(token)) score += 4;
-      for (const token of contextText.split(" ").filter((token) => token.length > 3)) if (haystack.includes(token)) score += 2;
-      for (const [family, terms] of Object.entries(families)) if (deliverable.includes(family) && terms.some((term) => haystack.includes(term))) score += 12;
+      for (const token of [...seed.split(" "), ...deliverable.split(" ")].filter((token) => token.length > 2)) if (haystack.includes(token)) { score += 4; relevance += 4; }
+      for (const token of contextText.split(" ").filter((token) => token.length > 3)) if (haystack.includes(token)) { score += 2; relevance += 2; }
+      for (const [family, terms] of Object.entries(families)) if (deliverable.includes(family) && terms.some((term) => haystack.includes(term))) { score += 12; relevance += 12; }
       const previouslyFailed = capabilities.some((capability) => failedCapabilities.has(normalize(capability)));
       if (previouslyFailed) score -= 8;
-      return { row, pack, capabilities, recipe, score, previouslyFailed };
+      return { row, pack, capabilities, recipe, score, previouslyFailed, relevant: !seed && !deliverable && !contextText || relevance > 0 };
     })
-    .filter(({ score }) => score > 0)
+    .filter(({ score, relevant }) => relevant && score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, Math.min(Math.max(input.limit ?? 12, 1), 25))
     .map(({ row, pack, capabilities, recipe, score, previouslyFailed }) => ({

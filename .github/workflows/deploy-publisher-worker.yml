@@ -34,7 +34,7 @@ jobs:
         run: |
           npm install --ignore-scripts --no-package-lock --no-audit --no-fund --workspaces=false
           npm run typecheck
-          node --import tsx --test src/__tests__/knowledge-prompt-budget.test.mts src/__tests__/gemini-text.test.mts src/__tests__/octopus-adapter.test.mts src/__tests__/discovery-text-recovery.test.mts
+          node --import tsx --test src/__tests__/knowledge-prompt-budget.test.mts src/__tests__/gemini-text.test.mts src/__tests__/octopus-adapter.test.mts src/__tests__/observatory-tool-pack.test.mts src/__tests__/discovery-text-recovery.test.mts
 
   deploy:
     needs: validate
