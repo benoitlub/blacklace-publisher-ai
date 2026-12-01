@@ -1,0 +1,32 @@
+{
+  "contract": "publisher-case-study-v1",
+  "id": "terra-tiktok",
+  "seedId": "terra",
+  "status": "verified-media",
+  "title": "TERRA — réutiliser un teaser vertical existant",
+  "method": "reuse-existing-asset",
+  "media": {
+    "url": "https://blacklace-publisher-worker.benoitlubert.workers.dev/media/books/terra/teaser.mp4",
+    "source": "https://github.com/benoitlub/blacklace-publisher-ai/blob/553a3ae5461fbb0d78da7202dac139014d7cff73/public/media/books/terra/Terra%20book%20teaser.mp4",
+    "provenance": "Teaser fourni par Benoît Lubert",
+    "sha256": "e0ef221024cfd2075043b76630c99855ec5e15f49a0a710606b29ab401c1e352",
+    "contentType": "video/mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "durationSeconds": 10.041667,
+    "bytes": 4447386
+  },
+  "destination": { "brandId": "7653100", "network": "tiktok", "account": "@beniblacklace" },
+  "reference": {
+    "status": "published",
+    "plannerId": "406476074",
+    "url": "https://www.tiktok.com/@beniblacklace/video/7701038093989661974"
+  },
+  "nextExperiment": {
+    "variable": "accroche",
+    "comparison": "Même média vertical et même réseau. Comparer les vues par vidéo après la même durée d’exposition, si une nouvelle diffusion distincte est éligible.",
+    "limitation": "Les métriques historiques de référence restent à vérifier."
+  },
+  "publicationEnabled": false
+}
