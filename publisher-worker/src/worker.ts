@@ -57,7 +57,7 @@ import {
 } from "./db";
 import { resolveKnowledgePackage } from "./knowledge/knowledge-package-resolver";
 import type { NotionDiagnostics } from "./knowledge/notion";
-import { knowledgeSourceDiagnostics } from "./knowledge/notion-preview";
+import { knowledgeSourceDiagnostics, notionIntegrationIdentity } from "./knowledge/notion-preview";
 import {
   ADAPTER_EXECUTION_CONTRACT,
   DEFAULT_OCTOPUS_URL,
@@ -4358,8 +4358,11 @@ export function knowledgeSourcePreview(diagnostics: NotionDiagnostics) {
 // La route répond donc toujours 200 — la carte doit afficher « Mock » et sa
 // cause, pas une erreur de chargement.
 app.get("/api/connectors/knowledge-source/preview", async (c) => {
-  const diagnostics = await knowledgeSourceDiagnostics(await knowledgeEnvFor(c.env));
-  return c.json(knowledgeSourcePreview(diagnostics));
+  const env = await knowledgeEnvFor(c.env);
+  const preview = knowledgeSourcePreview(await knowledgeSourceDiagnostics(env));
+  if(c.req.query('includeIdentity')==='true')
+    return c.json({...preview,integration:await notionIntegrationIdentity(env)});
+  return c.json(preview);
 });
 
 /** Health of *this adapter* — distinct from the octopus-witness view above. */
