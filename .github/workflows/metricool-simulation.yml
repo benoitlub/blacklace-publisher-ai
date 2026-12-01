@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: benoitlub/poulpe-fiction
-          ref: 132ddc0e4233f1633e11de701066bd95e77af672
+          ref: d331121b67f7e90d3104f531d667fb2e0058443c
           path: _test/lecteurs-poulpe
           persist-credentials: false
       - uses: pnpm/action-setup@v4

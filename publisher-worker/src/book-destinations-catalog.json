@@ -1,7 +1,7 @@
 {
   "version": 2,
   "contract": "author-book-editorial-catalog-v1",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "source": "author-notion-and-existing-reviewed-assets",
   "note": "Editorial snapshots, not a live commercial availability certification. No generated covers. Publisher integration access is independently verified at read time.",
   "references": [
@@ -127,13 +127,14 @@
       "availability": {
         "status": "unconfirmed",
         "source": "author-notion",
-        "independentlyVerified": false
+        "independentlyVerified": false,
+        "physicalCopiesReportedByAuthor": 4
       },
       "source": {
         "url": "https://app.notion.com/p/419391197253818db8aec2cac86f991e",
         "pageId": "419391197253818db8aec2cac86f991e",
-        "lastEditedAt": "2026-11-17T09:19:53.219Z",
-        "checkedAt": "2026-11-30",
+        "lastEditedAt": "2026-12-01T17:01:46.031Z",
+        "checkedAt": "2026-12-01",
         "reader": "chatgpt-notion-connector"
       },
       "fallbacks": [
@@ -155,7 +156,16 @@
       ],
       "inScope": true,
       "media": {
-        "cover": null,
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/poulpe-fiction/main/assets-import/books/flute-et-re-flute.jpg",
+          "approved": true,
+          "source": "author-provided-kdp-cover-front-extract",
+          "sourceCommit": "79df81aab98736726b93b4645f0b6ae858cdee8b",
+          "sha256": "9a2be951e7630291bccf7754c8e3c72e5f637f50a5fdffcfefe8f3d38414c802",
+          "bytes": 145660,
+          "checkedAt": "2026-12-01",
+          "contentType": "image/jpeg"
+        },
         "photos": []
       },
       "rules": {
@@ -168,7 +178,40 @@
           "Ploustroïdes"
         ],
         "approvedCopyOnly": true
-      }
+      },
+      "subtitle": "L'art de provoquer l'imprévu",
+      "author": "Benoît Lubert",
+      "campaignPriority": 1,
+      "alternateProvidedUrls": [
+        {
+          "url": "https://amzn.eu/d/04mModzU",
+          "source": "poulpe-fiction main / PR269",
+          "verifiedMapping": false
+        }
+      ],
+      "campaignDrafts": [
+        {
+          "id": "hook",
+          "mediaKind": "official-cover",
+          "dayOffset": 0,
+          "approved": false,
+          "text": "Le monde était parfait. Puis Ema a éternué. 🤧\n\nDans un futur où les IA prévoient presque tout, Ema, une femme attachante et maladroite, remet de l'imprévu dans une société trop parfaite. Une comédie de science-fiction tendre et décalée, où les petites catastrophes prennent de grandes proportions."
+        },
+        {
+          "id": "author-library",
+          "mediaKind": "library-photo",
+          "dayOffset": 7,
+          "approved": false,
+          "text": "J'ai passé des années à inventer des mondes. Maintenant, j'aimerais y inviter quelques lecteurs.\n\nParmi ces livres, FLÛTE ET RE-FLÛTE ! ouvre une porte sur un futur un peu trop parfait, avec Ema et Cata R6. Quel univers auriez-vous envie de découvrir en premier ?"
+        },
+        {
+          "id": "right-to-mistakes",
+          "mediaKind": "book-photo-or-text",
+          "dayOffset": 14,
+          "approved": false,
+          "text": "Et si nos plus belles découvertes naissaient de nos erreurs ?\n\nDans FLÛTE ET RE-FLÛTE !, tout est prévu, sécurisé et parfaitement ennuyeux. Jusqu'à ce qu'Ema provoque une chaîne de petits incidents.\n\nEt vous, quelle maladresse a déjà débouché sur une belle surprise ?"
+        }
+      ]
     },
     {
       "id": "neverland-ltd-1",

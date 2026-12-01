@@ -11,6 +11,7 @@ test('HTTP 200 on an empty Notion page proves access, not approved editorial met
  assert.ok(result.issues.includes('NOTION_EDITORIAL_METADATA_INCOMPLETE'));
 });
 test('book selection excludes a missing cover before all image generation and leaves other activities available',async t=>{
+ const unready=catalogBook('neverland-ltd-1')!;
  const worker='fetch' in workerModule?workerModule:workerModule.default;
  let unexpected=0;
  t.mock.method(globalThis,'fetch',async(input:any,init:any)=>{
@@ -19,14 +20,14 @@ test('book selection excludes a missing cover before all image generation and le
   const {query}=await req.json() as any;
   if(/CREATE (TABLE|INDEX)/.test(query))return Response.json({fields:[],rows:[],rowCount:0});
   if(/SELECT/.test(query)){
-   const row={id:'fixture-flute-source',seed_id:book.seedId,parcel_id:'author-books',title:book.title,content:'Accroche centrale: '+book.hook+' '+book.summary,type:'social',status:'ready',created_at:'2026-11-30T12:00:00Z',url:null,download_url:null};
+   const row={id:'fixture-book-source',seed_id:unready.seedId,parcel_id:'author-books',title:unready.title,content:'Accroche centrale: '+unready.summary,type:'social',status:'ready',created_at:'2026-11-30T12:00:00Z',url:null,download_url:null};
    return Response.json({fields:Object.keys(row).map(name=>({name,dataTypeID:25})),rows:[Object.values(row)],rowCount:1});
   }
   throw Error('Unexpected SQL');
  });
  const response=await worker.fetch(new Request('https://publisher.test/api/social/bridge/next'),{DATABASE_URL:'postgresql://simulation:simulation@simulation.invalid/simulation'} as never);
  const body=await response.json() as any;assert.equal(body.status,'empty',JSON.stringify(body));
- assert.ok(body.blockedBooks.some((entry:any)=>entry.seedId===book.seedId&&entry.issues.includes('APPROVED_MEDIA_REQUIRED')));
+ assert.ok(body.blockedBooks.some((entry:any)=>entry.seedId===unready.seedId&&entry.issues.includes('APPROVED_MEDIA_REQUIRED')));
  assert.equal(unexpected,0);
 });
 test('eight requested books are data records; Crotte stays outside the campaign and editorial decisions remain active',()=>{
@@ -63,6 +64,12 @@ test('Notion outage/429 has no retry storm and fallback states source age and la
  const result=await readPublisherBook(book,'fixture-key',{fetchImpl:async()=>{calls++;return new Response(null,{status:429,headers:{'Retry-After':'120'}});}});
  assert.equal(calls,1);assert.equal(result.source.integrationVerified,false);assert.equal(result.source.stale,true);assert.match(result.source.reason!,/RATE_LIMITED_RETRY_AFTER_120/);
  assert.equal((await readPublisherBook(book,undefined)).source.reason,'NOTION_API_KEY_MISSING');
+ for(const status of [403,404]) {
+  let deniedCalls=0;
+  const denied=await readPublisherBook(book,'fixture-key',{fetchImpl:async()=>{deniedCalls++;return new Response(null,{status});}});
+  assert.equal(deniedCalls,1);assert.equal(denied.source.integrationVerified,false);assert.equal(denied.source.stale,true);
+  assert.equal(denied.source.reason,`NOTION_HTTP_${status}`);
+ }
 });
 test('fresh owner veto and revised content cannot inherit local approval',async()=>{
  const terra=catalogBook('terra')!;
