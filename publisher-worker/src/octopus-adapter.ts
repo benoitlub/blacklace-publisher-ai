@@ -214,14 +214,15 @@ export async function executeAdapterMission(
       }
       // Scout results are research candidates, never executable adapters.
       // A missing/offline catalog does not interrupt the existing Neon tool pack.
-      const discoveries = await discoverAutonomousGemTools(deliverable);
+      const memoryOnly = mission.context?.metadata?.["toolSearchPolicy"] === "memory-only";
+      const discoveries = memoryOnly ? [] : await discoverAutonomousGemTools(deliverable);
       const known = new Set(pack.tools.map(tool => String(tool.url ?? '').toLowerCase()));
       const novel = discoveries.filter(tool => !known.has(tool.url.toLowerCase()));
       // Composio discovery is a separate, read-only inventory. Preserve the
       // existing Observatory and public scout results without presenting a
       // discovered Composio tool as an authorized/executable producer.
       let composioDiscovery: Record<string, unknown> | null = null;
-      if (deps.discoverTools) {
+      if (!memoryOnly && deps.discoverTools) {
         try {
           const discovered = await deps.discoverTools(deliverable || "web search");
           composioDiscovery = isRecord(discovered)
@@ -236,7 +237,7 @@ export async function executeAdapterMission(
         status: "completed",
         summary: `Tool Pack préparé par Publisher pour ${seedId} (${pack.tools.length} outil(s), ${novel.length} pépite(s) à adapter).`,
         output: { capability, ...pack, tools: [...pack.tools, ...novel], scoutCandidates: novel.length,
-          composioDiscovery, observatoryAvailable, executed: false,
+          composioDiscovery, observatoryAvailable, toolSearchPolicy: memoryOnly ? "memory-only" : "discovery", executed: false,
           executable: false, authorizationRequired: true },
       };
     }

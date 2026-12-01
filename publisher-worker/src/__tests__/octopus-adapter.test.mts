@@ -173,3 +173,16 @@ test("registration advertises copy.generate to avoid the blocked native producer
   assert.equal(result.registered, true);
   assert.ok(advertised.includes("copy.generate"));
 });
+
+test("memory-only tool preparation never starts live discovery or claims unavailable memory is verified", async t => {
+  let discoveryCalls=0, networkCalls=0;
+  t.mock.method(globalThis,'fetch',async()=>{networkCalls++;throw Error('unexpected network');});
+  const input=mission({requiredCapabilities:['tool.search']});
+  input.mission.context={...input.mission.context,metadata:{seedId:'book-a',toolSearchPolicy:'memory-only'}};
+  const result=await executeAdapterMission(input,{generateText,knowledgeEnv,discoverTools:async()=>{discoveryCalls++;return {};}});
+  assert.equal(result.output.toolSearchPolicy,'memory-only');
+  assert.equal(result.output.observatoryAvailable,false);
+  assert.equal(result.output.executed,false);assert.equal(result.output.executable,false);
+  assert.equal(discoveryCalls,0);assert.equal(networkCalls,0);
+  assert.deepEqual(result.output.tools,[]);
+});
