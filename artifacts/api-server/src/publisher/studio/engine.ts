@@ -20,7 +20,7 @@ import {
 import { produceAudio } from "./audio";
 import { MistralImageError } from "../../services/mistral-image";
 import { produceImage } from "./image";
-import { produceVideo, prepareGameplaySource } from "./video";
+import { produceVideo, prepareGameplaySource, prepareShotSequence } from "./video";
 export const STUDIO_CAPABILITIES = [
   "image.studio",
   "audio.studio",
@@ -105,6 +105,7 @@ export async function runStudio(
   if (!STUDIO_CAPABILITIES.includes(capability as any))
     throw new StudioError("UNKNOWN_STUDIO_CAPABILITY");
   requirePermission(request, capability);
+  if (request.shotAssetIds && capability !== "video.studio") throw new StudioError("SHOT_SEQUENCE_REQUIRES_VIDEO");
   if (request.title.length > 26) throw new StudioError("MOBILE_TITLE_TOO_LONG");
   const fingerprint = hash(
     JSON.stringify({ profile: "studio-v1", capability, request }),
@@ -182,7 +183,9 @@ export async function runStudio(
       JSON.stringify(request, null, 2) + "\n",
     );
     const image =
-      capability === "video.studio" && request.videoAssetId
+      capability === "video.studio" && request.shotAssetIds
+        ? await prepareShotSequence(request, dir)
+        : capability === "video.studio" && request.videoAssetId
         ? await prepareGameplaySource(request, dir)
         : capability !== "audio.studio"
           ? await produceImage(request, dir)

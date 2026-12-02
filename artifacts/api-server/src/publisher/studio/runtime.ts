@@ -177,6 +177,8 @@ const files = new Set([
   "image.png",
   "report.json",
   "captions.srt",
+  "storyboard.json",
+  "shot-timeline.json",
   "poster.jpg",
   "script.json",
   "voice.wav",
