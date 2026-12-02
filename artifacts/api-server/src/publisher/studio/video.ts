@@ -85,6 +85,21 @@ export async function produceVideo(
       )
       .join("\n"),
   );
+  // Machine-readable edit timeline for downstream creative review.
+  // These are caption beats over a single visual source, not generated shots.
+  await writeFile(path.join(dir, "storyboard.json"), JSON.stringify({
+    version: 1,
+    title: request.title,
+    durationSeconds: request.durationSeconds,
+    format: { width: 1080, height: 1920, fps: 30 },
+    visualSource: request.videoAssetId
+      ? { kind: "registered-video", assetId: request.videoAssetId, motion: "source-loop" }
+      : { kind: "still-image", filename: "image.png", motion: "slow-zoom" },
+    beats: captions.map((s, index) => ({
+      index: index + 1, start: s.start, end: s.end, caption: s.caption,
+    })),
+    publicationApproved: false,
+  }, null, 2) + "\n");
   await writeFile(path.join(dir, "title.txt"), request.title);
   const font = await fontPath();
   const movingSource = !!request.videoAssetId;
