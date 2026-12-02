@@ -50,9 +50,10 @@ export async function prepareShotSequence(request: StudioRequest, dir: string) {
         "-vf","zoompan=z='min(1+on*0.0005,1.08)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,format=yuv420p,setsar=1",
         "-frames:v",String(frames),"-an","-c:v","libx264","-threads","2","-preset","fast",filename],dir);
       if (i === 0) await copyFile(path.join(work,"image.png"),path.join(dir,"image.png"));
-      shots.push({ assetId, filename, frames, provenance });
+      shots.push({ assetId, filename, frames, start: Math.floor(i * totalFrames / ids.length) / 30, end: Math.floor((i + 1) * totalFrames / ids.length) / 30, provenance });
     } finally { await rm(work,{recursive:true,force:true}); }
   }
+  await writeFile(path.join(dir,"shot-timeline.json"), JSON.stringify({ fps: 30, shots }, null, 2) + "\n");
   await writeFile(path.join(dir,"shots.txt"),shots.map(s => "file '" + s.filename + "'").join("\n")+"\n");
   await command("ffmpeg",["-v","error","-nostdin","-y","-f","concat","-safe","1","-i","shots.txt","-c","copy","source-video.mp4"],dir);
   return { provider: "registered-shot-sequence", shots };
