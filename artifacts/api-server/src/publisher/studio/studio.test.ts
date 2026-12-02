@@ -185,6 +185,21 @@ describe("studio authorization, provenance and meaningful failure states", () =>
     ])
       expect(() => validateRequest(invalid)).toThrow("INVALID_STUDIO_REQUEST");
   });
+  it("accepts ordered local shots and rejects ambiguous or oversized sequences", async () => {
+    const request = { ...input, assetId: undefined, shotAssetIds: ["cover", "scene"] };
+    expect(validateRequest(request).shotAssetIds).toEqual(["cover", "scene"]);
+    for (const change of [
+      { shotAssetIds: ["cover"] },
+      { shotAssetIds: ["cover", "cover"] },
+      { shotAssetIds: Array.from({length: 7}, (_, i) => String(i)) },
+      { shotAssetIds: ["a", "b", "c", "d", "e"], durationSeconds: 8 },
+      { assetId: "cover" },
+      { videoAssetId: "video" },
+      { imagePrompt: "remote" },
+    ]) expect(() => validateRequest({ ...request, ...change })).toThrow("INVALID_STUDIO_REQUEST");
+    await expect(runStudio({ ...request, authorizedResources: ["image.studio"] }, "image.studio"))
+      .rejects.toThrow("SHOT_SEQUENCE_REQUIRES_VIDEO");
+  });
   it("rejects missing permission, unknown fields, publication and oversized scripts before rendering", async () => {
     const fetcher = vi.spyOn(globalThis, "fetch");
     await expect(
