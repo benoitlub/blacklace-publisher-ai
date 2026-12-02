@@ -1,6 +1,7 @@
-import { readFile, writeFile, copyFile } from "node:fs/promises";
+import { readFile, writeFile, copyFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { command, probe, decode, fontPath, registeredAsset, StudioError } from "./runtime";
+import { produceImage } from "./image";
 import { measureAudio } from "./audio";
 import type { StudioRequest } from "./request";
 /**
@@ -33,6 +34,28 @@ export async function prepareGameplaySource(request: StudioRequest, dir: string)
     sourceDimensions: { width: v.width, height: v.height },
     imageDerivedFromVideo: true,
   };
+}
+export async function prepareShotSequence(request: StudioRequest, dir: string) {
+  const ids = request.shotAssetIds!;
+  const shots = [];
+  const totalFrames = Math.ceil(request.durationSeconds * 30);
+  for (const [i, assetId] of ids.entries()) {
+    const work = path.join(dir, "shot-work");
+    await mkdir(work);
+    try {
+      const provenance = await produceImage({ ...request, assetId, shotAssetIds: undefined }, work);
+      const filename = "shot-" + i + ".mp4";
+      const frames = Math.floor((i + 1) * totalFrames / ids.length) - Math.floor(i * totalFrames / ids.length);
+      await command("ffmpeg", ["-v","error","-nostdin","-y","-loop","1","-framerate","30","-i",path.join(work,"image.png"),
+        "-vf","zoompan=z='min(1+on*0.0005,1.08)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,format=yuv420p,setsar=1",
+        "-frames:v",String(frames),"-an","-c:v","libx264","-threads","2","-preset","fast",filename],dir);
+      if (i === 0) await copyFile(path.join(work,"image.png"),path.join(dir,"image.png"));
+      shots.push({ assetId, filename, frames, provenance });
+    } finally { await rm(work,{recursive:true,force:true}); }
+  }
+  await writeFile(path.join(dir,"shots.txt"),shots.map(s => "file '" + s.filename + "'").join("\n")+"\n");
+  await command("ffmpeg",["-v","error","-nostdin","-y","-f","concat","-safe","1","-i","shots.txt","-c","copy","source-video.mp4"],dir);
+  return { provider: "registered-shot-sequence", shots };
 }
 const stamp = (n: number, ass = false) => {
   const ms = Math.round(n * (ass ? 100 : 1000)),
@@ -92,7 +115,7 @@ export async function produceVideo(
     title: request.title,
     durationSeconds: request.durationSeconds,
     format: { width: 1080, height: 1920, fps: 30 },
-    visualSource: request.videoAssetId
+    visualSource: request.shotAssetIds ? { kind: "registered-shot-sequence", assetIds: request.shotAssetIds, motion: "zoom-and-cut" } : request.videoAssetId
       ? { kind: "registered-video", assetId: request.videoAssetId, motion: "source-loop" }
       : { kind: "still-image", filename: "image.png", motion: "slow-zoom" },
     beats: captions.map((s, index) => ({
@@ -102,7 +125,7 @@ export async function produceVideo(
   }, null, 2) + "\n");
   await writeFile(path.join(dir, "title.txt"), request.title);
   const font = await fontPath();
-  const movingSource = !!request.videoAssetId;
+  const movingSource = !!request.videoAssetId || !!request.shotAssetIds;
   const filter = `${movingSource
     ? "fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x0c0814,setsar=1"
     : "zoompan=z='min(max(zoom,pzoom)+0.00007,1.045)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30"},drawbox=x=0:y=130:w=iw:h=170:color=0x0c0814@0.92:t=fill,drawtext=fontfile='${font}':textfile=title.txt:expansion=none:fontcolor=white:fontsize=64:x=(w-text_w)/2:y=180,subtitles=captions.ass,format=yuv420p,setsar=1`;
@@ -267,8 +290,8 @@ export async function produceVideo(
     synchronizedCaptionCount: captions.length,
     subtitleTiming:
       "per-sentence measured TTS durations; no word-level alignment",
-    animation: movingSource ? "verified source footage from the registered video asset" : "slow image zoom; no inferred character or gameplay animation",
-    sourceKind: movingSource ? "real-gameplay-video" : "still-image",
+    animation: request.shotAssetIds ? "registered still images with zoom and hard cuts" : movingSource ? "verified source footage from the registered video asset" : "slow image zoom; no inferred character or gameplay animation",
+    sourceKind: request.shotAssetIds ? "registered-shot-sequence" : movingSource ? "real-gameplay-video" : "still-image",
     distinctSampledFrames: new Set(frameHashes).size,
     imageMotionOutsideCaptions: imageMotion,
   };
