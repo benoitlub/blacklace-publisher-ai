@@ -2,18 +2,18 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-11-30",
+  "generatedDate": "2026-12-02",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1054512829",
-      "name": "vllm-project/vllm-omni",
-      "url": "https://github.com/vllm-project/vllm-omni",
-      "summary": "A framework for efficient model inference with omni-modality models",
-      "stars": 8033,
-      "updatedAt": "2026-11-30T19:42:28Z",
-      "license": "Apache-2.0",
+      "id": "1405248424",
+      "name": "masonmosen/muse-video-prompt-skill",
+      "url": "https://github.com/masonmosen/muse-video-prompt-skill",
+      "summary": "Prompt engineering workflow skill for Muse built-in video generation (Muse Video): six-part prompt templates → generation → multi-segment stitching → frame verification. Muse 内置视频提示词实战：写提示词 → 生成 → 拼长片 → 抽帧验证。",
+      "stars": 434,
+      "updatedAt": "2026-12-02T03:25:45Z",
+      "license": "MIT",
       "score": 100,
       "capabilities": [
         "video.generate",
@@ -43,14 +43,14 @@
       }
     },
     {
-      "id": "1334422511",
-      "name": "rogerwu188/qingshan-short-drama-production-line",
-      "url": "https://github.com/rogerwu188/qingshan-short-drama-production-line",
-      "summary": "MIT-licensed end-to-end AI short-drama engine: script, shots, SD2/H3 video, QA, editing, and YouTube/Douyin release.",
-      "stars": 8,
-      "updatedAt": "2026-11-30T19:14:26Z",
+      "id": "1446777618",
+      "name": "adimaulanat/claude-skills",
+      "url": "https://github.com/adimaulanat/claude-skills",
+      "summary": "Claude Code skills for video: storyboard to narrated explainer, HyperFrames Shorts/Reels/TikTok, reference mirroring, platform captions",
+      "stars": 0,
+      "updatedAt": "2026-12-02T02:45:14Z",
       "license": "MIT",
-      "score": 92,
+      "score": 86,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -79,82 +79,12 @@
       }
     },
     {
-      "id": "1233956613",
-      "name": "ffroliva/gflow-cli",
-      "url": "https://github.com/ffroliva/gflow-cli",
-      "summary": "MCP server and CLI for Google Flow: generate Veo 3.1 and Omni video and Nano Banana / Imagen images from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Free, MIT, on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.",
-      "stars": 1302,
-      "updatedAt": "2026-11-30T18:18:04Z",
-      "license": "MIT",
-      "score": 91,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1393558411",
-      "name": "ZLHad/OpenVideoHarness",
-      "url": "https://github.com/ZLHad/OpenVideoHarness",
-      "summary": "A controllable workflow for making videos with code, open source: say one sentence, a coding agent (Claude Code, Codex) writes the code and renders the film, and you direct every step in a visual Studio. 用代码做视频的一套可控工作流：说一句话，agent 写代码出片；每一步看得见、改得动、能重做，你在 Studio 里当导演。",
-      "stars": 49,
-      "updatedAt": "2026-11-30T18:56:23Z",
-      "license": "MIT",
-      "score": 82,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
       "id": "1231135337",
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "The World's First Virtual Terminal for AI Agents",
-      "stars": 3950,
-      "updatedAt": "2026-11-30T19:43:11Z",
+      "stars": 3954,
+      "updatedAt": "2026-12-02T03:34:58Z",
       "license": "Apache-2.0",
       "score": 80,
       "capabilities": [
@@ -183,14 +113,52 @@
       }
     },
     {
-      "id": "1153981814",
-      "name": "khalidsaidi/ragmap",
-      "url": "https://github.com/khalidsaidi/ragmap",
-      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
-      "stars": 7,
-      "updatedAt": "2026-11-30T19:37:05Z",
-      "license": "MIT",
+      "id": "1293548427",
+      "name": "Blizaine/Maestro",
+      "url": "https://github.com/Blizaine/Maestro",
+      "summary": "An all-in-one, 100% local AI video, image, and music studio. Director mode plans full music videos and short films from a single prompt. Built on the WanGP pipeline. Install via Pinokio.",
+      "stars": 1054,
+      "updatedAt": "2026-12-02T03:16:43Z",
+      "license": "NOASSERTION",
       "score": 77,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [
+        "license-review-required"
+      ],
+      "decision": "needs-review",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1214395862",
+      "name": "kitepon/Caveat",
+      "url": "https://github.com/kitepon/Caveat",
+      "summary": "Long-term memory layer for Claude Code and Codex — markdown-in-git knowledge base, SQLite FTS5 retrieval, MCP, and native agent hooks.",
+      "stars": 3,
+      "updatedAt": "2026-12-02T01:15:22Z",
+      "license": "MIT",
+      "score": 76,
       "capabilities": [
         "visual.generate",
         "tool.search",
@@ -218,12 +186,255 @@
       }
     },
     {
-      "id": "254328371",
-      "name": "NangoHQ/nango",
-      "url": "https://github.com/NangoHQ/nango",
-      "summary": "Connect your agents to 1,600+ APIs.",
-      "stars": 13355,
-      "updatedAt": "2026-11-30T19:35:34Z",
+      "id": "1479663733",
+      "name": "Anil-matcha/HappyWan-API",
+      "url": "https://github.com/Anil-matcha/HappyWan-API",
+      "summary": "Uncensored HappyWan API & Spicy Happy-Wan API: Python client + Wan 3 / HappyHorse 1.1 / Wan 3.0 Spicy reference-to-video examples via MuAPI",
+      "stars": 1,
+      "updatedAt": "2026-12-02T03:23:55Z",
+      "license": "MIT",
+      "score": 74,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1480172680",
+      "name": "Anil-matcha/happywan-comfyui",
+      "url": "https://github.com/Anil-matcha/happywan-comfyui",
+      "summary": "Uncensored HappyWan API & Spicy Happy-Wan API ComfyUI nodes: Wan 3.0, HappyHorse 1.1 & Wan 3.0 Spicy video via MuAPI, no GPU needed",
+      "stars": 0,
+      "updatedAt": "2026-12-02T03:23:07Z",
+      "license": "MIT",
+      "score": 72,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1480172933",
+      "name": "Anil-matcha/happywan-mcp",
+      "url": "https://github.com/Anil-matcha/happywan-mcp",
+      "summary": "Uncensored HappyWan API & Spicy Happy-Wan API MCP server for Claude, Cursor and any MCP client: Wan 3.0, HappyHorse 1.1 & Wan 3.0 Spicy video via MuAPI",
+      "stars": 0,
+      "updatedAt": "2026-12-02T03:23:25Z",
+      "license": "MIT",
+      "score": 72,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1480143685",
+      "name": "HollowGlow48271596/storefront-release-video-python",
+      "url": "https://github.com/HollowGlow48271596/storefront-release-video-python",
+      "summary": "Typed Python service for developer-tools release clips and expiring storefront links",
+      "stars": 0,
+      "updatedAt": "2026-12-02T02:47:11Z",
+      "license": "MIT",
+      "score": 72,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1462391898",
+      "name": "mhsatgit/compasslink",
+      "url": "https://github.com/mhsatgit/compasslink",
+      "summary": "CompassLink3D is a real-time Android-to-PC sensor streaming application that transforms your smartphone into a 3D orientation tracker. Connect via USB or wireless ADB debugging to visualize live 360° device rotations, monitor motion sensor data, and explore interactive 3D visualization through a desktop dashboard.",
+      "stars": 0,
+      "updatedAt": "2026-12-01T17:30:11Z",
+      "license": "MIT",
+      "score": 72,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1309158860",
+      "name": "backenly/backenly",
+      "url": "https://github.com/backenly/backenly",
+      "summary": "Autonomous backend platform. Your coding agent builds it over MCP, Backenly keeps it running: Postgres, REST APIs, auth, storage, realtime, and functions, with every change governed, verified, and reversible.",
+      "stars": 102,
+      "updatedAt": "2026-12-02T03:06:16Z",
+      "license": "Apache-2.0",
+      "score": 70,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1437922467",
+      "name": "iammrduncan/fxbot",
+      "url": "https://github.com/iammrduncan/fxbot",
+      "summary": "AI assistants that do real work, built your way, on your   own machine. Any model, hosted or local, from any browser or the fxbot app   on your phone. Open source.",
+      "stars": 29,
+      "updatedAt": "2026-12-02T01:26:56Z",
+      "license": "Apache-2.0",
+      "score": 67,
+      "capabilities": [
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1283907968",
+      "name": "oomol-lab/open-connector",
+      "url": "https://github.com/oomol-lab/open-connector",
+      "summary": "Open-source auth gateway connecting 1700+ SaaS providers to AI agents through SDK, CLI, MCP, HTTP, and OpenAPI.",
+      "stars": 6327,
+      "updatedAt": "2026-12-02T03:19:11Z",
       "license": "NOASSERTION",
       "score": 67,
       "capabilities": [
@@ -255,153 +466,14 @@
       }
     },
     {
-      "id": "1455925649",
-      "name": "henryk86/whisky-collection-manager",
-      "url": "https://github.com/henryk86/whisky-collection-manager",
-      "summary": "Self-hosted whisky collection manager with insurance documentation, 3D storage planning, tasting flights and encrypted backups.",
-      "stars": 1,
-      "updatedAt": "2026-11-30T19:32:23Z",
+      "id": "1077757315",
+      "name": "lzehrung/codegraph",
+      "url": "https://github.com/lzehrung/codegraph",
+      "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
+      "stars": 11,
+      "updatedAt": "2026-12-02T03:08:57Z",
       "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1255917800",
-      "name": "vb2250158/RabiRoute",
-      "url": "https://github.com/vb2250158/RabiRoute",
-      "summary": "Self-hosted gateway that bridges QQ, WeChat/WeCom and Feishu chat to your existing Codex or agent task — remote control from your phone, schedules and role context. | 自托管 AI 消息网关：把 QQ、微信、飞书接到你已有的 Codex / Agent 任务，支持手机远程、定时任务和角色上下文。",
-      "stars": 494,
-      "updatedAt": "2026-11-30T18:27:10Z",
-      "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1248611389",
-      "name": "saurabh-sugandh/VidCraft",
-      "url": "https://github.com/saurabh-sugandh/VidCraft",
-      "summary": "VidCraft is a Python application that takes your raw idea or rough notes and turns them into a fully produced YouTube-ready video. ",
-      "stars": 0,
-      "updatedAt": "2026-11-30T19:09:00Z",
-      "license": "NOASSERTION",
-      "score": 59,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1437278903",
-      "name": "faxforagents/sdk-typescript",
-      "url": "https://github.com/faxforagents/sdk-typescript",
-      "summary": "Fax for Agents is a fax API, a hosted MCP server and SDKs built so AI agents can send and receive faxes. It is made by JSB Holdings LLC.",
-      "stars": 0,
-      "updatedAt": "2026-11-30T18:12:38Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1416076525",
-      "name": "hey-research-lab/hey-goat-plugin",
-      "url": "https://github.com/hey-research-lab/hey-goat-plugin",
-      "summary": "GOAT SDK plugin for HEY Research Lab's public API: Robinhood Chain builder research for AI agents — still building, what shipped, what changed and what is unknown, with evidence ids.",
-      "stars": 0,
-      "updatedAt": "2026-11-30T18:42:44Z",
-      "license": "MIT",
-      "score": 58,
+      "score": 64,
       "capabilities": [
         "tool.search",
         "knowledge.search"
@@ -428,95 +500,24 @@
       }
     },
     {
-      "id": "1440080400",
-      "name": "Rhuthvija/exoplanet_explorer",
-      "url": "https://github.com/Rhuthvija/exoplanet_explorer",
-      "summary": "SOLICE: an AI-powered 3D explorer for 6,000+ real exoplanets from NASA's Exoplanet Archive, with a grounded AI astronomer, habitability dashboard and cinematic WebGL intro.",
-      "stars": 0,
-      "updatedAt": "2026-11-30T15:22:11Z",
+      "id": "1153981814",
+      "name": "khalidsaidi/ragmap",
+      "url": "https://github.com/khalidsaidi/ragmap",
+      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
+      "stars": 7,
+      "updatedAt": "2026-12-02T02:53:24Z",
       "license": "MIT",
-      "score": 58,
+      "score": 63,
       "capabilities": [
-        "visual.generate",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1477884068",
-      "name": "xq1234567851/exploded-view-studio",
-      "url": "https://github.com/xq1234567851/exploded-view-studio",
-      "summary": "纯前端、无构建步骤的 Three.js 机器爆炸图查看器:实心剖切、运动副运转、点击聚焦、滚动叙事 · No-build Three.js exploded-view viewer with capped cross-sections, kinematics and scroll story",
-      "stars": 0,
-      "updatedAt": "2026-11-30T13:35:48Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1174743926",
-      "name": "itlackey/akm",
-      "url": "https://github.com/itlackey/akm",
-      "summary": "Agent Knowledge Manager (akm). A CLI tool to manage AI agent knowledge, memories, skills, and  more.",
-      "stars": 70,
-      "updatedAt": "2026-11-30T18:00:08Z",
-      "license": "MPL-2.0",
-      "score": 56,
-      "capabilities": [
-        "visual.generate",
         "tool.search",
         "knowledge.search"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
+      "riskFlags": [],
+      "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
