@@ -223,6 +223,19 @@ export async function produceVideo(
     ],
     dir,
   );
+  // Review evidence: sample the entire timeline, not just the poster.
+  const columns = 4;
+  const rows = Math.ceil(Math.ceil(duration) / columns);
+  await command("ffmpeg", ["-v","error","-nostdin","-y","-i","short.mp4",
+    "-vf", `fps=1:start_time=0,scale=180:320,tile=${columns}x${rows}:padding=4:margin=4`,
+    "-frames:v","1","-threads","2","contact.jpg"], dir);
+  await writeFile(path.join(dir,"motion-review.json"), JSON.stringify({
+    version: 1, status: "awaiting-creative-review", contactSheet: "contact.jpg",
+    sampleIntervalSeconds: 1, columns, rows,
+    criteria: ["first-two-seconds","mobile-readability","motion-quality","visual-variety","audio-sync"],
+    scores: null, publicationApproved: false,
+    limitations: "Still frames cannot verify motion smoothness or audio synchronization."
+  }, null, 2) + "\n");
   const frames = await command(
     "ffmpeg",
     [
