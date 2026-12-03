@@ -87,6 +87,8 @@ jobs:
           STUDIO_PROOF_PATH: /tmp/studio-e2e-proof.json
           STUDIO_ARTIFACT_DIR: /tmp/studio-e2e-files
         run: pnpm --filter @workspace/scripts exec tsx --test ./studio-e2e.test.mts
+      - name: Test Gmail intake over Composio
+        run: node --test scripts/gerard-mail-studio.test.mjs
       - name: Read-only production provider metadata
         env:
           STUDIO_AUDIT_PATH: /tmp/studio-provider-audit.json
