@@ -67,7 +67,7 @@ export async function intake({ gmail, messageId }) {
     if (!Object.hasOwn(formats, mimeType)) throw new Error("gmail-attachment-type-unsupported");
     const [extension, matches] = formats[mimeType];
     const payload = body.attachmentId
-      ? await gmail(`messages/${messageId}/attachments/${encodeURIComponent(body.attachmentId)}`)
+      ? await gmail(`messages/${messageId}/attachments/${encodeURIComponent(body.attachmentId)}`, { id: body.attachmentId, extension, size: body.size })
       : body;
     const bytes = decode(payload.data, body.size);
     if (bytes.length !== body.size || !matches(bytes)) throw new Error("gmail-attachment-signature-invalid");
@@ -85,18 +85,57 @@ export async function intake({ gmail, messageId }) {
   return { brief, assets: [...assets.values()] };
 }
 
-async function main() {
-  const [messageId, output, requestFile] = process.argv.slice(2);
-  const token = process.env.GERARD_GMAIL_ACCESS_TOKEN;
-  if (!token || !output) throw new Error("recipient OAuth access token and private output directory required");
-  const gmail = async (endpoint) => {
-    const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/" + endpoint, {
-      headers: { Authorization: "Bearer " + token },
+export function composioMailbox({ apiKey, accountId, entityId, request = fetch }) {
+  if (!apiKey || !accountId || !entityId) throw new Error("gerard-composio-connection-not-configured");
+  async function execute(slug, args = {}) {
+    const response = await request("https://backend.composio.dev/api/v3.1/tools/execute/" + slug, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": apiKey },
+      body: JSON.stringify({ arguments: { user_id: "me", ...args }, connected_account_id: accountId, entity_id: entityId }),
       signal: AbortSignal.timeout(30_000),
     });
-    if (!response.ok) throw new Error("gmail-read-failed-" + response.status);
-    return response.json();
+    if (!response.ok) throw new Error("composio-gmail-http-" + response.status);
+    const result = await response.json();
+    if (result.successful !== true || !result.data) throw new Error("composio-gmail-tool-failed-" + slug);
+    return result.data;
+  }
+
+  return async (endpoint, attachment) => {
+    if (endpoint === "profile") return execute("GMAIL_GET_PROFILE");
+    const [, messageId] = endpoint.split("/");
+    if (!attachment) {
+      const result = await execute("GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID", {
+        message_id: messageId.split("?")[0], format: "full",
+      });
+      return { id: result.messageId, labelIds: result.labelIds, payload: result.payload };
+    }
+    const result = await execute("GMAIL_GET_ATTACHMENT", {
+      message_id: messageId, attachment_id: attachment.id, file_name: "studio-input" + attachment.extension,
+    });
+    const url = new URL(result.file?.s3url ?? "");
+    if (url.protocol !== "https:" || !/^temp\.[a-f0-9]+\.r2\.cloudflarestorage\.com$/.test(url.hostname) ||
+        url.username || url.password || url.port) throw new Error("composio-attachment-host-unexpected");
+    const response = await request(url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
+    if (!response.ok || !response.body) throw new Error("composio-attachment-download-failed");
+    let size = 0;
+    const chunks = [];
+    for await (const chunk of response.body) {
+      size += chunk.length;
+      if (size > attachment.size) throw new Error("gmail-attachment-limit");
+      chunks.push(chunk);
+    }
+    return { data: Buffer.concat(chunks).toString("base64url") };
   };
+}
+
+async function main() {
+  const [messageId, output, requestFile] = process.argv.slice(2);
+  if (!output) throw new Error("private output directory required");
+  const gmail = composioMailbox({
+    apiKey: process.env.COMPOSIO_API_KEY || process.env.Composio2,
+    accountId: process.env.GERARD_COMPOSIO_GMAIL_ACCOUNT_ID,
+    entityId: process.env.COMPOSIO_USER_ID,
+  });
   const { brief, assets } = await intake({ gmail, messageId });
   await mkdir(resolve(output), { recursive: true, mode: 0o700 });
   const dir = await mkdtemp(join(resolve(output), messageId + "-"));
