@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { intake } from "./gerard-mail-studio.mjs";
+import { composioMailbox, intake } from "./gerard-mail-studio.mjs";
 
 const messageId = "1a238c6f69293e70";
 const clip = Buffer.from("0000ftypisom").toString("base64url");
@@ -45,4 +45,31 @@ test("rejects the sender mailbox, failed authentication and mismatched media", a
   const mismatch = testMail();
   mismatch.payload.parts[1].mimeType = "image/png";
   await assert.rejects(intake({ gmail: gmail(mismatch), messageId }), /signature-invalid/);
+});
+
+test("uses Gérard's Composio account and downloads without forwarding the API key", async () => {
+  const calls = [];
+  const mail = testMail();
+  const request = async (url, options) => {
+    if (url instanceof URL) {
+      assert.equal(options.headers, undefined);
+      assert.equal(options.redirect, "error");
+      return new Response(Buffer.from(clip, "base64url"));
+    }
+    const input = JSON.parse(options.body);
+    assert.equal(input.connected_account_id, "gerard-account");
+    assert.equal(input.entity_id, "gerard-entity");
+    const slug = url.split("/").at(-1);
+    calls.push(slug);
+    const data = {
+      GMAIL_GET_PROFILE: { emailAddress: "gerardpoulpefiction@gmail.com" },
+      GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID: { ...mail, messageId },
+      GMAIL_GET_ATTACHMENT: { file: { s3url: "https://temp.abcd.r2.cloudflarestorage.com/rush.mp4" } },
+    }[slug];
+    return Response.json({ successful: true, data });
+  };
+  const connection = composioMailbox({ apiKey: "test-key", accountId: "gerard-account", entityId: "gerard-entity", request });
+  const result = await intake({ gmail: connection, messageId });
+  assert.equal(result.assets.length, 1);
+  assert.deepEqual(calls, ["GMAIL_GET_PROFILE", "GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID", "GMAIL_GET_ATTACHMENT"]);
 });
