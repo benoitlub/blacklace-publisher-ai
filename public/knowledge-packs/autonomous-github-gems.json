@@ -2,19 +2,19 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-04",
+  "generatedDate": "2026-12-05",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1054512829",
-      "name": "vllm-project/vllm-omni",
-      "url": "https://github.com/vllm-project/vllm-omni",
-      "summary": "A framework for efficient model inference with omni-modality models",
-      "stars": 8113,
-      "updatedAt": "2026-12-04T14:52:54Z",
-      "license": "Apache-2.0",
-      "score": 94,
+      "id": "1233956613",
+      "name": "ffroliva/gflow-cli",
+      "url": "https://github.com/ffroliva/gflow-cli",
+      "summary": "MCP server and CLI for Google Flow: generate Veo 3.1 and Omni video and Nano Banana / Imagen images from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Free, MIT, on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.",
+      "stars": 1512,
+      "updatedAt": "2026-12-05T15:33:23Z",
+      "license": "MIT",
+      "score": 91,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -42,12 +42,118 @@
       }
     },
     {
+      "id": "1234288496",
+      "name": "proffitteoy/ManiMind",
+      "url": "https://github.com/proffitteoy/ManiMind",
+      "summary": "Turn papers and notes into reviewable mathematical explainer videos with HTML, Manim, and SVG.",
+      "stars": 1,
+      "updatedAt": "2026-12-05T14:52:51Z",
+      "license": "MIT",
+      "score": 88,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1181761989",
+      "name": "gaopengbin/cesium-mcp",
+      "url": "https://github.com/gaopengbin/cesium-mcp",
+      "summary": "Protocol-agnostic CesiumJS AI control runtime for MCP, WebMCP, function calling, and browser agents.",
+      "stars": 155,
+      "updatedAt": "2026-12-05T03:23:22Z",
+      "license": "MIT",
+      "score": 85,
+      "capabilities": [
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1401664277",
+      "name": "alexshpunt/pi-agent-computer-use",
+      "url": "https://github.com/alexshpunt/pi-agent-computer-use",
+      "summary": "Computer use for the Pi coding agent — Windows apps, browsers and desktops through native UI trees, screenshots and real input.",
+      "stars": 111,
+      "updatedAt": "2026-12-05T15:41:22Z",
+      "license": "MIT",
+      "score": 84,
+      "capabilities": [
+        "video.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
       "id": "1231135337",
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "The World's First Virtual Terminal for AI Agents",
-      "stars": 3974,
-      "updatedAt": "2026-12-04T15:12:02Z",
+      "stars": 3986,
+      "updatedAt": "2026-12-05T13:05:30Z",
       "license": "Apache-2.0",
       "score": 80,
       "capabilities": [
@@ -76,84 +182,14 @@
       }
     },
     {
-      "id": "1480336445",
-      "name": "qualixar/antigravity-studio",
-      "url": "https://github.com/qualixar/antigravity-studio",
-      "summary": "Human-in-the-loop AI film & brand studio orchestrator for Google Antigravity and Google's Creative Ecosystem (Director Mode + Autopilot Mode, 14 MCP tools, MIT).",
-      "stars": 3,
-      "updatedAt": "2026-12-04T14:47:31Z",
+      "id": "1188368117",
+      "name": "Expert-Vision-Software/gemiterm",
+      "url": "https://github.com/Expert-Vision-Software/gemiterm",
+      "summary": "A Bun-native CLI to access the Gemini web app conversations and leverage it in conjunction with your local agent & harness.. ",
+      "stars": 6,
+      "updatedAt": "2026-12-05T13:08:54Z",
       "license": "MIT",
-      "score": 76,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1483643728",
-      "name": "JY-Johnson/media-hub",
-      "url": "https://github.com/JY-Johnson/media-hub",
-      "summary": "Unified multi-provider AI image & video generation Agent Skill and CLI (OpenAI-compatible, Chat multimodal, Async REST, Custom adapters)",
-      "stars": 0,
-      "updatedAt": "2026-12-04T15:20:58Z",
-      "license": "MIT",
-      "score": 72,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1471036625",
-      "name": "saywhy-dev/inkade",
-      "url": "https://github.com/saywhy-dev/inkade",
-      "summary": "Inkade — ADE-Native Personal Knowledge Hub",
-      "stars": 0,
-      "updatedAt": "2026-12-04T13:32:06Z",
-      "license": "MIT",
-      "score": 72,
+      "score": 77,
       "capabilities": [
         "visual.generate",
         "tool.search",
@@ -181,64 +217,25 @@
       }
     },
     {
-      "id": "1152014383",
-      "name": "ArcReel/ArcReel",
-      "url": "https://github.com/ArcReel/ArcReel",
-      "summary": "AI Agent 驱动的开源可自部署视频工作台：将小说与剧本转为角色、场景、道具资产、分镜、视频和剪映草稿，支持跨镜头一致性、多供应商与费用追踪 | Self-hosted AI video workspace for stories, storyboards and short-form video production",
-      "stars": 7073,
-      "updatedAt": "2026-12-04T14:55:46Z",
-      "license": "AGPL-3.0",
-      "score": 67,
+      "id": "1467594690",
+      "name": "cinewright/cinewright",
+      "url": "https://github.com/cinewright/cinewright",
+      "summary": "A locally running platform for image, video, and audio generation using open-weight models.",
+      "stars": 0,
+      "updatedAt": "2026-12-05T15:32:43Z",
+      "license": "MIT",
+      "score": 72,
       "capabilities": [
         "video.generate",
         "visual.generate",
         "tool.search"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
+      "riskFlags": [],
+      "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
         "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "254328371",
-      "name": "NangoHQ/nango",
-      "url": "https://github.com/NangoHQ/nango",
-      "summary": "Connect your agents to 1,600+ APIs.",
-      "stars": 13380,
-      "updatedAt": "2026-12-04T15:14:09Z",
-      "license": "NOASSERTION",
-      "score": 67,
-      "capabilities": [
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -260,43 +257,9 @@
       "url": "https://github.com/lzehrung/codegraph",
       "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
       "stars": 12,
-      "updatedAt": "2026-12-04T12:45:13Z",
+      "updatedAt": "2026-12-05T12:51:20Z",
       "license": "MIT",
       "score": 65,
-      "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1153981814",
-      "name": "khalidsaidi/ragmap",
-      "url": "https://github.com/khalidsaidi/ragmap",
-      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
-      "stars": 8,
-      "updatedAt": "2026-12-04T15:21:09Z",
-      "license": "MIT",
-      "score": 64,
       "capabilities": [
         "tool.search",
         "knowledge.search"
@@ -328,7 +291,7 @@
       "url": "https://github.com/LanNguyenSi/agent-dx",
       "summary": "Monorepo workshop for agent-development tooling: orchestrator-workflow and okf-kit ship on npm; slop-detector is the AI-slop linter for PRs.",
       "stars": 6,
-      "updatedAt": "2026-12-04T15:19:32Z",
+      "updatedAt": "2026-12-05T15:45:37Z",
       "license": "MIT",
       "score": 63,
       "capabilities": [
@@ -357,28 +320,24 @@
       }
     },
     {
-      "id": "1482497245",
-      "name": "ai9app/ai9app-media-agent-skill",
-      "url": "https://github.com/ai9app/ai9app-media-agent-skill",
-      "summary": "Agent skill for Claude, ChatGPT, etc that lets a browser agent use the AI9app AI Media Agent page to make AI images, videos, avatars and voice. It uses the page's own controls and references, keeps AI Agent Mode off, and asks before spending credits.",
+      "id": "1215352208",
+      "name": "torsday/omnifocus-mcp",
+      "url": "https://github.com/torsday/omnifocus-mcp",
+      "summary": "An MCP server exposing the full OmniFocus surface to LLM agents.",
       "stars": 2,
-      "updatedAt": "2026-12-04T15:19:51Z",
-      "license": "UNKNOWN",
-      "score": 62,
+      "updatedAt": "2026-12-05T15:37:46Z",
+      "license": "MIT",
+      "score": 61,
       "capabilities": [
-        "video.generate",
-        "visual.generate",
         "tool.search",
         "knowledge.search"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
+      "riskFlags": [],
+      "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -400,7 +359,7 @@
       "url": "https://github.com/henryk86/whisky-collection-manager",
       "summary": "Self-hosted whisky collection manager with insurance documentation, 3D storage planning, tasting flights and encrypted backups.",
       "stars": 1,
-      "updatedAt": "2026-12-04T14:39:08Z",
+      "updatedAt": "2026-12-04T22:21:02Z",
       "license": "MIT",
       "score": 60,
       "capabilities": [
@@ -429,48 +388,14 @@
       }
     },
     {
-      "id": "1474122650",
-      "name": "jianxiaomiao/portal",
-      "url": "https://github.com/jianxiaomiao/portal",
-      "summary": "小淼的个人作品集与 Codeville 交互式 3D 小镇。用 Three.js 展示 Nexus、FlowOps 和 NewCrisp，并通过小镇漫游演示 API 请求、工单流转与实时客服。",
-      "stars": 1,
-      "updatedAt": "2026-12-04T10:46:08Z",
+      "id": "1484777625",
+      "name": "A-Raja/grok-cinema-studio",
+      "url": "https://github.com/A-Raja/grok-cinema-studio",
+      "summary": "Autonomous 4K AI Film Production Studio powered by xAI Grok Director & Grok Vision Multi-Take Quality Control",
+      "stars": 0,
+      "updatedAt": "2026-12-05T14:42:49Z",
       "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1461975424",
-      "name": "rschuft/i-am-the-director-now",
-      "url": "https://github.com/rschuft/i-am-the-director-now",
-      "summary": "Direct continuous AI video with sound on your own Windows PC. Start from an image, then type what happens next: LTX-2.5 renders each shot from where the last one ended. Includes a local Gemma director, FLUX.2 [klein] pictures, storyboards and character LoRA training. Rendering stays local. Requires an NVIDIA GPU; tested on an RTX 5090.",
-      "stars": 1,
-      "updatedAt": "2026-12-04T15:04:40Z",
-      "license": "MIT",
-      "score": 60,
+      "score": 58,
       "capabilities": [
         "video.generate",
         "visual.generate"
@@ -497,28 +422,91 @@
       }
     },
     {
-      "id": "1346380718",
-      "name": "faresmohamed260/renderlab",
-      "url": "https://github.com/faresmohamed260/renderlab",
-      "summary": "Production AI media workspace for durable image/video generation, editing, animation, and ComfyUI workflow orchestration.",
+      "id": "1030491554",
+      "name": "mohitmishra786/repo2video",
+      "url": "https://github.com/mohitmishra786/repo2video",
+      "summary": "Turn any GitHub repository into a narrated code walkthrough video. Open source, self-hosted.",
       "stars": 0,
-      "updatedAt": "2026-12-04T15:19:59Z",
-      "license": "UNKNOWN",
-      "score": 59,
+      "updatedAt": "2026-12-05T15:35:31Z",
+      "license": "MIT",
+      "score": 58,
       "capabilities": [
         "video.generate",
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
+        "visual.generate"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
+      "riskFlags": [],
+      "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1126839162",
+      "name": "nostitos/utxo-timelapse",
+      "url": "https://github.com/nostitos/utxo-timelapse",
+      "summary": "Every unspent Bitcoin output since 2009, as a 3D landscape you can fly through and a 4K timelapse you can pause and inspect. Exact block-by-block replay, full output history and the whole open pipeline.",
+      "stars": 0,
+      "updatedAt": "2026-12-05T03:06:50Z",
+      "license": "MIT",
+      "score": 58,
+      "capabilities": [
+        "video.generate",
+        "visual.generate"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1339028491",
+      "name": "HorusJiang/dsh-map-tools",
+      "url": "https://github.com/HorusJiang/dsh-map-tools",
+      "summary": "给 DeepSeek Harness 的原生地图工具：驾车/公交/步行/骑行路线、地理编码、逆地理编码、POI 搜索。 Map & routing tools for DeepSeek Harness — native tools (no MCP) with a real map card in every answer, via Amap (高德) or free OSM/OSRM.",
+      "stars": 10,
+      "updatedAt": "2026-12-05T15:52:24Z",
+      "license": "MIT",
+      "score": 50,
+      "capabilities": [
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
