@@ -3,6 +3,7 @@ import path from "node:path";
 import { executeMistralText } from "../../services/mistral-text";
 import {
   command,
+  registeredAsset,
   probe,
   hash,
   StudioError,
@@ -157,7 +158,11 @@ export async function produceAudio(
     path.join(dir, "script.json"),
     JSON.stringify(script, null, 2) + "\n",
   );
+  const imported = request.voiceAssetIds;
+  const importedRights: unknown[] = [];
+  let modelHash: string | undefined;
   const model = process.env.PIPER_MODEL;
+  if (!imported) {
   if (!model) throw new StudioError("PIPER_MODEL_REQUIRED");
   let config: any;
   try {
@@ -170,13 +175,14 @@ export async function produceAudio(
     !String(config.espeak?.voice).startsWith("fr")
   )
     throw new StudioError("FRENCH_VOICE_REQUIRED");
-  const modelHash = hash(await readFile(model));
+  modelHash = hash(await readFile(model));
   if (
     modelHash !== SIWIS_MODEL_HASH ||
     (process.env.PIPER_MODEL_SHA256 &&
       modelHash !== process.env.PIPER_MODEL_SHA256)
   )
     throw new StudioError("PIPER_MODEL_HASH_REQUIRED_OR_MISMATCH");
+  }
   const segments: {
       text: string;
       caption: string;
@@ -192,9 +198,16 @@ export async function produceAudio(
     const s = script.segments[i],
       name = `voice-${i}.wav`;
     await writeFile(path.join(dir, `voice-${i}.txt`), s.text);
-    await command(process.env.PIPER_BIN || "piper", [
+    if (imported) {
+      const asset = await registeredAsset(imported[i]!, request.parcelId);
+      const source = await probe(asset.file);
+      if (!source.streams.some(s => s.codec_type === "audio" && (s.codec_name === "mp3" || String(s.codec_name).startsWith("pcm_"))) || source.streams.some(s => s.codec_type === "video" && !s.disposition?.attached_pic) || !(Number(source.format.duration) > 0 && Number(source.format.duration) <= request.durationSeconds)) throw new StudioError("IMPORTED_VOICE_INVALID");
+      await decode(asset.file);
+      await command("ffmpeg", ["-v","error","-nostdin","-y","-i",asset.file,"-map","0:a:0","-ar","48000","-ac","1","-c:a","pcm_s16le",path.join(dir,name)]);
+      importedRights.push({id:asset.id,sha256:asset.sha256,rights:asset.rights});
+    } else await command(process.env.PIPER_BIN || "piper", [
       "--model",
-      model,
+      model!,
       "--input-file",
       path.join(dir, `voice-${i}.txt`),
       "--output-file",
@@ -356,7 +369,7 @@ export async function produceAudio(
     durationSeconds: request.durationSeconds,
     speechEndSeconds: segments.at(-1)!.end,
     loudness: measured,
-    voice: {
+    voice: imported ? {provider:"registered-import", assets:importedRights} : {
       provider: "piper-local",
       language: "fr_FR",
       modelSha256: modelHash,

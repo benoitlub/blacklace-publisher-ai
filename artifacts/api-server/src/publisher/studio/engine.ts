@@ -174,7 +174,7 @@ export async function runStudio(
     if (
       !dependencies.checks.ffmpeg ||
       !dependencies.checks.ffprobe ||
-      (capability !== "image.studio" && !dependencies.checks.piper) ||
+      (capability !== "image.studio" && !request.voiceAssetIds && !dependencies.checks.piper) ||
       (capability === "video.studio" && !dependencies.checks.font)
     )
       throw new StudioError("STUDIO_RUNTIME_UNAVAILABLE");
