@@ -1,4 +1,5 @@
 import { publicationVeto } from "./publication-veto";
+import { emaStudioSource } from "./gerard-studio-mail";
 import { bookCatalog, catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
 import { generateGeminiText } from "./gemini-text";
 import { searchPublicWeb, fetchPublicPage } from "./public-web-discovery";
@@ -1333,6 +1334,27 @@ async function findGerardGmail(env: Env) {
 // Gérard's autonomous outreach transport. GitHub OIDC binds this route to the
 // scheduled Gérard runtime on main. Every message includes Benoît in CC;
 // the database reservation is permanent even if the provider times out.
+app.post("/api/gerard/gmail/studio-source", async (c) => {
+  c.header("Cache-Control", "no-store");
+  const provided = c.req.header("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+  if (!(await verifyGerardGithubOidc(provided, "runtime-send"))) return c.json({status:"unauthorized"},401);
+  try {
+    const {connection,matches} = await findGerardGmail(c.env);
+    if (!connection) return c.json({status:"blocked",reason:matches>1?"gmail-identity-not-unique":"gmail-sender-identity-not-found"},409);
+    const source = await emaStudioSource((toolSlug,args) => executeComposioTool(c.env, {
+      toolSlug,arguments:args,connectedAccountId:connection.account.id,userId:connection.userId,
+      apiKeyOverride:connection.projectKey,timeoutMs:30000,
+    }));
+    return c.json(source);
+  } catch (error) {
+    // Expose only our fixed diagnostic codes, never a provider's private payload.
+    const codes = new Set(["gmail-read-tool-failed","gmail-source-invalid","gmail-owner-mail-not-verified",
+      "gmail-single-mp4-required","gmail-studio-source-not-unique","gmail-attachment-host-unexpected","gmail-source-id-mismatch"]);
+    const code = error instanceof Error && codes.has(error.message) ? error.message : "gmail-studio-source-unavailable";
+    return c.json({status:"blocked",reason:code,publicationEnabled:false},502);
+  }
+});
+
 app.post("/api/gerard/gmail/send", async (c) => {
   const provided = c.req.header("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
   if (!(await verifyGerardGithubOidc(provided, "runtime-send"))) return c.json({ status: "unauthorized" }, 401);
