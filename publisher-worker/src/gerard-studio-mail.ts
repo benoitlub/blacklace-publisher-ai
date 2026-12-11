@@ -43,3 +43,21 @@ export async function emaStudioSource(execute: (slug: string, args: Record<strin
   return {contract:'gerard-ema-studio-source-v1',status:'source-located',messageId:id,message,
     attachment:{id:attachment.body.attachmentId,size:attachment.body.size,url:url.href},publicationEnabled:false};
 }
+
+/** Explicit mission import, preserving the existing owner authentication checks. */
+export function verifiedMissionMessage(value: any, subject: string) {
+  if (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject)) throw Error('gmail-source-invalid');
+  const data = toolData(value);
+  const headers = data.payload?.headers;
+  if (!Array.isArray(headers)) throw Error('gmail-source-invalid');
+  const subjects = headers.filter((h: any) => h.name?.toLowerCase() === 'subject');
+  if (subjects.length !== 1 || subjects[0].value !== subject) throw Error('gmail-owner-mail-not-verified');
+  const flatten = (p: any): any[] => p.parts?.length ? p.parts.flatMap(flatten) : [p];
+  const files = flatten(data.payload).filter((p: any) => p.filename);
+  const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt'};
+  if (!files.length || files.length > 10 || files.some((p: any) => !allowed[p.mimeType] || !p.body?.attachmentId || !Number.isSafeInteger(p.body.size) || p.body.size < 1 || p.body.size > 20*1024*1024) || files.reduce((n: number,p: any)=>n+p.body.size,0)>25*1024*1024 || new Set(files.map((p:any)=>p.body.attachmentId)).size!==files.length) throw Error('gmail-mission-attachments-invalid');
+  // Reuse the established sender/recipient/DMARC validation with a synthetic
+  // attachment only after checking the actual subject and all actual files.
+  verifiedEmaMessage({...data,payload:{...data.payload,headers:headers.map((h:any)=>h.name?.toLowerCase()==='subject'?{...h,value:EMA_SUBJECT}:h),parts:[{filename:'validation.mp4',mimeType:'video/mp4',body:{attachmentId:'validation',size:12}}]}});
+  return {messageId:data.messageId ?? data.id,subject,missionNumber:Number(subject.match(/^Mission #([0-9]+)/)![1]),files:files.map((p:any)=>({id:p.body.attachmentId,size:p.body.size,mimeType:p.mimeType,extension:allowed[p.mimeType]}))};
+}
