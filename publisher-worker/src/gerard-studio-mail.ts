@@ -1,5 +1,7 @@
 /** Read the owner's existing Ema rush. No send, label change or publication. */
 export const EMA_SUBJECT = 'Rush Morphic joint — FLÛTE ET RE-FLÛTE ! — montage Publisher';
+const BLACKLACE_LEGACY_SUBJECT = 'Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator';
+const isBlacklaceMission = (subject: string) => subject === BLACKLACE_LEGACY_SUBJECT || /^Mission #[1-9][0-9]* — (?:Décors Blacklace Island|Nouveaux décors Blacklace Island)(?: — .{1,100})?$/u.test(subject);
 export const EMA_QUERY = 'in:inbox from:benoitlubert@gmail.com subject:"' + EMA_SUBJECT + '"';
 const record = (x: any): any => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
 export function toolData(value: any): any {
@@ -54,7 +56,8 @@ export function verifiedMissionMessage(value: any, subject: string) {
   if (subjects.length !== 1 || subjects[0].value !== subject) throw Error('gmail-owner-mail-not-verified');
   const flatten = (p: any): any[] => p.parts?.length ? p.parts.flatMap(flatten) : [p];
   const files = flatten(data.payload).filter((p: any) => p.filename);
-  const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt','application/zip':'zip','application/x-zip-compressed':'zip','image/webp':'webp','model/gltf-binary':'glb'};
+  const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt'};
+  if (isBlacklaceMission(subject)) Object.assign(allowed, {'application/zip':'zip','application/x-zip-compressed':'zip'});
   if (!files.length || files.length > 10 || files.some((p: any) => !Object.hasOwn(allowed,p.mimeType) || !p.body?.attachmentId || !Number.isSafeInteger(p.body.size) || p.body.size < 1 || p.body.size > 20*1024*1024) || files.reduce((n: number,p: any)=>n+p.body.size,0)>25*1024*1024 || new Set(files.map((p:any)=>p.body.attachmentId)).size!==files.length) throw Error('gmail-mission-attachments-invalid');
   // Reuse the established sender/recipient/DMARC validation with a synthetic
   // attachment only after checking the actual subject and all actual files.
