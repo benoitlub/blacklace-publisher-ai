@@ -138,8 +138,8 @@ function scoreSignal(signal: CuratorSignal, context: CuratorContext): CuratorSco
   const relevance = missionRelevance(signal, context);
   const evidence = evidenceQuality(signal);
   const duplicate = containsKnownCapability(signal, context) ? 0.7 : 0;
-  const cost = signal.estimatedMonthlyCost ?? 0;
-  const economy = clamp(1 - cost / 100);
+  const cost = signal.estimatedMonthlyCost;
+  const economy = typeof cost === "number" && Number.isFinite(cost) && cost >= 0 ? clamp(1 - cost / 100) : 0;
   const effort = clamp(signal.implementationEffort ?? 0.4);
   const reversibility = clamp(1 - ((signal.lockInRisk ?? 0.3) * 0.7 + effort * 0.3));
   const riskPenalty = clamp(((signal.platformRisk ?? 0.2) + (signal.lockInRisk ?? 0.3)) / 2);
