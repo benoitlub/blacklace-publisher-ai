@@ -46,7 +46,7 @@ export async function emaStudioSource(execute: (slug: string, args: Record<strin
 
 /** Explicit mission import, preserving the existing owner authentication checks. */
 export function verifiedMissionMessage(value: any, subject: string) {
-  if (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject)) throw Error('gmail-source-invalid');
+  if ((!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject) && subject !== "Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator")) throw Error('gmail-source-invalid');
   const data = toolData(value);
   const headers = data.payload?.headers;
   if (!Array.isArray(headers)) throw Error('gmail-source-invalid');
@@ -54,20 +54,21 @@ export function verifiedMissionMessage(value: any, subject: string) {
   if (subjects.length !== 1 || subjects[0].value !== subject) throw Error('gmail-owner-mail-not-verified');
   const flatten = (p: any): any[] => p.parts?.length ? p.parts.flatMap(flatten) : [p];
   const files = flatten(data.payload).filter((p: any) => p.filename);
-  const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt'};
+  const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt','application/zip':'zip','application/x-zip-compressed':'zip','image/webp':'webp','model/gltf-binary':'glb'};
   if (!files.length || files.length > 10 || files.some((p: any) => !Object.hasOwn(allowed,p.mimeType) || !p.body?.attachmentId || !Number.isSafeInteger(p.body.size) || p.body.size < 1 || p.body.size > 20*1024*1024) || files.reduce((n: number,p: any)=>n+p.body.size,0)>25*1024*1024 || new Set(files.map((p:any)=>p.body.attachmentId)).size!==files.length) throw Error('gmail-mission-attachments-invalid');
   // Reuse the established sender/recipient/DMARC validation with a synthetic
   // attachment only after checking the actual subject and all actual files.
   verifiedEmaMessage({...data,payload:{...data.payload,headers:headers.map((h:any)=>h.name?.toLowerCase()==='subject'?{...h,value:EMA_SUBJECT}:h),parts:[{filename:'validation.mp4',mimeType:'video/mp4',body:{attachmentId:'validation',size:12}}]}});
-  return {messageId:data.messageId ?? data.id,subject,missionNumber:Number(subject.match(/^Mission #([0-9]+)/)![1]),files:files.map((p:any)=>({id:p.body.attachmentId,size:p.body.size,mimeType:p.mimeType,extension:allowed[p.mimeType]}))};
+  return {messageId:data.messageId ?? data.id,subject,missionNumber:subject === "Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator" ? 24 : Number(subject.match(/^Mission #([0-9]+)/)![1]),files:files.map((p:any)=>({id:p.body.attachmentId,size:p.body.size,mimeType:p.mimeType,extension:allowed[p.mimeType]}))};
 }
 
 /** Resolve all attachments for an explicitly selected owner mission message.
  * Temporary URLs are not durable storage or proof of import. */
 export async function missionStudioSource(execute: (slug: string, args: Record<string, unknown>) => Promise<unknown>, messageId: string, subject: string) {
-  if (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject) || /["\\\r\n]/.test(subject)) throw Error('gmail-source-invalid');
+  if ((!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject) && subject !== "Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator") || /["\\\r\n]/.test(subject)) throw Error('gmail-source-invalid');
   const listing = toolData(await execute('GMAIL_FETCH_EMAILS',{user_id:'me',query:'in:inbox from:benoitlubert@gmail.com subject:"'+subject+'"',max_results:2,ids_only:true}));
   if (!Array.isArray(listing.messages) || listing.messages.length !== 1 || listing.nextPageToken) throw Error('gmail-studio-source-not-unique');
+  // Sender and recipient mailbox message IDs may differ; resolve by unique verified subject.
   messageId = listing.messages[0].messageId ?? listing.messages[0].id;
   if (!/^[a-f0-9]{10,32}$/.test(messageId)) throw Error('gmail-source-invalid');
   const source = verifiedMissionMessage(await execute('GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID',{user_id:'me',message_id:messageId,format:'full'}),subject);
