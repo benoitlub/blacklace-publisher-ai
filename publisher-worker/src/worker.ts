@@ -1362,7 +1362,7 @@ app.post("/api/gerard/gmail/mission-source", async (c) => {
   const input = asRecord(await c.req.json().catch(() => null));
   const messageId = stringValue(input.messageId) ?? "";
   const subject = stringValue(input.subject) ?? "";
-  if (!/^[a-f0-9]{10,32}$/.test(messageId) || !/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject)) return c.json({status:"invalid-mission"},400);
+  if (!/^[a-f0-9]{10,32}$/.test(messageId) || (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject) && subject !== "Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator")) return c.json({status:"invalid-mission"},400);
   try {
     const {connection,matches} = await findGerardGmail(c.env);
     if (!connection) return c.json({status:"blocked",reason:matches>1?"gmail-identity-not-unique":"gmail-sender-identity-not-found"},409);
