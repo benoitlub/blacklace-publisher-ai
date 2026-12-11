@@ -1,0 +1,30 @@
+name: Shared resource feedback
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: shared-resource-feedback
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/shared-resource-feedback.test.mjs
+      - run: node scripts/collect-shared-resource-feedback.mjs
+      - run: |
+          git config user.name "Publisher curator"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/shared-resource-feedback.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Collect shared resource evidence"
+          git pull --rebase
+          git push origin HEAD:main
