@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "publisher",
+  "resources": [
+    {
+      "id": "qwen3-4b-local",
+      "capabilities": [
+        "text.generate",
+        "json.generate"
+      ],
+      "cost": {
+        "kind": "free-standard-runner",
+        "incrementalApiCostEur": 0
+      },
+      "license": "Apache-2.0",
+      "runtime": "github-actions-cpu",
+      "status": "tested",
+      "evidence": [
+        "https://github.com/benoitlub/poulpe-fiction/actions/runs/48767053128"
+      ],
+      "implementation": "https://github.com/benoitlub/poulpe-fiction/tree/819db8ba2271cf3af10c8dd8ccf6c2cb88584bbf/scripts",
+      "limitations": [
+        "Ephemeral runner",
+        "No live Octopus adapter",
+        "Subject to runner and cache limits"
+      ]
+    },
+    {
+      "id": "spark-gaussian",
+      "capabilities": [
+        "scene.render"
+      ],
+      "cost": {
+        "kind": "free-library"
+      },
+      "license": "MIT",
+      "runtime": "browser-webgl2",
+      "status": "candidate",
+      "evidence": [
+        "https://github.com/sparkjsdev/spark",
+        "https://github.com/benoitlub/metaverse-creator/pull/23"
+      ],
+      "limitations": [
+        "Browser validation pending",
+        "No live Octopus adapter"
+      ]
+    }
+  ]
+}
