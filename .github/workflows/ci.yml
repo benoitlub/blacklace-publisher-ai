@@ -29,6 +29,9 @@ jobs:
       - name: Test shared resource catalog and feedback
         run: node --test scripts/shared-resource-catalog.test.mjs scripts/shared-resource-feedback.test.mjs
 
+      - name: Test editorial experiment
+        run: node --test scripts/editorial-experiment.test.mjs
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
