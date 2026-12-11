@@ -43,3 +43,38 @@ export async function emaStudioSource(execute: (slug: string, args: Record<strin
   return {contract:'gerard-ema-studio-source-v1',status:'source-located',messageId:id,message,
     attachment:{id:attachment.body.attachmentId,size:attachment.body.size,url:url.href},publicationEnabled:false};
 }
+
+/** Explicit mission import, preserving the existing owner authentication checks. */
+export function verifiedMissionMessage(value: any, subject: string) {
+  if (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject)) throw Error('gmail-source-invalid');
+  const data = toolData(value);
+  const headers = data.payload?.headers;
+  if (!Array.isArray(headers)) throw Error('gmail-source-invalid');
+  const subjects = headers.filter((h: any) => h.name?.toLowerCase() === 'subject');
+  if (subjects.length !== 1 || subjects[0].value !== subject) throw Error('gmail-owner-mail-not-verified');
+  const flatten = (p: any): any[] => p.parts?.length ? p.parts.flatMap(flatten) : [p];
+  const files = flatten(data.payload).filter((p: any) => p.filename);
+  const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt'};
+  if (!files.length || files.length > 10 || files.some((p: any) => !allowed[p.mimeType] || !p.body?.attachmentId || !Number.isSafeInteger(p.body.size) || p.body.size < 1 || p.body.size > 20*1024*1024) || files.reduce((n: number,p: any)=>n+p.body.size,0)>25*1024*1024 || new Set(files.map((p:any)=>p.body.attachmentId)).size!==files.length) throw Error('gmail-mission-attachments-invalid');
+  // Reuse the established sender/recipient/DMARC validation with a synthetic
+  // attachment only after checking the actual subject and all actual files.
+  verifiedEmaMessage({...data,payload:{...data.payload,headers:headers.map((h:any)=>h.name?.toLowerCase()==='subject'?{...h,value:EMA_SUBJECT}:h),parts:[{filename:'validation.mp4',mimeType:'video/mp4',body:{attachmentId:'validation',size:12}}]}});
+  return {messageId:data.messageId ?? data.id,subject,missionNumber:Number(subject.match(/^Mission #([0-9]+)/)![1]),files:files.map((p:any)=>({id:p.body.attachmentId,size:p.body.size,mimeType:p.mimeType,extension:allowed[p.mimeType]}))};
+}
+
+/** Resolve all attachments for an explicitly selected owner mission message.
+ * Temporary URLs are not durable storage or proof of import. */
+export async function missionStudioSource(execute: (slug: string, args: Record<string, unknown>) => Promise<unknown>, messageId: string, subject: string) {
+  if (!/^[a-f0-9]{10,32}$/.test(messageId)) throw Error('gmail-source-invalid');
+  const source = verifiedMissionMessage(await execute('GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID',{user_id:'me',message_id:messageId,format:'full'}),subject);
+  if (source.messageId !== messageId) throw Error('gmail-source-id-mismatch');
+  const attachments = [];
+  for (const [index, attachment] of source.files.entries()) {
+    const filename = 'mission-'+source.missionNumber+'-'+(index+1)+'.'+attachment.extension;
+    const file = toolData(await execute('GMAIL_GET_ATTACHMENT',{user_id:'me',message_id:messageId,attachment_id:attachment.id,file_name:filename}));
+    const url = new URL(file.file?.s3url ?? '');
+    if (url.protocol !== 'https:' || !/^temp\.[a-f0-9]+\.r2\.cloudflarestorage\.com$/.test(url.hostname) || url.username || url.password || url.port) throw Error('gmail-attachment-host-unexpected');
+    attachments.push({...attachment,filename,url:url.href});
+  }
+  return {contract:'gerard-mission-studio-source-v1',status:'source-located',messageId,missionNumber:source.missionNumber,subject,attachments,publicationEnabled:false};
+}
