@@ -1,5 +1,5 @@
 import { publicationVeto } from "./publication-veto";
-import { emaStudioSource } from "./gerard-studio-mail";
+import { emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
 import { bookCatalog, catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
 import { generateGeminiText } from "./gemini-text";
 import { searchPublicWeb, fetchPublicPage } from "./public-web-discovery";
@@ -1350,6 +1350,31 @@ app.post("/api/gerard/gmail/studio-source", async (c) => {
     // Expose only our fixed diagnostic codes, never a provider's private payload.
     const codes = new Set(["gmail-read-tool-failed","gmail-source-invalid","gmail-owner-mail-not-verified",
       "gmail-single-mp4-required","gmail-studio-source-not-unique","gmail-attachment-host-unexpected","gmail-source-id-mismatch"]);
+    const code = error instanceof Error && codes.has(error.message) ? error.message : "gmail-studio-source-unavailable";
+    return c.json({status:"blocked",reason:code,publicationEnabled:false},502);
+  }
+});
+
+app.post("/api/gerard/gmail/mission-source", async (c) => {
+  c.header("Cache-Control", "no-store");
+  const provided = c.req.header("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+  if (!(await verifyGerardGithubOidc(provided, "runtime-send"))) return c.json({status:"unauthorized"},401);
+  const input = asRecord(await c.req.json().catch(() => null));
+  const messageId = stringValue(input.messageId) ?? "";
+  const subject = stringValue(input.subject) ?? "";
+  if (!/^[a-f0-9]{10,32}$/.test(messageId) || !/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject)) return c.json({status:"invalid-mission"},400);
+  try {
+    const {connection,matches} = await findGerardGmail(c.env);
+    if (!connection) return c.json({status:"blocked",reason:matches>1?"gmail-identity-not-unique":"gmail-sender-identity-not-found"},409);
+    const source = await missionStudioSource((toolSlug,args) => executeComposioTool(c.env, {
+      toolSlug,arguments:args,connectedAccountId:connection.account.id,userId:connection.userId,
+      apiKeyOverride:connection.projectKey,timeoutMs:30000,
+    }), messageId, subject);
+    return c.json(source);
+  } catch (error) {
+    // Expose only our fixed diagnostic codes, never a provider's private payload.
+    const codes = new Set(["gmail-read-tool-failed","gmail-source-invalid","gmail-owner-mail-not-verified",
+      "gmail-mission-attachments-invalid","gmail-studio-source-not-unique","gmail-attachment-host-unexpected","gmail-source-id-mismatch"]);
     const code = error instanceof Error && codes.has(error.message) ? error.message : "gmail-studio-source-unavailable";
     return c.json({status:"blocked",reason:code,publicationEnabled:false},502);
   }
