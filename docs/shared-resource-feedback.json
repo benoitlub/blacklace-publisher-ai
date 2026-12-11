@@ -1,4 +1,16 @@
 {
   "version": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "id": "5c545255742b13ab622fb97a3369fa01f1c31d76117521988b9fbbcce65c2b70",
+      "resourceId": "qwen3-4b-local",
+      "capability": "json.generate",
+      "createdAt": "2026-12-11T11:12:16.841409+00:00",
+      "seconds": 23.25047928500001,
+      "provenance": "https://github.com/benoitlub/poulpe-fiction/actions/runs/48770445013",
+      "catalogSha256": "8fb92bb292fd6c51b6db7ff3f72b1438d7a96b4261f16f7b0058416101ad2167",
+      "verification": "successful-run-and-catalog-matched",
+      "status": "reported-success"
+    }
+  ]
 }
