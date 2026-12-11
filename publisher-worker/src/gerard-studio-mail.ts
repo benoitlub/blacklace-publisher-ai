@@ -55,7 +55,7 @@ export function verifiedMissionMessage(value: any, subject: string) {
   const flatten = (p: any): any[] => p.parts?.length ? p.parts.flatMap(flatten) : [p];
   const files = flatten(data.payload).filter((p: any) => p.filename);
   const allowed: Record<string,string> = {'video/mp4':'mp4','audio/mpeg':'mp3','audio/wav':'wav','image/png':'png','image/jpeg':'jpg','application/pdf':'pdf','text/plain':'txt'};
-  if (!files.length || files.length > 10 || files.some((p: any) => !allowed[p.mimeType] || !p.body?.attachmentId || !Number.isSafeInteger(p.body.size) || p.body.size < 1 || p.body.size > 20*1024*1024) || files.reduce((n: number,p: any)=>n+p.body.size,0)>25*1024*1024 || new Set(files.map((p:any)=>p.body.attachmentId)).size!==files.length) throw Error('gmail-mission-attachments-invalid');
+  if (!files.length || files.length > 10 || files.some((p: any) => !Object.hasOwn(allowed,p.mimeType) || !p.body?.attachmentId || !Number.isSafeInteger(p.body.size) || p.body.size < 1 || p.body.size > 20*1024*1024) || files.reduce((n: number,p: any)=>n+p.body.size,0)>25*1024*1024 || new Set(files.map((p:any)=>p.body.attachmentId)).size!==files.length) throw Error('gmail-mission-attachments-invalid');
   // Reuse the established sender/recipient/DMARC validation with a synthetic
   // attachment only after checking the actual subject and all actual files.
   verifiedEmaMessage({...data,payload:{...data.payload,headers:headers.map((h:any)=>h.name?.toLowerCase()==='subject'?{...h,value:EMA_SUBJECT}:h),parts:[{filename:'validation.mp4',mimeType:'video/mp4',body:{attachmentId:'validation',size:12}}]}});
@@ -65,6 +65,10 @@ export function verifiedMissionMessage(value: any, subject: string) {
 /** Resolve all attachments for an explicitly selected owner mission message.
  * Temporary URLs are not durable storage or proof of import. */
 export async function missionStudioSource(execute: (slug: string, args: Record<string, unknown>) => Promise<unknown>, messageId: string, subject: string) {
+  if (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject) || /["\\\r\n]/.test(subject)) throw Error('gmail-source-invalid');
+  const listing = toolData(await execute('GMAIL_FETCH_EMAILS',{user_id:'me',query:'in:inbox from:benoitlubert@gmail.com subject:"'+subject+'"',max_results:2,ids_only:true}));
+  if (!Array.isArray(listing.messages) || listing.messages.length !== 1 || listing.nextPageToken) throw Error('gmail-studio-source-not-unique');
+  messageId = listing.messages[0].messageId ?? listing.messages[0].id;
   if (!/^[a-f0-9]{10,32}$/.test(messageId)) throw Error('gmail-source-invalid');
   const source = verifiedMissionMessage(await execute('GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID',{user_id:'me',message_id:messageId,format:'full'}),subject);
   if (source.messageId !== messageId) throw Error('gmail-source-id-mismatch');
