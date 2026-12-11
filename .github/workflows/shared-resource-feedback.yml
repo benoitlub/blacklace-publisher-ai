@@ -2,7 +2,7 @@ name: Shared resource feedback
 on:
   workflow_dispatch:
   schedule:
-    - cron: '43 */6 * * *'
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
 concurrency:
