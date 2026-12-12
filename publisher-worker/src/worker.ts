@@ -1,3 +1,4 @@
+import { brokerPrivateExecution } from "./private-execution-broker";
 import { publicationVeto } from "./publication-veto";
 import { emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
 import { bookCatalog, catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
@@ -113,6 +114,8 @@ type Env = {
   PUBLISHER_PUBLIC_URL?: string;
   OCTOPUS_ENGINE_URL?: string;
   OCTOPUS_ENGINE?: ServiceBinding;
+  PRIVATE_EXECUTION_CLIENT_TOKEN?: string | SecretsStoreSecret;
+  EXECUTION_QUEUE_CLIENT_TOKEN?: string | SecretsStoreSecret;
 };
 
 async function resolveSecret(value: string | SecretsStoreSecret | undefined): Promise<string> {
@@ -134,6 +137,8 @@ async function mistralApiKey(env: Env): Promise<string> {
 
 const app = new Hono<{ Bindings: Env }>();
 app.use("*", cors());
+app.all("/api/shared-resources/private-text/jobs", async c => brokerPrivateExecution(c.req.raw,{clientToken:await resolveSecret(c.env.PRIVATE_EXECUTION_CLIENT_TOKEN),queueToken:await resolveSecret(c.env.EXECUTION_QUEUE_CLIENT_TOKEN),octopus:c.env.OCTOPUS_ENGINE}));
+app.all("/api/shared-resources/private-text/jobs/:id", async c => brokerPrivateExecution(c.req.raw,{clientToken:await resolveSecret(c.env.PRIVATE_EXECUTION_CLIENT_TOKEN),queueToken:await resolveSecret(c.env.EXECUTION_QUEUE_CLIENT_TOKEN),octopus:c.env.OCTOPUS_ENGINE}));
 // Every legacy social mutation route shares the explicit human veto boundary.
 app.use('/api/social/*', async (c, next) => {
   if (c.req.method === 'POST') {
