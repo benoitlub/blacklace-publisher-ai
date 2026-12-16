@@ -26,3 +26,11 @@ test('committed product page wins over unrelated dossiers without a Notion depen
   assert.equal(calls.length,1);
  }finally{globalThis.fetch=original;}
 });
+
+test('creativity can cross public projects while factual claims remain grounded',()=>{
+ const prompt=buildPrompt('terra',[item('TERRA','Une fable cosmique.')]);
+ assert.match(prompt,/rapprochements entre projets publics/);
+ assert.match(prompt,/relations transmédia inédites/);
+ assert.match(prompt,/confidentialité/);
+ assert.match(prompt,/N'invente aucun produit/);
+});
