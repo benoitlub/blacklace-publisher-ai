@@ -298,6 +298,28 @@
       "asin": "B0H68811RL",
       "featured": true,
       "pageId": "38739119725381ee8a9ff1318f030b55"
+    },
+    {
+      "id": "la-grammaire-du-reel",
+      "title": "La Grammaire du réel",
+      "type": "Livre",
+      "status": "Disponible",
+      "pitch": "Une fiction spéculative dans les univers SOL-1 et SOL-2, où la logique ternaire, le Triloball et les dieux interrogent les règles qui structurent le réel.",
+      "url": "https://www.amazon.fr/dp/B0HVQ38HNN",
+      "asin": "",
+      "featured": true,
+      "pageId": "43839119725381579484fe276622ab6d"
+    },
+    {
+      "id": "les-chroniques-du-feuch",
+      "title": "Les Chroniques du Feuch",
+      "type": "Livre",
+      "status": "Disponible",
+      "pitch": "Chroniques de SOL-1 : les récits du Feuch, dieu de la fête, et de son univers, entre mythologie, humour et philosophie.",
+      "url": "https://www.amazon.fr/dp/B0HVQ7Z5BB",
+      "asin": "",
+      "featured": true,
+      "pageId": "438391197253819890e1d53206f1c29f"
     }
   ]
 }
