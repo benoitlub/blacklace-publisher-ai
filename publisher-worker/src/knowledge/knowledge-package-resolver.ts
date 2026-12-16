@@ -1,5 +1,6 @@
 import { fetchBlacklaceKnowledgeWithDiagnostics, type BlacklaceKnowledgeItem, type KnowledgeEnv } from "./notion";
 import { searchNotionWorkspaceKnowledge } from "./notion-workspace-search";
+import { readEditorialCatalogue } from "../editorial-catalog";
 
 export interface ResolvedKnowledgePackage {
   slug: string;
@@ -79,7 +80,7 @@ function canonicalSlug(candidates: unknown[]): string {
   for (const candidate of normalized) {
     for (const [slug, aliases] of Object.entries(KNOWN_ALIASES)) {
       const values = [slug, ...aliases.map(normalizeKnowledgeSlug)];
-      if (values.some((value) => candidate === value || candidate.includes(value) || value.includes(candidate))) return slug;
+      if (values.some((value) => candidate === value)) return slug;
     }
   }
   return normalized[0] || "unknown";
@@ -186,10 +187,10 @@ export function knowledgeExcerpt(text: string, maxBytes: number): string {
 
 export function buildPrompt(slug: string, items: BlacklaceKnowledgeItem[]): string {
   return [
-    "KNOWLEDGE PACKAGE PUBLISHER VÉRIFIÉ — SOURCE DE VÉRITÉ FERMÉE",
+    "KNOWLEDGE PACKAGE PUBLISHER — BASE FACTUELLE ET CRÉATIVITÉ OUVERTE",
     `Parcelle / produit : ${slug}`,
-    "PÉRIMÈTRE STRICT : les seules connaissances autorisées sont les sources explicitement vérifiées ci-dessous.",
-    "Ignore toute connaissance mémorisée, digérée ou provenant d'une autre parcelle, même si elle appartient au même écosystème Blacklace.",
+    "Distingue les faits documentés des hypothèses et des inventions créatives.",
+    "Tu peux mobiliser la mémoire, les apprentissages et les rapprochements entre projets publics, comme hypothèses ou pistes créatives. Respecte la confidentialité et l’isolation des clients.",
     ...items.slice(0, 5).map((item, index) => [
       `SOURCE VÉRIFIÉE ${index + 1}: ${knowledgeExcerpt(item.title, 200)}`,
       `Univers: ${knowledgeExcerpt(item.universe, 100)}`,
@@ -197,9 +198,9 @@ export function buildPrompt(slug: string, items: BlacklaceKnowledgeItem[]): stri
       knowledgeExcerpt(item.content, Math.floor(6500 / Math.min(items.length, 5))),
     ].filter(Boolean).join("\n")),
     "Utilise uniquement les faits explicitement présents dans ces sources ou fournis dans la mission.",
-    "N'ajoute aucune relation transmedia ou inter-univers qui ne soit pas explicitement écrite dans ces sources.",
+    "Propose librement des relations transmédia inédites en les identifiant comme propositions, jamais comme canon déjà établi.",
     "N'invente aucun produit, prix, disponibilité, lien, personnage, espèce, citation, témoignage, statistique, fonctionnalité ou preuve.",
-    "Quand une information manque, omets-la. Ne la complète pas par vraisemblance.",
+    "Quand un fait manque, formule une question ou une méthode de vérification. Les idées nouvelles restent permises si elles sont présentées comme telles.",
   ].filter(Boolean).join("\n\n");
 }
 
@@ -304,6 +305,22 @@ export async function resolveKnowledgePackage(
       for (const item of discovered.values()) merged.set(item.id, item);
       pool = [...merged.values()];
       items = rankItems(pool, slug);
+    }
+  }
+
+  // A new public creation need not wait for a separately committed knowledge pack.
+  // Never apply the public catalogue fallback to a private client mission.
+  if (!items.length && slug !== "yael-prequalification-de-prospects") {
+    const catalogue = await readEditorialCatalogue(apiKey, env.NOTION_EDITORIAL_CATALOG_DATABASE_ID);
+    const keys = new Set([slug, ...candidates.map(normalizeKnowledgeSlug)]);
+    const matches = catalogue.references.filter(ref => keys.has(normalizeKnowledgeSlug(ref.id)) || keys.has(normalizeKnowledgeSlug(ref.title)));
+    if (matches.length === 1 && matches[0].pitch.trim() && catalogue.source.integrationVerified) {
+      const ref = matches[0];
+      items = [{id:ref.pageId,title:ref.title,universe:ref.id,tags:[ref.id,ref.type],
+        content:ref.pitch + "\nStatut déclaré par l'auteur : " + ref.status + "\nLien déclaré : " + ref.url,
+        isMock:false}];
+      return {slug:ref.id,verified:true,source:"notion",items,prompt:buildPrompt(ref.id,items),
+        diagnostics:{connected:true,error:null,totalItems:catalogue.references.length,matchedItems:1,discoveredItems:1,committedPack:committed.diagnostics}};
     }
   }
 
