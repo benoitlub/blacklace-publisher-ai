@@ -20,7 +20,7 @@ test('committed product page wins over unrelated dossiers without a Notion depen
   ]});
  };
  try{
-  const result=await resolveKnowledgePackage({NOTION_API_KEY:'unavailable'},['terra']);
+  const result=await resolveKnowledgePackage({},['terra']);
   assert.equal(result.verified,true); assert.deepEqual(result.items.map(i=>i.title),['TERRA']);
   assert.match(result.prompt,/fable cosmique/); assert.ok(!result.prompt.includes('Consulting'));
   assert.equal(calls.length,1);
