@@ -54,7 +54,7 @@ jobs:
           ref: 3b1e963242df086bae5475067eaae1fa986e1d07
           path: _test/poulpe
       - name: Verify FFmpeg and fonts
-        timeout-minutes: 6
+        timeout-minutes: 15
         run: |
           if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
             # The Azure mirror stalled on libcodec2 during the real CI run.
