@@ -2,7 +2,7 @@ import { editorialReviewVersion, reviewEditorialCaption } from "./editorial-capt
 import { publicationVeto } from "./publication-veto";
 import { emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
 import { catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
-import { readEditorialCatalogue, editorialProposal, expandedBookCatalogue } from "./editorial-catalog";
+import { readEditorialCatalogue, editorialProposal, expandedBookCatalogue, editorialResolution } from "./editorial-catalog";
 import { generateGeminiText } from "./gemini-text";
 import { searchPublicWeb, fetchPublicPage } from "./public-web-discovery";
 import { generateCloudflareText, type TextAiBinding, type TextRequest } from "./cloudflare-text";
@@ -3096,6 +3096,7 @@ app.get("/api/social/bridge/next", async (c) => {
     const editorialCatalogue=await readEditorialCatalogue(await resolveSecret(c.env.NOTION_API_KEY),c.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID);
     const catalogueBySeed=new Map(editorialCatalogue.references.map(ref=>[ref.id,ref]));
     const catalogueProposals=editorialCatalogue.references.map(editorialProposal);
+    const creativeWork = rows.filter(row=>catalogueBySeed.has(String(row.seed_id??"")) && !classifyHarvestForSocial(row).eligible && ["creative-promotable","research"].includes(classifyHarvestForSocial(row).editorialClass)).map(row=>({harvestId:row.id,seedId:row.seed_id,resolution:editorialResolution(["EDITORIAL_TRANSFORMATION_REQUIRED"]),publishingEnabled:false}));
     const excludedCopy = new Set(
       String(c.req.query("excludeCopy") ?? "")
         .split("|||")
@@ -3107,7 +3108,7 @@ app.get("/api/social/bridge/next", async (c) => {
     const existingMediaOnly = c.req.query("existingMediaOnly") === "true";
     const excludedHarvestIds = new Set(String(c.req.query("excludeHarvestIds") ?? "").split(",").map((id) => id.trim()).filter(Boolean));
     const excludedSeedIds = new Set(String(c.req.query("excludeSeedIds") ?? "").split(",").map((id) => id.trim()).filter(Boolean));
-    const blockedBooks: Array<{harvestId:string;seedId:string;issues:string[]}> = [];
+    const blockedBooks: Array<{harvestId:string;seedId:string;issues:string[];resolution:ReturnType<typeof editorialResolution>}> = [];
     const candidates = rows
       .filter((row) => isHarvestAllowedForSocialSelection(row, excludedHarvestIds, excludedSeedIds))
       .map((row) => ({ row, editorial: classifyHarvestForSocial(row), copy: extractSocialCopy(row.content) }))
@@ -3122,7 +3123,7 @@ app.get("/api/social/bridge/next", async (c) => {
         if(classifyEditorialTopic({seedId:row.seed_id,title:row.title,text:copy.text}) !== "book") return true;
         const book=catalogBook(String(row.seed_id??'')) ?? catalogBook(row.title);
         const issues=bookIssues(book);
-        if(issues.length)blockedBooks.push({harvestId:row.id,seedId:String(row.seed_id??''),issues});
+        if(issues.length)blockedBooks.push({harvestId:row.id,seedId:String(row.seed_id??''),issues,resolution:editorialResolution(issues)});
         return issues.length===0;
       })
       .sort((a, b) => b.editorial.score - a.editorial.score ||
@@ -3138,7 +3139,7 @@ app.get("/api/social/bridge/next", async (c) => {
       : candidates[0];
     if (!selected) {
       return c.json({
-        status: "empty", blockedBooks, catalogueProposals, catalogueSource:editorialCatalogue.source,
+        status: "empty", catalogueProposals, creativeWork, blockedBooks, catalogueSource:editorialCatalogue.source,
         contract: "gerard-metricool-bridge-next-v1",
         reason: excludedCopy.size ? "no-new-eligible-copy" : "no-eligible-harvest",
         guardrails: { draft: true, autoPublish: false, ...metricoolPublicationGuardrails() },
@@ -3269,7 +3270,7 @@ app.get("/api/social/bridge/next", async (c) => {
         // Facebook accepts text-only posts. Do not spend another image quota
         // or borrow unrelated media merely to make an editorial draft ready.
         return c.json({
-          status: "ready", contract: "gerard-metricool-bridge-next-v1", editorialReviewVersion, catalogueProposals, catalogueSource:editorialCatalogue.source,
+          status: "ready", contract: "gerard-metricool-bridge-next-v1", editorialReviewVersion, catalogueProposals, creativeWork, blockedBooks, catalogueSource:editorialCatalogue.source,
           harvestId: selected.row.id, seedId: selected.row.seed_id, title: selected.row.title,
           score: selected.editorial.score, copy: selectedCopy,
           media: null,
@@ -3296,7 +3297,7 @@ app.get("/api/social/bridge/next", async (c) => {
     }
 
     return c.json({
-      status: "ready", catalogueProposals, catalogueSource:editorialCatalogue.source,
+      status: "ready", catalogueProposals, creativeWork, blockedBooks, catalogueSource:editorialCatalogue.source,
       contract: "gerard-metricool-bridge-next-v1",
       editorialReviewVersion,
       harvestId: selected.row.id,
@@ -3664,7 +3665,7 @@ app.post("/api/production/execute", async (c) => {
       ].filter(Boolean);
       const notionApiKey = await resolveSecret(c.env.NOTION_API_KEY);
       const knowledge = await resolveKnowledgePackage(
-        { NOTION_API_KEY: notionApiKey, NOTION_DATABASE_ID: c.env.NOTION_DATABASE_ID, NOTION_PAGE_ID: c.env.NOTION_PAGE_ID },
+        { NOTION_API_KEY: notionApiKey, NOTION_DATABASE_ID: c.env.NOTION_DATABASE_ID, NOTION_PAGE_ID: c.env.NOTION_PAGE_ID, NOTION_EDITORIAL_CATALOG_DATABASE_ID: c.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID },
         slugCandidates,
       );
 
@@ -3674,6 +3675,8 @@ app.post("/api/production/execute", async (c) => {
           code: "KNOWLEDGE_PACKAGE_NOT_VERIFIED",
           error: `Publisher ne trouve pas de Knowledge Package vérifié pour « ${knowledge.slug} ». Aucune rédaction n'est lancée.`,
           diagnostics: knowledge.diagnostics,
+          resolution: editorialResolution(["KNOWLEDGE_PACKAGE_NOT_VERIFIED"]),
+          creativeWorkAllowed: true, publishingEnabled: false,
         }, 422);
       }
 
@@ -3869,8 +3872,8 @@ function buildImprovePrompt(tentacle: TentacleRow, previous: { content: string |
     "Formule une hypothèse testable pour cette itération. Change une seule variable par rapport à la récolte précédente quand elle existe et indique le résultat observable qui permettrait de juger l'essai.",
     "Produis un livrable court, concret et directement exploitable pour cette étape (angle, accroche ou premier élément de contenu).",
     "N'invente aucun fait vérifiable : pas de chiffre, pas de témoignage, pas de preuve sociale, pas de nom de personne réelle.",
-    "N'invente aucun concept, protocole, méthodologie, univers narratif ou cadre fictif qui ne figure pas explicitement dans les faits vérifiés ci-dessus. Toute idée créative doit rester une reformulation ou un prolongement direct de ce qui est déjà écrit dans les faits vérifiés — jamais une nouvelle construction qui s'en éloigne.",
-    previous?.content ? "\"Aller plus loin\" signifie : creuser un angle déjà présent dans les faits vérifiés avec plus de détail ou de concret — jamais ajouter un thème, un objet ou une mécanique qui n'y figure pas." : "",
+    "Invente librement des concepts, protocoles, mécaniques, angles et cadres fictifs nouveaux. Identifie-les comme propositions ou expériences, jamais comme faits déjà établis.",
+    previous?.content ? "Aller plus loin peut aussi signifier proposer un thème, un objet ou une mécanique nouvelle, puis définir comment l'évaluer." : "",
   ];
   return parts.filter(Boolean).join("\n\n");
 }
@@ -3885,7 +3888,7 @@ function buildPlayPrompt(tentacle: TentacleRow, previous: { content: string | nu
       ? "Gérard vient d'essayer une nouvelle association d'outils sur cette graine (un nouvel outil Canva jamais utilisé ici) — imagine en une phrase ou deux ce que ça pourrait donner de surprenant, sans certitude, comme une hypothèse ludique."
       : "Gérard prend une pause exploratoire sur cette graine : propose un angle inattendu, un peu décalé, qu'il n'oserait pas proposer en mode sérieux.",
     "Reste honnête : n'invente aucun fait vérifiable, aucun chiffre, aucun témoignage. C'est un brouillon d'exploration, pas une récolte finale.",
-    "Le jeu créatif porte sur le ton, l'angle ou la mise en scène — jamais sur la nature du produit ou du public visé : n'invente pas un autre objet, un autre public ou un autre problème que ceux des faits vérifiés ci-dessus.",
+    "Le jeu créatif peut aussi explorer de nouveaux objets, publics ou mécaniques comme hypothèses, sans les confondre avec le produit existant ni inventer de preuves.",
   ];
   return parts.filter(Boolean).join("\n\n");
 }
@@ -3898,7 +3901,7 @@ async function runImproveCycle(env: Env, sql: Awaited<ReturnType<typeof getSql>>
   let canvaError: string | null = null;
   const notionApiKey = await resolveSecret(env.NOTION_API_KEY);
   const knowledge = await resolveKnowledgePackage(
-    { NOTION_API_KEY: notionApiKey, NOTION_DATABASE_ID: env.NOTION_DATABASE_ID, NOTION_PAGE_ID: env.NOTION_PAGE_ID },
+    { NOTION_API_KEY: notionApiKey, NOTION_DATABASE_ID: env.NOTION_DATABASE_ID, NOTION_PAGE_ID: env.NOTION_PAGE_ID, NOTION_EDITORIAL_CATALOG_DATABASE_ID: env.NOTION_EDITORIAL_CATALOG_DATABASE_ID },
     [tentacle.knowledge_slug, tentacle.parcel_id, tentacle.seed_id],
   );
   let content: string | null = null;
@@ -3922,7 +3925,7 @@ async function runImproveCycle(env: Env, sql: Awaited<ReturnType<typeof getSql>>
       textError = error instanceof Error ? error.message : String(error);
     }
   } else {
-    textStatus = "skipped-unverified";
+    textStatus = "needs-knowledge-enrichment";
   }
 
   let visualUrl: string | null = null;
@@ -3959,7 +3962,7 @@ async function runPlayCycle(env: Env, sql: Awaited<ReturnType<typeof getSql>>, t
   const previous = await latestIteration(sql, tentacle.seed_id);
   const notionApiKey = await resolveSecret(env.NOTION_API_KEY);
   const knowledge = await resolveKnowledgePackage(
-    { NOTION_API_KEY: notionApiKey, NOTION_DATABASE_ID: env.NOTION_DATABASE_ID, NOTION_PAGE_ID: env.NOTION_PAGE_ID },
+    { NOTION_API_KEY: notionApiKey, NOTION_DATABASE_ID: env.NOTION_DATABASE_ID, NOTION_PAGE_ID: env.NOTION_PAGE_ID, NOTION_EDITORIAL_CATALOG_DATABASE_ID: env.NOTION_EDITORIAL_CATALOG_DATABASE_ID },
     [tentacle.knowledge_slug, tentacle.parcel_id, tentacle.seed_id],
   );
   const triedCanvaSlugs = (tentacle.tools_tried || []).filter((entry) => entry.startsWith("canva:")).map((entry) => entry.slice("canva:".length));
@@ -4390,6 +4393,7 @@ async function knowledgeEnvFor(env: Env) {
     NOTION_API_KEY: await resolveSecret(env.NOTION_API_KEY),
     NOTION_DATABASE_ID: env.NOTION_DATABASE_ID,
     NOTION_PAGE_ID: env.NOTION_PAGE_ID,
+    NOTION_EDITORIAL_CATALOG_DATABASE_ID: env.NOTION_EDITORIAL_CATALOG_DATABASE_ID,
   };
 }
 
