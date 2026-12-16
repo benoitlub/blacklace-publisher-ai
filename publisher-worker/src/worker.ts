@@ -1,7 +1,8 @@
 import { editorialReviewVersion, reviewEditorialCaption } from "./editorial-caption-review";
 import { publicationVeto } from "./publication-veto";
 import { emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
-import { bookCatalog, catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
+import { catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
+import { readEditorialCatalogue, editorialProposal, expandedBookCatalogue } from "./editorial-catalog";
 import { generateGeminiText } from "./gemini-text";
 import { searchPublicWeb, fetchPublicPage } from "./public-web-discovery";
 import { generateCloudflareText, type TextAiBinding, type TextRequest } from "./cloudflare-text";
@@ -106,6 +107,7 @@ type Env = {
   GITHUB_TOKEN?: string | SecretsStoreSecret;
   NOTION_API_KEY?: string | SecretsStoreSecret;
   NOTION_DATABASE_ID?: string;
+  NOTION_EDITORIAL_CATALOG_DATABASE_ID?: string;
   NOTION_PAGE_ID?: string;
   NOTION_BENOIT_PROSPECTS_DATABASE_ID?: string;
   NOTION_YAEBALI_PROSPECTS_DATABASE_ID?: string;
@@ -3055,16 +3057,24 @@ app.post("/api/social/transports/buffer/preview", async (c) => {
   });
 });
 
-app.get("/api/social/books/catalog", (c) => {
-  const references = bookCatalog.references.map(book => ({title:book.title,asin:book.asin,destination:book.url,
+app.get("/api/social/catalog", async (c) => {
+  const result=await readEditorialCatalogue(await resolveSecret(c.env.NOTION_API_KEY),c.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID);
+  return c.json({contract:"publisher-editorial-catalog-v1",count:result.references.length,source:result.source,references:result.references.map(editorialProposal),publishingEnabled:false});
+});
+app.get("/api/social/books/catalog", async (c) => {
+  const result=await readEditorialCatalogue(await resolveSecret(c.env.NOTION_API_KEY),c.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID);
+  const expanded=expandedBookCatalogue(result.references);
+  const references = expanded.references.map(book => ({title:book.title,asin:book.asin,destination:book.url,
     seedId:book.seedId,destinationVerified:book.verifiedMapping,mediaUrl:officialMediaBySeed[book.seedId] ?? null,
     mediaReady:Boolean(officialMediaBySeed[book.seedId]),readiness:bookIssues(book).length ? "blocked" : "ready-for-editorial-review",issues:bookIssues(book)}));
   return c.json({contract:"publisher-books-catalog-v1",status:"read-only",count:references.length,
     readyWithOfficialMedia:references.filter(book=>book.readiness === "ready-for-editorial-review").length,
-    references,catalogue:bookCatalog,publishingEnabled:false});
+    references,catalogue:expanded,source:result.source,publishingEnabled:false});
 });
 app.get("/api/social/books/catalog/:seedId", async c => {
-  const book=catalogBook(c.req.param("seedId"));
+  const id=c.req.param("seedId");
+  const reviewed=catalogBook(id);
+  const book=reviewed ?? expandedBookCatalogue((await readEditorialCatalogue(await resolveSecret(c.env.NOTION_API_KEY),c.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID)).references).references.find(b=>b.seedId===id);
   if (!book) return c.json({status:"not-found",publishingEnabled:false},404);
   return c.json({...await readPublisherBook(book,await resolveSecret(c.env.NOTION_API_KEY)),publishingEnabled:false});
 });
