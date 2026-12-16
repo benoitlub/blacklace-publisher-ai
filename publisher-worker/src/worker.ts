@@ -1,3 +1,4 @@
+import { editorialReviewVersion, reviewEditorialCaption } from "./editorial-caption-review";
 import { publicationVeto } from "./publication-veto";
 import { emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
 import { bookCatalog, catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
@@ -2269,6 +2270,7 @@ app.post("/api/social/editorial/route", async (c) => {
   return c.json({
     contract: "publisher-editorial-routing-v1", status: "dry-run",
     topic, destination: chooseEditorialDestination(topic),
+    editorialReview: reviewEditorialCaption(asText(value.text)),
     publishingEnabled: false,
   });
 });
@@ -3089,6 +3091,7 @@ app.get("/api/social/bridge/next", async (c) => {
     );
     const privateSeedIds = new Set(["yael-prospection"]);
     const privateParcelIds = new Set(["project-yael-prospection"]);
+    const existingMediaOnly = c.req.query("existingMediaOnly") === "true";
     const excludedHarvestIds = new Set(String(c.req.query("excludeHarvestIds") ?? "").split(",").map((id) => id.trim()).filter(Boolean));
     const excludedSeedIds = new Set(String(c.req.query("excludeSeedIds") ?? "").split(",").map((id) => id.trim()).filter(Boolean));
     const blockedBooks: Array<{harvestId:string;seedId:string;issues:string[]}> = [];
@@ -3215,31 +3218,33 @@ app.get("/api/social/bridge/next", async (c) => {
         media = { url: related.editorial.media.url, direct: true, sourceHarvestId: related.row.id };
         production = { capability: "existing-related-media", generated: false, sourceHarvestId: related.row.id };
       }
-      const imagePrompt = `Create a polished square social-media promotional image for: ${selected.row.title}. Context: ${selected.copy.text}. Strong central composition, premium adult visual style, no readable text or logos unless explicitly required by the source content.`;
       const failures: string[] = [];
-      if (!media) try {
-        const visual = await executeMistralImage(c.env, imagePrompt);
-        if (visual.fileId && visual.contentUrl) {
-          media = { url: visual.contentUrl, id: visual.fileId, direct: true };
-          production = { capability: "visual.generate", toolPack: "mistral:image-generation", provider: visual.provider, generated: true };
+      if (!media && !existingMediaOnly) {
+        const imagePrompt = `Create a polished square social-media promotional image for: ${selected.row.title}. Context: ${selected.copy.text}. Strong central composition, premium adult visual style, no readable text or logos unless explicitly required by the source content.`;
+        try {
+          const visual = await executeMistralImage(c.env, imagePrompt);
+          if (visual.fileId && visual.contentUrl) {
+            media = { url: visual.contentUrl, id: visual.fileId, direct: true };
+            production = { capability: "visual.generate", toolPack: "mistral:image-generation", provider: visual.provider, generated: true };
+          }
+        } catch (error) {
+          failures.push(error instanceof Error ? error.message : String(error));
         }
-      } catch (error) {
-        failures.push(error instanceof Error ? error.message : String(error));
-      }
-      if (!media) {
-        const discovered = await executeDiscoveredImage(c.env, imagePrompt, (failure) => failures.push(failure.toolSlug + ": " + failure.error))
-          .catch((error) => { failures.push(String(error)); return null; });
-        if (discovered) {
-          media = { url: discovered.media.url, id: discovered.media.mediaId, direct: true };
-          production = { capability: "visual.generate", toolPack: discovered.toolSlug, provider: discovered.toolkit, generated: true };
+        if (!media) {
+          const discovered = await executeDiscoveredImage(c.env, imagePrompt, (failure) => failures.push(failure.toolSlug + ": " + failure.error))
+            .catch((error) => { failures.push(String(error)); return null; });
+          if (discovered) {
+            media = { url: discovered.media.url, id: discovered.media.mediaId, direct: true };
+            production = { capability: "visual.generate", toolPack: discovered.toolSlug, provider: discovered.toolkit, generated: true };
+          }
         }
-      }
-      if (!media) {
-        const canva = await executeCanvaImage(c.env, imagePrompt, { onAttemptFailure: (failure) => failures.push(failure.toolSlug + ": " + failure.error) })
-          .catch((error) => { failures.push(String(error)); return null; });
-        if (canva?.media.url && /^https:\/\//i.test(canva.media.url)) {
-          media = { url: canva.media.url, id: canva.media.mediaId, direct: true };
-          production = { capability: "visual.generate", toolPack: canva.toolSlug, provider: "canva", generated: true };
+        if (!media) {
+          const canva = await executeCanvaImage(c.env, imagePrompt, { onAttemptFailure: (failure) => failures.push(failure.toolSlug + ": " + failure.error) })
+            .catch((error) => { failures.push(String(error)); return null; });
+          if (canva?.media.url && /^https:\/\//i.test(canva.media.url)) {
+            media = { url: canva.media.url, id: canva.media.mediaId, direct: true };
+            production = { capability: "visual.generate", toolPack: canva.toolSlug, provider: "canva", generated: true };
+          }
         }
       }
       // Promotional book posts must not go live as unillustrated copy.
@@ -3248,7 +3253,7 @@ app.get("/api/social/bridge/next", async (c) => {
         // Facebook accepts text-only posts. Do not spend another image quota
         // or borrow unrelated media merely to make an editorial draft ready.
         return c.json({
-          status: "ready", contract: "gerard-metricool-bridge-next-v1",
+          status: "ready", contract: "gerard-metricool-bridge-next-v1", editorialReviewVersion,
           harvestId: selected.row.id, seedId: selected.row.seed_id, title: selected.row.title,
           score: selected.editorial.score, copy: selectedCopy,
           media: null,
@@ -3277,6 +3282,7 @@ app.get("/api/social/bridge/next", async (c) => {
     return c.json({
       status: "ready",
       contract: "gerard-metricool-bridge-next-v1",
+      editorialReviewVersion,
       harvestId: selected.row.id,
       seedId: selected.row.seed_id,
       title: selected.row.title,
