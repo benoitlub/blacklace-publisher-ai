@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "drunkards",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "DrunKards"
+  ],
+  "sources": [
+    {
+      "id": "editorial:drunkards",
+      "title": "DrunKards",
+      "url": "https://prohibited.gumroad.com/l/jszmdk",
+      "content": "Jeu de cartes avec des éditions française et espagnole sur Gumroad.",
+      "capturedAt": "2026-12-16T19:27:12.595Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.595Z"
+}

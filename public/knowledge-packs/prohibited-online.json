@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "prohibited-online",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Pro.Hibited Online"
+  ],
+  "sources": [
+    {
+      "id": "editorial:prohibited-online",
+      "title": "Pro.Hibited Online",
+      "url": "https://benoitlub.github.io/prohibited-online/",
+      "content": "Adaptation web du jeu de cartes Pro.Hibited : tables, pioche, adversaires IA et multijoueur prévu.",
+      "capturedAt": "2026-12-16T19:27:12.603Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.603Z"
+}

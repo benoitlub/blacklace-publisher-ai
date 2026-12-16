@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "prout-hibited",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Prout.Hibited"
+  ],
+  "sources": [
+    {
+      "id": "editorial:prout-hibited",
+      "title": "Prout.Hibited",
+      "url": "https://prohibited.gumroad.com/l/zbvzv",
+      "content": "Jeu de cartes des pets élégants, présenté en soirée à Versailles. Édition Print & Play sur Gumroad.",
+      "capturedAt": "2026-12-16T19:27:12.599Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.599Z"
+}

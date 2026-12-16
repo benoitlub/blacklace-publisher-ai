@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "feuch-lab",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Feuch Lab"
+  ],
+  "sources": [
+    {
+      "id": "editorial:feuch-lab",
+      "title": "Feuch Lab",
+      "url": "https://benoitlub.github.io/feuchlab/",
+      "content": "Porte d’entrée vers les jeux et protocoles du Feuch Institute.",
+      "capturedAt": "2026-12-16T19:27:12.596Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.596Z"
+}

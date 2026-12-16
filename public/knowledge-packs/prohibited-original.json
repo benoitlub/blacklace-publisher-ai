@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "prohibited-original",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Pro.Hibited Original"
+  ],
+  "sources": [
+    {
+      "id": "editorial:prohibited-original",
+      "title": "Pro.Hibited Original",
+      "url": "https://prohibited.gumroad.com/l/snuuth",
+      "content": "Jeu de cartes physique présenté en soirée. Une édition Print & Play est accessible sur Gumroad.",
+      "capturedAt": "2026-12-16T19:27:12.599Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.599Z"
+}

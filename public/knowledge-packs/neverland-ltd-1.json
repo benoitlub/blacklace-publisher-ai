@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "neverland-ltd-1",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Neverland Ltd — Volume 1"
+  ],
+  "sources": [
+    {
+      "id": "editorial:neverland-ltd-1",
+      "title": "Neverland Ltd — Volume 1",
+      "url": "https://www.amazon.fr/dp/B0GWHDTG6N",
+      "content": "Un thriller contemporain inspiré de Peter Pan, où le véritable champ de bataille est psychologique.",
+      "capturedAt": "2026-12-16T19:27:12.603Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.603Z"
+}

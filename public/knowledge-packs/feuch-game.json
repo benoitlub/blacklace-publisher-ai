@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "feuch-game",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Feuch Game"
+  ],
+  "sources": [
+    {
+      "id": "editorial:feuch-game",
+      "title": "Feuch Game",
+      "url": "https://feuch-game.benoitlubert.workers.dev/",
+      "content": "Expérience distincte de Feuch Dice, référencée dans le Bazar.",
+      "capturedAt": "2026-12-16T19:27:12.594Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.594Z"
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "feuch-dice",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Feuch Dice"
+  ],
+  "sources": [
+    {
+      "id": "editorial:feuch-dice",
+      "title": "Feuch Dice",
+      "url": "https://benoitlub.github.io/feuchlab/?protocol=dice",
+      "content": "Jeu de dés et de défis humoristiques, accessible directement depuis le Feuch Lab.",
+      "capturedAt": "2026-12-16T19:27:12.594Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.594Z"
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "feulette-tachetee",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "La Feulette tachetée"
+  ],
+  "sources": [
+    {
+      "id": "editorial:feulette-tachetee",
+      "title": "La Feulette tachetée",
+      "url": "https://www.amazon.fr/dp/B0GYSSLZX4",
+      "content": "Une fable satirique sur l’influence, l’économie de l’attention et les créatures qui en ont assez de sauver les humains d’eux-mêmes.",
+      "capturedAt": "2026-12-16T19:27:12.602Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.602Z"
+}

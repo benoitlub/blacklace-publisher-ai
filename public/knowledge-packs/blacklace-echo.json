@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "blacklace-echo",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Blacklace Echo"
+  ],
+  "sources": [
+    {
+      "id": "editorial:blacklace-echo",
+      "title": "Blacklace Echo",
+      "url": "https://benoitlub.github.io/blacklace-echo/",
+      "content": "Carte vivante et narrative de Blacklace Island : Rotas, lieux, personnages, effets et promenade en construction.",
+      "capturedAt": "2026-12-16T19:27:12.603Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.603Z"
+}

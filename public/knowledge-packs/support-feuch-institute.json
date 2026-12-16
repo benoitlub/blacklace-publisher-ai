@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "support-feuch-institute",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Soutenir le Feuch Institute"
+  ],
+  "sources": [
+    {
+      "id": "editorial:support-feuch-institute",
+      "title": "Soutenir le Feuch Institute",
+      "url": "https://ko-fi.com/feuchinstitut",
+      "content": "Contribuer aux hébergements, outils IA, prototypes, prochaines publications et graines de survie du laboratoire.",
+      "capturedAt": "2026-12-16T19:27:12.603Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.603Z"
+}

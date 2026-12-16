@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "crotte-de-nez-magique",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "La crotte de nez magique"
+  ],
+  "sources": [
+    {
+      "id": "editorial:crotte-de-nez-magique",
+      "title": "La crotte de nez magique",
+      "url": "https://www.amazon.fr/dp/B0G4F4639R",
+      "content": "Une aventure jeunesse absurde autour d’un pouvoir inattendu, pour les petits héros et les grandes catastrophes nasales.",
+      "capturedAt": "2026-12-16T19:27:12.602Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.602Z"
+}

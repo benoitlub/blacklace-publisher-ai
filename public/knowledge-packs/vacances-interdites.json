@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "vacances-interdites",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Les Vacances Interdites"
+  ],
+  "sources": [
+    {
+      "id": "editorial:vacances-interdites",
+      "title": "Les Vacances Interdites",
+      "url": null,
+      "content": "Roman d’aventure publié par Benoît Lubert.",
+      "capturedAt": "2026-12-16T19:27:12.599Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.599Z"
+}

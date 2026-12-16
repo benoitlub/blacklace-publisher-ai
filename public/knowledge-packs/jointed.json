@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "jointed",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Jointed"
+  ],
+  "sources": [
+    {
+      "id": "editorial:jointed",
+      "title": "Jointed",
+      "url": null,
+      "content": "Projet de jeu de cartes à reprendre.",
+      "capturedAt": "2026-12-16T19:27:12.600Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.600Z"
+}

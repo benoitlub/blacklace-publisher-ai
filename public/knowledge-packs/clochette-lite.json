@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "clochette-lite",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Clochette Lite"
+  ],
+  "sources": [
+    {
+      "id": "editorial:clochette-lite",
+      "title": "Clochette Lite",
+      "url": "https://benoitlub.github.io/bazar-du-feuch/#projets",
+      "content": "Compagnon Android miniature en préparation : bulle, voix, micro, personnages et humeur de fée variable.",
+      "capturedAt": "2026-12-16T19:27:12.600Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.600Z"
+}

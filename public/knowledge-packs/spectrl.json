@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "spectrl",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "SpecTRL"
+  ],
+  "sources": [
+    {
+      "id": "editorial:spectrl",
+      "title": "SpecTRL",
+      "url": "https://benoitlub.github.io/SpecTRL/",
+      "content": "Scanner spectral expérimental : sons, radar, journal d’observation, fenêtre SLS et traces acoustiques qui grésillent dans les coins.",
+      "capturedAt": "2026-12-16T19:27:12.601Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.601Z"
+}

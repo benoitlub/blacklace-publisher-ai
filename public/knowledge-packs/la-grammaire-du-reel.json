@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "la-grammaire-du-reel",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "La Grammaire du réel"
+  ],
+  "sources": [
+    {
+      "id": "editorial:la-grammaire-du-reel",
+      "title": "La Grammaire du réel",
+      "url": "https://www.amazon.fr/dp/B0HVQ38HNN",
+      "content": "Une fiction spéculative dans les univers SOL-1 et SOL-2, où la logique ternaire, le Triloball et les dieux interrogent les règles qui structurent le réel.",
+      "capturedAt": "2026-12-16T19:27:12.592Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.592Z"
+}

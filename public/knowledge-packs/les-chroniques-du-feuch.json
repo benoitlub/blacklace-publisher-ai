@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "les-chroniques-du-feuch",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Les Chroniques du Feuch"
+  ],
+  "sources": [
+    {
+      "id": "editorial:les-chroniques-du-feuch",
+      "title": "Les Chroniques du Feuch",
+      "url": "https://www.amazon.fr/dp/B0HVQ7Z5BB",
+      "content": "Chroniques de SOL-1 : les récits du Feuch, dieu de la fête, et de son univers, entre mythologie, humour et philosophie.",
+      "capturedAt": "2026-12-16T19:27:12.593Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-16T19:27:12.593Z"
+}

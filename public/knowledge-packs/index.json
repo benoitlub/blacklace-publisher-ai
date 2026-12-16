@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T16:03:24.436Z",
+  "generatedAt": "2026-12-16T19:27:13.918Z",
   "packs": [
     {
       "slug": "terra",
@@ -69,10 +69,154 @@
       "generatedAt": "2026-12-16T16:03:22.624Z"
     },
     {
+      "slug": "la-grammaire-du-reel",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.592Z"
+    },
+    {
+      "slug": "les-chroniques-du-feuch",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.593Z"
+    },
+    {
+      "slug": "flute-et-reflute",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.594Z"
+    },
+    {
+      "slug": "feuch-dice",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.594Z"
+    },
+    {
+      "slug": "feuch-game",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.594Z"
+    },
+    {
+      "slug": "420-dice-game",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.595Z"
+    },
+    {
+      "slug": "prohibited-portal",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.595Z"
+    },
+    {
+      "slug": "drunkards",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.595Z"
+    },
+    {
+      "slug": "feuch-lab",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.596Z"
+    },
+    {
+      "slug": "prout-hibited",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.599Z"
+    },
+    {
+      "slug": "prohibited-original",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.599Z"
+    },
+    {
+      "slug": "vacances-interdites",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.599Z"
+    },
+    {
+      "slug": "jointed",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.600Z"
+    },
+    {
+      "slug": "clochette-lite",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.600Z"
+    },
+    {
+      "slug": "spectrl",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.601Z"
+    },
+    {
+      "slug": "blacklace-island",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.601Z"
+    },
+    {
+      "slug": "kif-et-molla",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.602Z"
+    },
+    {
+      "slug": "feulette-tachetee",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.602Z"
+    },
+    {
+      "slug": "crotte-de-nez-magique",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.602Z"
+    },
+    {
+      "slug": "neverland-ltd-2",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.602Z"
+    },
+    {
+      "slug": "prohibited-online",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.603Z"
+    },
+    {
+      "slug": "blacklace-echo",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.603Z"
+    },
+    {
+      "slug": "neverland-ltd-1",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.603Z"
+    },
+    {
+      "slug": "support-feuch-institute",
+      "status": "verified",
+      "sourceCount": 1,
+      "generatedAt": "2026-12-16T19:27:12.603Z"
+    },
+    {
       "slug": "observatory-user-sources",
       "status": "empty",
       "sourceCount": 0,
-      "generatedAt": "2026-12-16T16:03:24.435Z"
+      "generatedAt": "2026-12-16T19:27:13.917Z"
     }
   ]
 }
