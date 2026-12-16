@@ -52,3 +52,19 @@ export function expandedBookCatalogue(refs:EditorialReference[]) {
  }) as unknown as Book);
  return {...bookCatalog,references:[...existing,...additions]};
 }
+
+/** A proposed remedy is work to do, never evidence that a delivery is safe. */
+export function editorialResolution(issues:string[]) {
+ const actions:Record<string,string>={
+  BOOK_OUTSIDE_CAMPAIGN:"Proposer un angle hors campagne, sans annuler une interdiction explicite.",
+  BOOK_NOT_IN_CATALOG:"Rechercher la fiche Notion et identifier la référence.",
+  OWNER_VETO_OR_REVIEW_REQUIRED:"Vérifier la décision éditoriale ; respecter tout veto explicite.",
+  EDITORIAL_METADATA_MISSING:"Compléter le pitch depuis les sources de l'auteur.",
+  APPROVED_MEDIA_REQUIRED:"Rechercher une couverture ou photo officielle du projet, ou préparer un concept visuel distinct.",
+  DESTINATION_UNVERIFIED:"Vérifier la destination avant tout appel à l'achat.",
+  AVAILABILITY_UNCONFIRMED:"Présenter le projet sans prétendre qu'il est disponible à l'achat.",
+  KNOWLEDGE_PACKAGE_NOT_VERIFIED:"Rechercher les sources et préparer des hypothèses clairement étiquetées.",
+  EDITORIAL_TRANSFORMATION_REQUIRED:"Transformer la récolte en article, accroche ou scénario original.",
+ };
+ return [...new Set(issues)].map(code=>({code,action:actions[code]??"Analyser et corriger la cause avant diffusion."}));
+}
