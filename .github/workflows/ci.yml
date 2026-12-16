@@ -9,7 +9,8 @@ on:
 jobs:
   validate:
     name: Validate
-    runs-on: ubuntu-latest
+    # Pin the LTS used by the audiovisual test dependencies.
+    runs-on: ubuntu-24.04
     env:
       BASE_PATH: /
       PORT: 5173
