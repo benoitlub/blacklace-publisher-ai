@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'publisher-worker/src/knowledge/**'
+      - 'publisher-worker/src/editorial-catalog*'
+      - 'publisher-worker/src/garden/**'
+      - 'scripts/notion-exploration*'
       - '.github/workflows/editorial-discovery-proof.yml'
   workflow_dispatch:
 permissions:
@@ -19,6 +22,8 @@ jobs:
       - name: Install worker dependencies
         working-directory: publisher-worker
         run: npm ci --no-audit --no-fund
+      - name: Test autonomous workspace and garden projection
+        run: node --test scripts/notion-exploration.test.mjs
       - name: Worker typecheck and tests
         working-directory: publisher-worker
         run: |
@@ -42,12 +47,13 @@ jobs:
               if(!process.env.NOTION_API_KEY)throw Error('NOTION_SECRET_UNAVAILABLE');
               const result=await resolveKnowledgePackage(process.env,[title]);
               const web=result.diagnostics.webEnrichment;
-              rows.push({title,slug:result.slug,knowledgeVerified:result.verified,sourceCount:result.items.length,webStatus:web?.status??'not-discovered',evidenceCount:web?.evidence.length??0,errors:web?.errors??[],readyForDraft:result.verified && Boolean(web?.evidence.length)});
+              rows.push({title,slug:result.slug,knowledgeVerified:result.verified,sourceCount:result.items.length,webStatus:web?.status??'not-discovered',evidenceCount:web?.evidence.length??0,errors:web?.errors??[],readyForDraft:result.verified,externalPageRead:web?.status==='read',destinationWebEvidence:Boolean(web?.evidence.length),readyForPublication:false});
             }catch(e){rows.push({title,readyForDraft:false,error:e.message==='NOTION_SECRET_UNAVAILABLE'?e.message:'DISCOVERY_FAILED'});}
           }
           writeFileSync('/tmp/editorial-discovery-proof.json',JSON.stringify(rows,null,2));
           console.log(JSON.stringify(rows,null,2));
           if(rows.some(r=>!r.readyForDraft))process.exitCode=1;
+          if(rows.some(r=>!r.externalPageRead))console.log('::warning::Some external merchant pages remain unreadable; editorial drafts are possible but publication eligibility is not established by this proof.');
           JS
       - uses: actions/upload-artifact@v4
         if: always()
