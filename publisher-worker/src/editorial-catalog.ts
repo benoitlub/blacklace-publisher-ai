@@ -9,9 +9,11 @@ const safeUrl=(v:string)=>{try {const u=new URL(v);return u.protocol==='https:'&
 export function normalizeEditorialPage(page:any):EditorialReference|null {
  if(page.archived||page.in_trash)return null;
  const p=page.properties??{}, title=property(p.Nom), id=slug(property(p.Slug)||title);
+ const url=safeUrl(property(p['Lien principal']));
+ const asinFromUrl=()=>{try{const u=new URL(url);return /^(www\.)?amazon\.(fr|com|es|de|it|co\.uk)$/i.test(u.hostname)?u.pathname.match(/\/dp\/([A-Z0-9]{10})(?:\/|$)/i)?.[1]?.toUpperCase()??"":"";}catch{return "";}};
  if(!title||!id||!page.id)return null;
  return {id,title,type:property(p.Type)||'Non classé',status:property(p.Statut)||'Non renseigné',
- pitch:property(p['Pitch court']),url:safeUrl(property(p['Lien principal'])),asin:property(p['ASIN broché'])||property(p['ASIN Kindle']),
+ pitch:property(p['Pitch court']),url,asin:property(p['ASIN broché'])||property(p['ASIN Kindle'])||asinFromUrl(),
  featured:p['À mettre en avant']?.checkbox===true,pageId:String(page.id).replace(/-/g,'')};
 }
 export function rankEditorialReferences(rows:EditorialReference[], history:Record<string,number>={}) {
