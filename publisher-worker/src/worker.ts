@@ -3092,7 +3092,10 @@ app.get("/api/social/bridge/next", async (c) => {
   if (!(await isDatabaseConfigured(c.env))) return c.json({ configured: false, status: "invalid", error: "Database unavailable." }, 503);
   try {
     const sql = await getSql(c.env);
-    const rows = await listGardenHarvests(sql, { limit: 1000, reusableOnly: true });
+    const rows = await listGardenHarvests(sql, { all: true, reusableOnly: true });
+    const editorialCatalogue=await readEditorialCatalogue(await resolveSecret(c.env.NOTION_API_KEY),c.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID);
+    const catalogueBySeed=new Map(editorialCatalogue.references.map(ref=>[ref.id,ref]));
+    const catalogueProposals=editorialCatalogue.references.map(editorialProposal);
     const excludedCopy = new Set(
       String(c.req.query("excludeCopy") ?? "")
         .split("|||")
@@ -3122,7 +3125,10 @@ app.get("/api/social/bridge/next", async (c) => {
         if(issues.length)blockedBooks.push({harvestId:row.id,seedId:String(row.seed_id??''),issues});
         return issues.length===0;
       })
-      .sort((a, b) => b.editorial.score - a.editorial.score || String(b.row.created_at ?? "").localeCompare(String(a.row.created_at ?? "")));
+      .sort((a, b) => b.editorial.score - a.editorial.score ||
+        Number(catalogueBySeed.get(String(b.row.seed_id??''))?.featured??false) -
+        Number(catalogueBySeed.get(String(a.row.seed_id??''))?.featured??false) ||
+        String(b.row.created_at ?? "").localeCompare(String(a.row.created_at ?? "")));
 
     // An editorial decision may pin an eligible harvest by ID.
     // Otherwise choose the highest-ranked eligible candidate without title-specific rules.
@@ -3132,7 +3138,7 @@ app.get("/api/social/bridge/next", async (c) => {
       : candidates[0];
     if (!selected) {
       return c.json({
-        status: "empty", blockedBooks,
+        status: "empty", blockedBooks, catalogueProposals, catalogueSource:editorialCatalogue.source,
         contract: "gerard-metricool-bridge-next-v1",
         reason: excludedCopy.size ? "no-new-eligible-copy" : "no-eligible-harvest",
         guardrails: { draft: true, autoPublish: false, ...metricoolPublicationGuardrails() },
@@ -3263,7 +3269,7 @@ app.get("/api/social/bridge/next", async (c) => {
         // Facebook accepts text-only posts. Do not spend another image quota
         // or borrow unrelated media merely to make an editorial draft ready.
         return c.json({
-          status: "ready", contract: "gerard-metricool-bridge-next-v1", editorialReviewVersion,
+          status: "ready", contract: "gerard-metricool-bridge-next-v1", editorialReviewVersion, catalogueProposals, catalogueSource:editorialCatalogue.source,
           harvestId: selected.row.id, seedId: selected.row.seed_id, title: selected.row.title,
           score: selected.editorial.score, copy: selectedCopy,
           media: null,
@@ -3290,7 +3296,7 @@ app.get("/api/social/bridge/next", async (c) => {
     }
 
     return c.json({
-      status: "ready",
+      status: "ready", catalogueProposals, catalogueSource:editorialCatalogue.source,
       contract: "gerard-metricool-bridge-next-v1",
       editorialReviewVersion,
       harvestId: selected.row.id,
