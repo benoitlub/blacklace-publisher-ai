@@ -4,6 +4,7 @@ export interface KnowledgeEnv {
   NOTION_API_KEY?: string;
   NOTION_DATABASE_ID?: string;
   NOTION_PAGE_ID?: string;
+  NOTION_EDITORIAL_CATALOG_DATABASE_ID?: string;
 }
 
 const NOTION_API_URL = "https://api.notion.com/v1";
@@ -64,27 +65,31 @@ interface NotionDbPage {
 }
 
 async function fetchFromDatabase(env: KnowledgeEnv, apiKey: string): Promise<NotionDiagnostics> {
-  const response = await fetch(`${NOTION_API_URL}/databases/${env.NOTION_DATABASE_ID}/query`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Notion-Version": "2022-06-28",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ page_size: 100 }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Notion API error: ${response.status} ${response.statusText}`);
-  }
-
-  const data = (await response.json()) as { results: NotionDbPage[] };
+  const results: NotionDbPage[] = [];
+  const seen = new Set<string>();
+  let cursor: string | undefined;
+  do {
+    const response = await fetch(`${NOTION_API_URL}/databases/${env.NOTION_DATABASE_ID}/query`, {
+      method:"POST", headers:{Authorization:`Bearer ${apiKey}`,"Notion-Version":"2022-06-28","Content-Type":"application/json"},
+      body:JSON.stringify({page_size:100,...(cursor?{start_cursor:cursor}:{})}),
+      signal:AbortSignal.timeout(10000),
+    });
+    if(!response.ok) throw new Error(`Notion API error: ${response.status} ${response.statusText}`);
+    const data=await response.json() as {results:NotionDbPage[];has_more?:boolean;next_cursor?:string};
+    if(!Array.isArray(data.results))throw Error("NOTION_INVALID_RESPONSE");
+    results.push(...data.results);
+    if(data.has_more){
+      if(!data.next_cursor||seen.has(data.next_cursor))throw Error("NOTION_INCOMPLETE_PAGINATION");
+      seen.add(data.next_cursor);cursor=data.next_cursor;
+    }else cursor=undefined;
+  }while(cursor);
+  const data={results};
 
   const items: BlacklaceKnowledgeItem[] = data.results.map((page) => ({
     id: page.id,
     title: page.properties.Name?.title?.[0]?.plain_text ?? "Sans titre",
     universe: page.properties.Universe?.select?.name ?? "Blacklace",
-    content: page.properties.Content?.rich_text?.[0]?.plain_text ?? "",
+    content: page.properties.Content?.rich_text?.map(t=>t.plain_text).join("") ?? "",
     tags: page.properties.Tags?.multi_select?.map((t) => t.name) ?? [],
     isMock: false,
   }));

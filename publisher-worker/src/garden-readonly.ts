@@ -1,5 +1,6 @@
 import { buildFeed } from "./garden/feed.mjs";
 import type { GardenSnapshot } from "./garden/contracts";
+import { readEditorialCatalogue } from "./editorial-catalog";
 
 type Fetcher = (
   input: RequestInfo | URL,
@@ -8,6 +9,8 @@ type Fetcher = (
 type Secret = string | { get(): Promise<string> };
 export interface GardenReadEnv {
   GITHUB_TOKEN?: Secret;
+  NOTION_API_KEY?: Secret;
+  NOTION_EDITORIAL_CATALOG_DATABASE_ID?: string;
   OCTOPUS_ENGINE?: { fetch: Fetcher };
 }
 const REPO = "https://api.github.com/repos/benoitlub/poulpe-fiction";
@@ -125,8 +128,20 @@ export function createGardenReader(
     ]);
     if (seeds.status !== "fulfilled")
       throw new Error("Project scope unavailable");
+    let catalogueSeeds: Array<{parcelId:string;title:string;editorialSource:string}> = [];
+    try {
+      const key = typeof env.NOTION_API_KEY === "string" ? env.NOTION_API_KEY : await env.NOTION_API_KEY?.get();
+      if (key) {
+        const catalogue = await readEditorialCatalogue(key, env.NOTION_EDITORIAL_CATALOG_DATABASE_ID, fetcher);
+        if (catalogue.source.integrationVerified) catalogueSeeds = catalogue.references
+          .filter(ref => !/retir|archiv|interdit|annul|suspend/i.test(ref.status))
+          .map(ref => ({parcelId:ref.id,title:ref.title,editorialSource:"publisher-notion-catalogue"}));
+      }
+    } catch { /* retain the existing public project scope */ }
+    const original = seeds.value;
+    if (!Array.isArray(original?.seeds)) throw new Error("Configured projects missing");
     return buildFeed({
-      seeds: seeds.value,
+      seeds: {...original, seeds: [...original.seeds, ...catalogueSeeds]},
       state: state.status === "fulfilled" ? state.value : undefined,
       harvests: harvests.status === "fulfilled" ? harvests.value : undefined,
       octopus: octopus.status === "fulfilled" ? octopus.value : undefined,

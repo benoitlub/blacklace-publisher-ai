@@ -80,7 +80,7 @@ export async function readPublisherBook(book: Book, apiKey: string | undefined, 
     const metadataPresent=fields['Pitch court']===book.summary || text.includes(book.summary);
     if(!metadataPresent){updated.editorial.approved=false;issues.push('NOTION_EDITORIAL_METADATA_INCOMPLETE');}
     if(String(page.id??'').replace(/-/g,'')!==book.source.pageId.replace(/-/g,'')){updated.editorial.approved=false;issues.push('NOTION_PAGE_ID_MISMATCH');}
-    if (fields['À mettre en avant'] && /^(no|false|__NO__)$/i.test(fields['À mettre en avant'])) updated.editorial.allowPromotion = false;
+    // Featured is editorial priority, not an owner veto. Archived pages and explicit reviewed policy remain authoritative.
     if (fields.Statut && fields.Statut !== 'Disponible') updated.availability.status = 'unconfirmed';
     if (Object.hasOwn(page.properties??{},'Lien principal') && fields['Lien principal'] !== book.url) {updated.verifiedMapping = false; issues.push('DESTINATION_CHANGED');}
     if (Object.hasOwn(page.properties??{},'Pitch court') && fields['Pitch court'] !== book.summary) {updated.editorial.approved = false; issues.push('EDITORIAL_SNAPSHOT_CHANGED');}

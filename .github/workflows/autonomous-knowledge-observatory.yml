@@ -2,6 +2,12 @@ name: Autonomous Knowledge Observatory
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/autonomous-knowledge-observatory.mjs
+      - scripts/notion-exploration*.mjs
+      - .github/workflows/autonomous-knowledge-observatory.yml
   schedule:
     - cron: "17 5 * * *"
 
@@ -13,6 +19,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  explore-workspace:
+    runs-on: ubuntu-latest
+    env:
+      NOTION_API_KEY: ${{ secrets.NOTION_API_KEY || secrets.NOTION_TOKEN || secrets.NOTION_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore encrypted checkpoint
+        uses: actions/cache/restore@v4
+        with:
+          path: .notion-checkpoint/state.enc
+          key: notion-exploration-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: notion-exploration-v1-
+      - name: Explore Notion without exporting private data
+        run: node scripts/notion-exploration-run.mjs
+      - name: Save encrypted checkpoint
+        if: always() && hashFiles('.notion-checkpoint/state.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .notion-checkpoint/state.enc
+          key: notion-exploration-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
   refresh-knowledge-packs:
     runs-on: ubuntu-latest
     env:

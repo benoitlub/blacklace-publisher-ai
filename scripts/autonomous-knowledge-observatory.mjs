@@ -12,121 +12,56 @@ const PUBLISHER_API_URL = (process.env.PUBLISHER_API_URL
   || "https://blacklace-publisher-worker.benoitlubert.workers.dev").replace(/\/$/, "");
 const USER_SOURCES_SLUG = "observatory-user-sources";
 
-const PARCELS = [
-  ["terra", ["terra"]],
-  ["gerard-et-gerard", ["gérard et gérard", "gerard et gerard", "gerard & gerard"]],
-  ["neverland-ltd", ["neverland ltd", "neverland"]],
-  ["la-feulette-tachetee", ["la feulette tachetée", "feulette tachetée"]],
-  ["420-dice", ["420 dice", "420 dice game"]],
-  ["pro-hibited-online", ["pro.hibited online", "prohibited online"]],
-  ["blacklace-dice", ["blacklace dice"]],
-  ["creature-sync", ["creature-sync", "creature sync"]],
-  ["feuch-institute", ["feuch institute"]],
-  ["bazar-du-feuch", ["bazar du feuch"]],
-  ["poulpe-fiction", ["poulpe fiction"]],
-];
-
-function notionHeaders() {
-  return {
-    Authorization: `Bearer ${NOTION_API_KEY}`,
-    "Notion-Version": NOTION_VERSION,
-    "Content-Type": "application/json",
+// Only the explicitly editorial Bazar catalogue is projected into public packs.
+// Other Notion pages are traversed by the encrypted private checkpoint job.
+const snapshot = JSON.parse(await fs.readFile(new URL("../publisher-worker/src/editorial-catalog-snapshot.json", import.meta.url), "utf8"));
+const catalogueId = process.env.NOTION_EDITORIAL_CATALOG_DATABASE_ID || snapshot.databaseId;
+const plain = v => Array.isArray(v) ? v.map(x=>x.plain_text??x.text?.content??"").join("") : "";
+const property = p => plain(p?.title??p?.rich_text)||p?.select?.name||p?.url||"";
+const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+async function readCatalogue(){
+ const rows=[],seen=new Set();let cursor;
+ do {
+  const response=await fetch("https://api.notion.com/v1/databases/"+encodeURIComponent(catalogueId)+"/query",{
+   method:"POST",headers:{Authorization:"Bearer "+NOTION_API_KEY,"Notion-Version":NOTION_VERSION,"Content-Type":"application/json"},
+   body:JSON.stringify({page_size:100,...(cursor?{start_cursor:cursor}:{})}),signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw Error("Catalogue HTTP "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.results))throw Error("Invalid catalogue response");
+  for(const entry of data.results){
+   if(entry.archived||entry.in_trash)continue;
+   const p=entry.properties??{},title=property(p.Nom),slug=normalize(property(p.Slug)||title);
+   if(!title||!slug||slug==="index"||slug===USER_SOURCES_SLUG||slug==="studio-media-inventory"||/retir|archiv|interdit|annul|suspend/i.test(property(p.Statut)))continue;
+   const pitch=property(p["Pitch court"]).trim();
+   if(!pitch)continue;
+   let url=null;
+   try{const u=new URL(property(p["Lien principal"]));if(u.protocol==="https:"&&!u.username&&!u.password)url=u.href;}catch{}
+   rows.push({slug,title,pitch,url});
+  }
+  if(data.has_more){if(!data.next_cursor||seen.has(data.next_cursor))throw Error("Incomplete catalogue pagination");seen.add(data.next_cursor);cursor=data.next_cursor;}
+  else cursor=undefined;
+ }while(cursor);
+ if(new Set(rows.map(r=>r.slug)).size!==rows.length)throw Error("Duplicate catalogue slug");
+ return rows;
+}
+async function existingPack(slug){
+ try{return JSON.parse(await fs.readFile(path.join(OUTPUT_DIR,slug+".json"),"utf8"));}catch(e){if(e.code==="ENOENT")return null;throw e;}
+}
+async function refreshCataloguePacks(){
+ const rows=await readCatalogue(),index=[];
+ for(const ref of rows){
+  const existing=await existingPack(ref.slug);
+  // Preserve richer, already committed sources; never scrape private text into a new public file.
+  const pack=existing?.status==="verified"&&existing.source!=="notion-editorial-catalogue"?existing:{
+   version:1,slug:ref.slug,status:"verified",source:"notion-editorial-catalogue",
+   aliases:[ref.title],sources:[{id:"editorial:"+ref.slug,title:ref.title,url:ref.url,content:ref.pitch,capturedAt:new Date().toISOString()}],
+   sourceCount:1,generatedAt:new Date().toISOString()
   };
-}
-
-function richText(value) {
-  if (!Array.isArray(value)) return "";
-  return value.map((item) => item?.plain_text || "").join("");
-}
-
-function pageTitle(page) {
-  for (const property of Object.values(page.properties || {})) {
-    if (property?.type === "title" || Array.isArray(property?.title)) {
-      const title = richText(property.title);
-      if (title) return title;
-    }
-  }
-  return "Page Notion";
-}
-
-function blockText(block) {
-  const payload = block?.[block?.type];
-  return payload ? richText(payload.rich_text) : "";
-}
-
-async function readBlocks(blockId, depth = 0) {
-  if (depth > 2) return [];
-  const texts = [];
-  let cursor;
-
-  do {
-    const url = new URL(`https://api.notion.com/v1/blocks/${blockId}/children`);
-    url.searchParams.set("page_size", "100");
-    if (cursor) url.searchParams.set("start_cursor", cursor);
-
-    const response = await fetch(url, { headers: notionHeaders() });
-    if (!response.ok) {
-      throw new Error(`Notion blocks read failed (${response.status}) for ${blockId}`);
-    }
-
-    const payload = await response.json();
-    for (const block of payload.results || []) {
-      const text = blockText(block);
-      if (text) texts.push(text);
-      if (block.has_children) texts.push(...await readBlocks(block.id, depth + 1));
-    }
-    cursor = payload.has_more ? payload.next_cursor : undefined;
-  } while (cursor);
-
-  return texts;
-}
-
-async function searchPages(query) {
-  const response = await fetch("https://api.notion.com/v1/search", {
-    method: "POST",
-    headers: notionHeaders(),
-    body: JSON.stringify({
-      query,
-      filter: { property: "object", value: "page" },
-      sort: { direction: "descending", timestamp: "last_edited_time" },
-      page_size: 20,
-    }),
-  });
-
-  if (!response.ok) throw new Error(`Notion search failed (${response.status})`);
-  return (await response.json()).results || [];
-}
-
-async function buildPack(slug, aliases) {
-  const pages = new Map();
-  for (const alias of aliases) {
-    for (const page of await searchPages(alias)) pages.set(page.id, page);
-    if (pages.size >= 10) break;
-  }
-
-  const sources = [];
-  for (const page of [...pages.values()].slice(0, 10)) {
-    const content = (await readBlocks(page.id)).join("\n\n").trim();
-    if (!content) continue;
-    sources.push({
-      id: page.id,
-      title: pageTitle(page),
-      url: page.url || null,
-      content,
-      capturedAt: new Date().toISOString(),
-    });
-  }
-
-  return {
-    version: 1,
-    slug,
-    status: sources.length ? "verified" : "empty",
-    source: "notion-autonomous-observatory",
-    aliases,
-    sources,
-    sourceCount: sources.length,
-    generatedAt: new Date().toISOString(),
-  };
+  if(pack!==existing)await fs.writeFile(path.join(OUTPUT_DIR,ref.slug+".json"),JSON.stringify(pack,null,2)+"\n","utf8");
+  index.push({slug:ref.slug,status:pack.status,sourceCount:pack.sourceCount,generatedAt:pack.generatedAt});
+ }
+ console.log("Editorial catalogue: "+rows.length+" public references");
+ return index;
 }
 
 /**
@@ -218,23 +153,10 @@ async function main() {
   }
 
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
-  const index = [];
-
-  for (const [slug, aliases] of PARCELS) {
-    const pack = await buildPack(slug, aliases);
-    await fs.writeFile(
-      path.join(OUTPUT_DIR, `${slug}.json`),
-      `${JSON.stringify(pack, null, 2)}\n`,
-      "utf8",
-    );
-    index.push({
-      slug,
-      status: pack.status,
-      sourceCount: pack.sourceCount,
-      generatedAt: pack.generatedAt,
-    });
-    console.log(`${slug}: ${pack.sourceCount} source(s)`);
-  }
+  const previous = await existingPack("index");
+  const indexBySlug = new Map((previous?.packs??[]).map(entry=>[entry.slug,entry]));
+  for(const entry of await refreshCataloguePacks())indexBySlug.set(entry.slug,entry);
+  const index = [...indexBySlug.values()].filter(entry=>entry.slug!==USER_SOURCES_SLUG);
 
   const userSourcesEntry = await refreshUserSourcesPack();
   if (userSourcesEntry) index.push(userSourcesEntry);

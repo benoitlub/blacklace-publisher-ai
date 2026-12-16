@@ -14,9 +14,17 @@ const labels = Object.freeze({
 export function configuredProjects(input) {
   if (!Array.isArray(input?.seeds))
     throw new Error("Configured projects missing");
-  return [...new Set(input.seeds.map((x) => x?.parcelId))]
-    .filter((id) => Object.hasOwn(labels, id))
-    .map((id) => ({ id, label: labels[id] }));
+  const projects = new Map();
+  for (const seed of input.seeds) {
+    const id = seed?.parcelId;
+    if (typeof id !== "string" || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(id)) continue;
+    if (Object.hasOwn(labels, id)) projects.set(id, { id, label: labels[id] });
+    else if (seed.editorialSource === "publisher-notion-catalogue" &&
+             typeof seed.title === "string" && seed.title.trim()) {
+      projects.set(id, { id, label: seed.title.trim().slice(0, 120) });
+    }
+  }
+  return [...projects.values()];
 }
 function simulated(h) {
   return (

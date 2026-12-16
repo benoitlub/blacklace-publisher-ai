@@ -1,0 +1,63 @@
+name: Editorial discovery live proof
+on:
+  pull_request:
+    paths:
+      - 'publisher-worker/src/knowledge/**'
+      - 'publisher-worker/src/editorial-catalog*'
+      - 'publisher-worker/src/garden/**'
+      - 'scripts/notion-exploration*'
+      - '.github/workflows/editorial-discovery-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install worker dependencies
+        working-directory: publisher-worker
+        run: npm ci --no-audit --no-fund
+      - name: Test autonomous workspace and garden projection
+        run: node --test scripts/notion-exploration.test.mjs
+      - name: Worker typecheck and tests
+        working-directory: publisher-worker
+        run: |
+          npm run typecheck
+          npm test
+      - name: Discover books from titles only
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: publisher-worker
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY || secrets.NOTION_TOKEN || secrets.NOTION_API_TOKEN }}
+          NOTION_DATABASE_ID: ${{ vars.NOTION_DATABASE_ID }}
+          NOTION_PAGE_ID: ${{ vars.NOTION_PAGE_ID }}
+        run: |
+          node --import tsx --input-type=module <<'JS'
+          import {resolveKnowledgePackage} from './src/knowledge/knowledge-package-resolver.ts';
+          import {writeFileSync} from 'node:fs';
+          const titles=['Flûte et Re-flûte !','La Grammaire du réel','Les Chroniques du Feuch'];
+          const rows=[];
+          for(const title of titles){
+            try {
+              if(!process.env.NOTION_API_KEY)throw Error('NOTION_SECRET_UNAVAILABLE');
+              const result=await resolveKnowledgePackage(process.env,[title]);
+              const web=result.diagnostics.webEnrichment;
+              rows.push({title,slug:result.slug,knowledgeVerified:result.verified,sourceCount:result.items.length,webStatus:web?.status??'not-discovered',evidenceCount:web?.evidence.length??0,errors:web?.errors??[],readyForDraft:result.verified,externalPageRead:web?.status==='read',destinationWebEvidence:Boolean(web?.evidence.length),readyForPublication:false});
+            }catch(e){rows.push({title,readyForDraft:false,error:e.message==='NOTION_SECRET_UNAVAILABLE'?e.message:'DISCOVERY_FAILED'});}
+          }
+          writeFileSync('/tmp/editorial-discovery-proof.json',JSON.stringify(rows,null,2));
+          console.log(JSON.stringify(rows,null,2));
+          if(rows.some(r=>!r.readyForDraft))process.exitCode=1;
+          if(rows.some(r=>!r.externalPageRead))console.log('::warning::Some external merchant pages remain unreadable; editorial drafts are possible but publication eligibility is not established by this proof.');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-discovery-proof
+          path: /tmp/editorial-discovery-proof.json
+          if-no-files-found: warn
