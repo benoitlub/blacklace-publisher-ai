@@ -354,8 +354,19 @@ export async function resolveKnowledgePackage(env:KnowledgeEnv,candidates:unknow
  const catalogue=await readEditorialCatalogue(env.NOTION_API_KEY,env.NOTION_EDITORIAL_CATALOG_DATABASE_ID);
  const keys=new Set([base.slug,...candidates.map(normalizeKnowledgeSlug)]);
  const matches=catalogue.references.filter(ref=>keys.has(normalizeKnowledgeSlug(ref.id))||keys.has(normalizeKnowledgeSlug(ref.title)));
- if(matches.length!==1||!catalogue.source.integrationVerified)return base;
- const result=await enrichEditorialReference(matches[0]);
+ // Outside the central catalogue, accept only an exact owner-document title
+ // and an explicitly present public Amazon book link. Never submit arbitrary
+ // private workspace text to the search provider.
+ let reference=matches.length===1&&catalogue.source.integrationVerified?matches[0]:undefined;
+ if(!reference&&matches.length===0&&base.verified){
+  const exact=base.items.filter(item=>keys.has(normalizeKnowledgeSlug(item.title)));
+  const urls=[...new Set(exact.flatMap(item=>item.content.match(/https:\/\/(?:www\.)?amazon\.fr\/dp\/[A-Z0-9]{10}|https:\/\/amzn\.eu\/d\/[A-Za-z0-9]+/gi)??[]))];
+  if(urls.length===1&&exact.length){
+   reference={id:base.slug,title:exact[0].title,type:"Livre",status:"Non renseigné",pitch:"",url:urls[0],asin:urls[0].match(/\/dp\/([A-Z0-9]{10})/i)?.[1]??"",featured:false,pageId:exact[0].id};
+  }
+ }
+ if(!reference)return base;
+ const result=await enrichEditorialReference(reference);
  const diagnostics={...base.diagnostics,webEnrichment:{status:result.status,errors:result.errors,
   evidence:result.evidence.map(({url,title,observedAt,kind})=>({url,title,observedAt,kind}))}};
  if(!result.evidence.length)return {...base,diagnostics};
