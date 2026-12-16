@@ -2,19 +2,54 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-15",
+  "generatedDate": "2026-12-16",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1178503769",
-      "name": "guaardvark/guaardvark",
-      "url": "https://github.com/guaardvark/guaardvark",
-      "summary": "Self-hosted AI studio on your own GPU: chat with your files (RAG), screen and browser agents, coding swarms, LoRA training, an MCP server for Claude Code and Cursor, and local video, image, music and voice generation. No telemetry.",
-      "stars": 411,
-      "updatedAt": "2026-12-15T02:13:07Z",
-      "license": "MIT",
-      "score": 100,
+      "id": "1054512829",
+      "name": "vllm-project/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "summary": "A framework for efficient model inference with omni-modality models",
+      "stars": 8396,
+      "updatedAt": "2026-12-16T02:35:44Z",
+      "license": "Apache-2.0",
+      "score": 94,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1323251465",
+      "name": "Blackfrost-AI/frosty-vl",
+      "url": "https://github.com/Blackfrost-AI/frosty-vl",
+      "summary": "Qwen Image 2.1 in Frosty Studio: create and edit with 10 references, official prompt enhancement, RGBA and recoverable galleries. Includes Frosty VL video workflows, Scene Lab, and 12 MCP tools for agents, with local Windows/CUDA setup and agent installation guides.",
+      "stars": 14,
+      "updatedAt": "2026-12-16T01:11:31Z",
+      "license": "Apache-2.0",
+      "score": 93,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -43,14 +78,14 @@
       }
     },
     {
-      "id": "1390721556",
-      "name": "goodnight000/api-anything",
-      "url": "https://github.com/goodnight000/api-anything",
-      "summary": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.",
-      "stars": 4466,
-      "updatedAt": "2026-12-15T02:21:05Z",
+      "id": "1333579278",
+      "name": "ZASENJC/dsh-plugins-store",
+      "url": "https://github.com/ZASENJC/dsh-plugins-store",
+      "summary": "自动分类、收录和验证 DeepSeek-Harness 社区插件的市场。 Automatically categorize, curate, and validate the DeepSeek-Harness community plugin marketplace.",
+      "stars": 73,
+      "updatedAt": "2026-12-16T01:09:38Z",
       "license": "MIT",
-      "score": 94,
+      "score": 83,
       "capabilities": [
         "visual.generate",
         "tool.search",
@@ -78,14 +113,14 @@
       }
     },
     {
-      "id": "1054512829",
-      "name": "vllm-project/vllm-omni",
-      "url": "https://github.com/vllm-project/vllm-omni",
-      "summary": "A framework for efficient model inference with omni-modality models",
-      "stars": 8401,
-      "updatedAt": "2026-12-15T02:44:01Z",
-      "license": "Apache-2.0",
-      "score": 94,
+      "id": "1449552984",
+      "name": "Mithoslol/Filmworkbench",
+      "url": "https://github.com/Mithoslol/Filmworkbench",
+      "summary": "Make AI short films on your own computer. An agent (Claude Code, Codex or a local LLM) writes the story, renders the clips with MiniMax H3 in ComfyUI and checks them: several scenes, dialogue, up to 4K. New to AI video? There is a start page, and help for smaller NVIDIA cards.",
+      "stars": 31,
+      "updatedAt": "2026-12-16T01:16:11Z",
+      "license": "MIT",
+      "score": 81,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -113,25 +148,25 @@
       }
     },
     {
-      "id": "1434365270",
-      "name": "ThinkFlowLab/OpenDirector",
-      "url": "https://github.com/ThinkFlowLab/OpenDirector",
-      "summary": "Build an easy-to-use workflow for the next generation of video creation with agent",
-      "stars": 884,
-      "updatedAt": "2026-12-15T02:36:40Z",
+      "id": "1291468384",
+      "name": "buildinternet/uploads",
+      "url": "https://github.com/buildinternet/uploads",
+      "summary": "Lightweight file host and upload tools for coding agents to add artifacts to pull requests. Add CI checks for screenshots. Cloud and self-host options.",
+      "stars": 22,
+      "updatedAt": "2026-12-16T02:00:03Z",
       "license": "Apache-2.0",
-      "score": 90,
+      "score": 80,
       "capabilities": [
         "video.generate",
-        "visual.generate",
-        "tool.search"
+        "tool.search",
+        "knowledge.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -148,25 +183,25 @@
       }
     },
     {
-      "id": "1451580593",
-      "name": "AdrianAntico/DiagramEngine",
-      "url": "https://github.com/AdrianAntico/DiagramEngine",
-      "summary": "Build interactive flowcharts, architecture diagrams, networks and 3D scenes in R and Python. Edit in your browser, share offline HTML or export editable PowerPoint slides.",
-      "stars": 1,
-      "updatedAt": "2026-12-15T01:02:00Z",
+      "id": "1154135157",
+      "name": "JIGGAI/ClawKitchen",
+      "url": "https://github.com/JIGGAI/ClawKitchen",
+      "summary": "OpenClaw control center add-on for ClawRecipes — manage agents, multi-agent teams, agile tasks, goal tracking & cron admin from a single dashboard.",
+      "stars": 19,
+      "updatedAt": "2026-12-16T02:27:23Z",
       "license": "Apache-2.0",
-      "score": 74,
+      "score": 80,
       "capabilities": [
-        "video.generate",
         "visual.generate",
-        "tool.search"
+        "tool.search",
+        "knowledge.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -183,12 +218,12 @@
       }
     },
     {
-      "id": "1372057081",
-      "name": "Zakariaa-Adli/ZKR-Atelier",
-      "url": "https://github.com/Zakariaa-Adli/ZKR-Atelier",
-      "summary": "ZKR Atelier is an interactive 3D architectural design studio built with JavaScript and Three.js. It allows users to explore, design, and visualize architectural spaces through an immersive 3D environment, featuring real-time rendering, customizable elements, and an interactive urban setting.",
+      "id": "1498622625",
+      "name": "apimodels/ComfyUI-Kling-4-5",
+      "url": "https://github.com/apimodels/ComfyUI-Kling-4-5",
+      "summary": "Zero-VRAM ComfyUI custom nodes for Kling 4.5 (Kling 4.5 Preview): 3-45s native-audio video, First/Last Frame IMAGE tensor I2V, 2D Anime 4-Beat Sakuga Studio, and 480p-to-1080p draft_task_id upgrade (zsh.195 draft / zsh.20 free trial)",
       "stars": 0,
-      "updatedAt": "2026-12-14T14:18:43Z",
+      "updatedAt": "2026-12-16T02:34:07Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
@@ -218,24 +253,25 @@
       }
     },
     {
-      "id": "1265605845",
-      "name": "eric-rolph/packet-highway",
-      "url": "https://github.com/eric-rolph/packet-highway",
-      "summary": "3D network traffic & PCAP visualizer built with Python (FastAPI + Scapy) and Three.js. Packets become vehicles on a divided highway — inspect live traffic or replay Wireshark .pcap/.pcapng captures with full scrub/seek control.",
-      "stars": 29,
-      "updatedAt": "2026-12-14T22:53:16Z",
+      "id": "1476235148",
+      "name": "sjzbh/banzhuan-drama-studio",
+      "url": "https://github.com/sjzbh/banzhuan-drama-studio",
+      "summary": "板砖漫剧工坊 · 本地优先的提示词 × 影像 × 漫剧流水线工作台（Seedream / Seedance）",
+      "stars": 0,
+      "updatedAt": "2026-12-16T01:44:09Z",
       "license": "MIT",
-      "score": 67,
+      "score": 72,
       "capabilities": [
         "video.generate",
-        "visual.generate"
+        "visual.generate",
+        "tool.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -252,27 +288,60 @@
       }
     },
     {
-      "id": "254328371",
-      "name": "NangoHQ/nango",
-      "url": "https://github.com/NangoHQ/nango",
-      "summary": "Connect your agents to 1,800+ APIs.",
-      "stars": 13461,
-      "updatedAt": "2026-12-15T02:13:45Z",
-      "license": "NOASSERTION",
-      "score": 67,
+      "id": "1484553885",
+      "name": "ViraXVespa/DepthDriver",
+      "url": "https://github.com/ViraXVespa/DepthDriver",
+      "summary": "Media pipeline built for agents — it tells you what's broken: consistent characters and subjects across images and video, driven by your agent's own tools or DepthDriver's local AI.",
+      "stars": 0,
+      "updatedAt": "2026-12-16T02:31:25Z",
+      "license": "Apache-2.0",
+      "score": 72,
       "capabilities": [
+        "video.generate",
         "visual.generate",
-        "tool.search",
-        "knowledge.search"
+        "tool.search"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
+      "riskFlags": [],
+      "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1488163284",
+      "name": "zwintersea-blip/storyboard-mcp",
+      "url": "https://github.com/zwintersea-blip/storyboard-mcp",
+      "summary": "Deterministic JSON-storyboard-to-MP4 video rendering engine and Model Context Protocol (MCP) server for OpenAI Codex CLI, Claude Code, and Cursor.",
+      "stars": 0,
+      "updatedAt": "2026-12-16T01:29:39Z",
+      "license": "MIT",
+      "score": 72,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -293,8 +362,8 @@
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
-      "stars": 4046,
-      "updatedAt": "2026-12-15T02:33:53Z",
+      "stars": 4048,
+      "updatedAt": "2026-12-16T02:12:57Z",
       "license": "Apache-2.0",
       "score": 66,
       "capabilities": [
@@ -322,50 +391,16 @@
       }
     },
     {
-      "id": "1077757315",
-      "name": "lzehrung/codegraph",
-      "url": "https://github.com/lzehrung/codegraph",
-      "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
-      "stars": 12,
-      "updatedAt": "2026-12-15T01:03:05Z",
+      "id": "1388197150",
+      "name": "NamesMT/dsh-home-hosted",
+      "url": "https://github.com/NamesMT/dsh-home-hosted",
+      "summary": "DeepSeek Harness (dsh) plugin for home-hosted: your agents create, start and repair this machine's servers, and a fresh session from any agent finds the same ones running.",
+      "stars": 2,
+      "updatedAt": "2026-12-16T00:34:18Z",
       "license": "MIT",
-      "score": 65,
+      "score": 61,
       "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1482445742",
-      "name": "HaojingChen/ViralFactory",
-      "url": "https://github.com/HaojingChen/ViralFactory",
-      "summary": "爆款工厂 · Viral-video skills for coding agents (Codex, Claude Code). Turn a topic, script, voice recording or your own footage into a finished MP4, or turn a video you like into a reusable skill. A growing skill library that runs on your own computer.",
-      "stars": 8,
-      "updatedAt": "2026-12-15T02:29:22Z",
-      "license": "MIT",
-      "score": 64,
-      "capabilities": [
-        "video.generate",
+        "visual.generate",
         "tool.search"
       ],
       "riskFlags": [],
@@ -373,7 +408,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -390,118 +425,12 @@
       }
     },
     {
-      "id": "1153981814",
-      "name": "khalidsaidi/ragmap",
-      "url": "https://github.com/khalidsaidi/ragmap",
-      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
-      "stars": 8,
-      "updatedAt": "2026-12-15T02:07:12Z",
-      "license": "MIT",
-      "score": 64,
-      "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1176633780",
-      "name": "jadchene/mcp-gateway",
-      "url": "https://github.com/jadchene/mcp-gateway",
-      "summary": "A lightweight MCP gateway for aggregating and routing multiple MCP servers through a single endpoint.",
-      "stars": 1,
-      "updatedAt": "2026-12-15T02:08:03Z",
-      "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1485337613",
-      "name": "winkyme24/inkstage",
-      "url": "https://github.com/winkyme24/inkstage",
-      "summary": "Inkstage 墨台 — 通用创作者平台 | Universal Creator Platform. Scene-centered, multi-agent AI workshop: story → novel, screenplay, storyboard, comics, audio & video. Bring your own API keys, import/export at any step. 开源可自部署。",
+      "id": "1495277662",
+      "name": "Cray5TP/lab-process-3d",
+      "url": "https://github.com/Cray5TP/lab-process-3d",
+      "summary": "28 interactive three.js 3D explainers of semiconductor / thin-film processes and lab instruments (sputter, ALD, litho, RIE, SEM, TEM, XRD, XPS, AFM...) with cut-away views and step playback, plus 9 animated SVG instrument diagrams and a Claude Code skill for new scenes.",
       "stars": 0,
-      "updatedAt": "2026-12-15T02:28:42Z",
-      "license": "AGPL-3.0",
-      "score": 59,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1497144942",
-      "name": "Brenden112/fitness-form-video",
-      "url": "https://github.com/Brenden112/fitness-form-video",
-      "summary": "An AI-powered Codex Skill that turns workout footage into coaching videos with motion tracking, joint angles, rep statistics, muscle visualization and form correction. 🏋️ AI 健身动作分析与可视化视频生成工具，支持动作轨迹追踪、关节角度测量、训练数据统计、肌群图解与姿势矫正。",
-      "stars": 0,
-      "updatedAt": "2026-12-15T02:14:31Z",
+      "updatedAt": "2026-12-15T23:19:12Z",
       "license": "MIT",
       "score": 58,
       "capabilities": [
@@ -514,6 +443,74 @@
       "adaptation": {
         "mode": "pattern-first",
         "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1414392336",
+      "name": "Pranshu125/VoidMapper",
+      "url": "https://github.com/Pranshu125/VoidMapper",
+      "summary": "Void Mapper — Generative 3D WebGL telemetry visualizer that translates GitHub repository metadata into an interactive monochromatic 3D Aura using React Three Fiber, Three.js, and Postprocessing.",
+      "stars": 0,
+      "updatedAt": "2026-12-15T21:21:35Z",
+      "license": "MIT",
+      "score": 58,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1491749996",
+      "name": "zarc-labs/ZARC-Studio",
+      "url": "https://github.com/zarc-labs/ZARC-Studio",
+      "summary": "Vendor-neutral visual automotive engineering development candidate for virtual vehicles, synthetic signals, architecture visualization and software verification.",
+      "stars": 0,
+      "updatedAt": "2026-12-16T01:41:30Z",
+      "license": "Apache-2.0",
+      "score": 58,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
