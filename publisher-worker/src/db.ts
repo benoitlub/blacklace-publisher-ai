@@ -190,10 +190,10 @@ export interface GardenHarvestRow {
 
 export async function listGardenHarvests(
   sql: NeonQueryFunction<false, false>,
-  options: { limit?: number; seedId?: string; reusableOnly?: boolean } = {},
+  options: { limit?: number; seedId?: string; reusableOnly?: boolean; all?: boolean } = {},
 ): Promise<GardenHarvestRow[]> {
   await ensureGardenHarvestSchema(sql);
-  const limit = Math.min(Math.max(options.limit ?? 50, 1), 1000);
+  const limit = options.all ? null : Math.min(Math.max(options.limit ?? 50, 1), 1000);
   const seedId = options.seedId?.trim() || null;
   const reusableOnly = options.reusableOnly !== false;
   const rows = await sql`
@@ -211,8 +211,8 @@ export async function listGardenHarvests(
           )
         )
       )
-    ORDER BY COALESCE(created_at, synced_at) DESC
-    LIMIT ${limit}
+    ORDER BY COALESCE(created_at, synced_at) DESC, id ASC
+    LIMIT ${limit}::integer
   `;
   return rows as unknown as GardenHarvestRow[];
 }
