@@ -71,10 +71,10 @@ test('Notion outage/429 has no retry storm and fallback states source age and la
   assert.equal(denied.source.reason,`NOTION_HTTP_${status}`);
  }
 });
-test('fresh owner veto and revised content cannot inherit local approval',async()=>{
+test('unfeatured books retain promotion policy; revised content cannot inherit local approval',async()=>{
  const terra=catalogBook('terra')!;
  const result=await readPublisherBook(terra,'fixture',{fetchImpl:async(url:any)=>String(url).includes('/pages/')?Response.json({id:terra.source.pageId,properties:{'À mettre en avant':{type:'checkbox',checkbox:false},'Pitch court':{rich_text:[{plain_text:'Changed unreviewed content'}]}}}):Response.json({results:[]})});
- assert.equal(result.book.editorial.allowPromotion,false);assert.equal(result.book.editorial.approved,false);assert.ok(result.issues.includes('EDITORIAL_SNAPSHOT_CHANGED'));
+ assert.equal(result.book.editorial.allowPromotion,true);assert.equal(result.book.editorial.approved,false);assert.ok(result.issues.includes('EDITORIAL_SNAPSHOT_CHANGED'));
 });
 test('human veto stops every social HTTP mutation route before credentials, database or provider calls',async t=>{
  let calls=0;t.mock.method(globalThis,'fetch',async()=>{calls++;throw Error('must not fetch');});
