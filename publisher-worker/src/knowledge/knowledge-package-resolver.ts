@@ -223,7 +223,7 @@ interface CommittedKnowledgePack {
 
 async function fetchCommittedKnowledgePack(
   slug: string,
-): Promise<{ items: BlacklaceKnowledgeItem[]; diagnostics: NonNullable<ResolvedKnowledgePackage["diagnostics"]["committedPack"]> }> {
+): Promise<{ items: BlacklaceKnowledgeItem[]; catalogueOnly?: boolean; diagnostics: NonNullable<ResolvedKnowledgePackage["diagnostics"]["committedPack"]> }> {
   const url = `https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/knowledge-packs/${encodeURIComponent(slug)}.json`;
   const base = { attempted: true, url, httpStatus: null as number | null, error: null as string | null, status: null as string | null, slug: null as string | null, sourceCount: 0 };
   try {
@@ -243,6 +243,7 @@ async function fetchCommittedKnowledgePack(
     }
     return {
       diagnostics: base,
+      catalogueOnly: pack.source === "notion-editorial-catalogue",
       items: pack.sources
         .filter((source): source is CommittedKnowledgePackSource => Boolean(source?.id && source?.title && source?.content?.trim()))
         .map((source) => ({
@@ -268,7 +269,7 @@ async function resolveBaseKnowledgePackage(
   const slug = canonicalSlug(candidates);
   const committed = await fetchCommittedKnowledgePack(slug);
   const committedItems = committed.items;
-  if (committedItems.length > 0) {
+  if (committedItems.length > 0 && !committed.catalogueOnly) {
     const items = rankItems(committedItems, slug);
     if (items.length > 0) {
       return {
@@ -326,6 +327,7 @@ async function resolveBaseKnowledgePackage(
     }
   }
 
+  if (!items.length && committed.catalogueOnly) items = rankItems(committedItems, slug);
   const verified = items.length > 0 && items.every(isUsableKnowledgeItem);
   const source: "notion" | "mock" = verified ? "notion" : diagnostics.source;
   const connected = diagnostics.connected || discovered.size > 0;
