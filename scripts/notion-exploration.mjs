@@ -29,9 +29,10 @@ export async function exploreNotion({apiKey,state={},requestBudget=60,fetchImpl=
     const page=await getPage(API+"/search",{method:"POST",body:JSON.stringify({page_size:100,...(next.searchCursor?{start_cursor:next.searchCursor}:{})})});
     for(const entry of page.results){
      if(entry.archived||entry.in_trash)continue;
-     if(entry.object==="page")enqueue("blocks",entry.id,entry.last_edited_time);
+     if(entry.object==="page"){enqueue("blocks",entry.id,entry.last_edited_time);await onReference(entry);}
      if(entry.object==="database")enqueue("database",entry.id,entry.last_edited_time);
     }
+    if(page.has_more&&next.searchCursor===page.next_cursor)throw Error("NOTION_REPEATED_CURSOR");
     next.searchCursor=page.has_more?page.next_cursor:null;next.searchComplete=!page.has_more;
    }else if(next.queue.length){
     const task=next.queue[0];
@@ -49,7 +50,7 @@ export async function exploreNotion({apiKey,state={},requestBudget=60,fetchImpl=
     if(page.has_more){if(task.cursor===page.next_cursor)throw Error("NOTION_REPEATED_CURSOR");task.cursor=page.next_cursor;next.queue.push(next.queue.shift());}
     else{next.queue.shift();if(task.edited)next.completed[task.kind+":"+task.id]=task.edited;}
    }else break;
-  }catch(e){error=String(e.message??e);break;}
+  }catch(e){error=/^NOTION_[A-Z_0-9]+$/.test(String(e.message))?String(e.message):"NOTION_READ_FAILED";break;}
  }
  return {state:next,requests,error,complete:next.searchComplete&&!next.queue.length,pending:next.queue.length};
 }
