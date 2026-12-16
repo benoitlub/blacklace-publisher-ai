@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readEditorialCatalogue,rankEditorialReferences,editorialProposal,expandedBookCatalogue} from '../editorial-catalog.ts';
+import {readEditorialCatalogue,rankEditorialReferences,editorialProposal,expandedBookCatalogue,editorialResolution} from '../editorial-catalog.ts';
 const page=(id:string,type='Livre',featured=false)=>({id,properties:{Nom:{title:[{plain_text:id}]},Slug:{rich_text:[{plain_text:id}]},Type:{select:{name:type}},Statut:{select:{name:'Disponible'}},'À mettre en avant':{checkbox:featured}}});
 test('all pages and categories are discovered without a title whitelist or feature filter',async()=>{
  let calls=0;
@@ -19,4 +19,9 @@ test('all pages and categories are discovered without a title whitelist or featu
 test('outage is explicitly stale and retains every snapshot category',async()=>{
  const r=await readEditorialCatalogue('fixture','fixture',async()=>new Response(null,{status:403}));
  assert.equal(r.source.integrationVerified,false);assert.equal(r.source.stale,true);assert.ok(r.references.length>9);
+});
+test('blocked delivery produces repair missions without granting publication',()=>{
+ const actions=editorialResolution(['BOOK_NOT_IN_CATALOG','APPROVED_MEDIA_REQUIRED','BOOK_NOT_IN_CATALOG','OWNER_VETO_OR_REVIEW_REQUIRED']);
+ assert.equal(actions.length,3);assert.match(actions[0].action,/Notion/);
+ assert.match(actions[1].action,/couverture/);assert.match(actions[2].action,/veto explicite/);
 });
