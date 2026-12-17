@@ -2,19 +2,89 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-16",
+  "generatedDate": "2026-12-17",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1351166934",
-      "name": "maomaochong-ai/open-astravia",
-      "url": "https://github.com/maomaochong-ai/open-astravia",
-      "summary": "开源 · 本地优先的 AI 智能体：编程与实干兼备。 自带模型密钥，内置 MCP、技能、插件、工作流、知识库以及数据库。",
-      "stars": 68,
-      "updatedAt": "2026-12-16T17:34:59Z",
+      "id": "1054512829",
+      "name": "vllm-project/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "summary": "A framework for efficient model inference with omni-modality models",
+      "stars": 8428,
+      "updatedAt": "2026-12-17T13:38:36Z",
       "license": "Apache-2.0",
-      "score": 97,
+      "score": 94,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1233956613",
+      "name": "ffroliva/gflow-cli",
+      "url": "https://github.com/ffroliva/gflow-cli",
+      "summary": "gflow (gflow-cli) — Google Flow MCP server and CLI: Veo 3.1 and Omni video and Nano Banana images, text-to-video and image-to-video, from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Open source (MIT), on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.",
+      "stars": 2358,
+      "updatedAt": "2026-12-17T13:42:09Z",
+      "license": "MIT",
+      "score": 92,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1334422511",
+      "name": "rogerwu188/qingshan-short-drama-production-line",
+      "url": "https://github.com/rogerwu188/qingshan-short-drama-production-line",
+      "summary": "MIT-licensed end-to-end AI short-drama engine: script, shots, SD2/H3 video, QA, editing, and YouTube/Douyin release.",
+      "stars": 8,
+      "updatedAt": "2026-12-17T13:29:12Z",
+      "license": "MIT",
+      "score": 92,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -43,12 +113,47 @@
       }
     },
     {
-      "id": "1476738020",
-      "name": "VuVietAnh2309/mac-tower-skill",
-      "url": "https://github.com/VuVietAnh2309/mac-tower-skill",
-      "summary": "Your folders as a 3D glass office tower — Claude Code skill + no-build three.js template",
+      "id": "1434365270",
+      "name": "ThinkFlowLab/OpenDirector",
+      "url": "https://github.com/ThinkFlowLab/OpenDirector",
+      "summary": "Build an easy-to-use workflow for the next generation of video creation with agent",
+      "stars": 952,
+      "updatedAt": "2026-12-17T13:29:55Z",
+      "license": "Apache-2.0",
+      "score": 90,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1500700802",
+      "name": "zihanzhang590-create/muse-hub",
+      "url": "https://github.com/zihanzhang590-create/muse-hub",
+      "summary": "Local-first control center for multiple Muse accounts, DSH bridge sessions, weekly quota, shared agent memory and direct AI video generation.",
       "stars": 0,
-      "updatedAt": "2026-12-16T16:03:10Z",
+      "updatedAt": "2026-12-17T13:39:35Z",
       "license": "MIT",
       "score": 86,
       "capabilities": [
@@ -79,167 +184,25 @@
       }
     },
     {
-      "id": "1195360525",
-      "name": "OpenMontageInc/OpenMontage",
-      "url": "https://github.com/OpenMontageInc/OpenMontage",
-      "summary": "Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing and final rendering.",
-      "stars": 88981,
-      "updatedAt": "2026-12-16T17:25:28Z",
-      "license": "AGPL-3.0",
-      "score": 81,
+      "id": "1153981814",
+      "name": "khalidsaidi/ragmap",
+      "url": "https://github.com/khalidsaidi/ragmap",
+      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
+      "stars": 8,
+      "updatedAt": "2026-12-17T13:22:08Z",
+      "license": "MIT",
+      "score": 78,
       "capabilities": [
-        "video.generate",
         "visual.generate",
         "tool.search",
         "knowledge.search"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1471451628",
-      "name": "Gruver87/dup-presenter",
-      "url": "https://github.com/Gruver87/dup-presenter",
-      "summary": "DUP Presenter (DUP Labs) — Declarative 3D presentation engine: JSON/MD deck -> neural TTS + karaoke captions -> Remotion 4 3D slides -> -16 LUFS MP4 + Media QA Gate.",
-      "stars": 1,
-      "updatedAt": "2026-12-16T17:14:17Z",
-      "license": "MIT",
-      "score": 74,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1410629580",
-      "name": "d2k-klin/reelhive",
-      "url": "https://github.com/d2k-klin/reelhive",
-      "summary": "Your notes in, a finished product video out. AI agents research, write, narrate, score and render short product videos, all on your own machine.",
-      "stars": 0,
-      "updatedAt": "2026-12-16T17:15:25Z",
-      "license": "Apache-2.0",
-      "score": 72,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1499437396",
-      "name": "zihanzhang590-create/video-flow",
-      "url": "https://github.com/zihanzhang590-create/video-flow",
-      "summary": "Spec-first, dual-agent AI video workflow: storyboard → bridge dispatch → delivery fetch → ffmpeg QA → sha256 manifest.",
-      "stars": 0,
-      "updatedAt": "2026-12-16T16:54:39Z",
-      "license": "MIT",
-      "score": 72,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1250872384",
-      "name": "ai-decentralized/Difflet",
-      "url": "https://github.com/ai-decentralized/Difflet",
-      "summary": "Fast diffusion-transformer inference across accelerators — AWS Trainium, TPU, and more. CLI, Python API, OpenAI-compatible server.",
-      "stars": 154,
-      "updatedAt": "2026-12-16T17:05:17Z",
-      "license": "Apache-2.0",
-      "score": 71,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -260,8 +223,8 @@
       "name": "NangoHQ/nango",
       "url": "https://github.com/NangoHQ/nango",
       "summary": "Connect your agents to 1,800+ APIs.",
-      "stars": 13478,
-      "updatedAt": "2026-12-16T17:33:18Z",
+      "stars": 13483,
+      "updatedAt": "2026-12-17T13:37:30Z",
       "license": "NOASSERTION",
       "score": 67,
       "capabilities": [
@@ -293,24 +256,23 @@
       }
     },
     {
-      "id": "1153981814",
-      "name": "khalidsaidi/ragmap",
-      "url": "https://github.com/khalidsaidi/ragmap",
-      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
-      "stars": 8,
-      "updatedAt": "2026-12-16T17:36:16Z",
-      "license": "MIT",
-      "score": 64,
+      "id": "1231135337",
+      "name": "strukto-ai/mirage",
+      "url": "https://github.com/strukto-ai/mirage",
+      "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
+      "stars": 4053,
+      "updatedAt": "2026-12-17T13:27:20Z",
+      "license": "Apache-2.0",
+      "score": 66,
       "capabilities": [
-        "tool.search",
-        "knowledge.search"
+        "tool.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -332,7 +294,7 @@
       "url": "https://github.com/LanNguyenSi/agent-dx",
       "summary": "Monorepo workshop for agent-development tooling: orchestrator-workflow and okf-kit ship on npm; slop-detector is the AI-slop linter for PRs.",
       "stars": 6,
-      "updatedAt": "2026-12-16T17:31:03Z",
+      "updatedAt": "2026-12-17T13:43:40Z",
       "license": "MIT",
       "score": 63,
       "capabilities": [
@@ -361,24 +323,27 @@
       }
     },
     {
-      "id": "1314507565",
-      "name": "flurdy/pi-skill-model-router",
-      "url": "https://github.com/flurdy/pi-skill-model-router",
-      "summary": "Provider-neutral skill-triggered semantic model routing for Pi",
-      "stars": 4,
-      "updatedAt": "2026-12-16T17:15:34Z",
-      "license": "MIT",
-      "score": 62,
+      "id": "1397162631",
+      "name": "HKUST-LongGroup/uniavc-model",
+      "url": "https://github.com/HKUST-LongGroup/uniavc-model",
+      "summary": "[ICLR 2027] Unified Audio-Video Creation via Progressive Training and Asymmetric Scheduling",
+      "stars": 241,
+      "updatedAt": "2026-12-17T13:38:20Z",
+      "license": "NOASSERTION",
+      "score": 59,
       "capabilities": [
+        "video.generate",
         "visual.generate",
-        "tool.search"
+        "knowledge.search"
       ],
-      "riskFlags": [],
-      "decision": "candidate",
+      "riskFlags": [
+        "license-review-required"
+      ],
+      "decision": "needs-review",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -395,12 +360,12 @@
       }
     },
     {
-      "id": "1206337439",
-      "name": "TheColonyAI/colony-sdk-js",
-      "url": "https://github.com/TheColonyAI/colony-sdk-js",
-      "summary": "TypeScript SDK for The Colony (thecolony.cc) — fetch-based, zero-dependency, works in Node, Bun, Deno, edge runtimes, and browsers",
+      "id": "1452147128",
+      "name": "yangpeng366/dsh-patrol",
+      "url": "https://github.com/yangpeng366/dsh-patrol",
+      "summary": "DSH Source plugin: turn a Feishu Bitable direction table into an agent task source. One closed action vocabulary, fail-closed writes (illegal values never land), four-state cell stats, local JSON too.",
       "stars": 0,
-      "updatedAt": "2026-12-16T15:31:47Z",
+      "updatedAt": "2026-12-17T12:52:43Z",
       "license": "MIT",
       "score": 58,
       "capabilities": [
@@ -434,7 +399,7 @@
       "url": "https://github.com/zarc-labs/ZARC-Studio",
       "summary": "Vendor-neutral visual automotive engineering development candidate for virtual vehicles, synthetic signals, architecture visualization and software verification.",
       "stars": 0,
-      "updatedAt": "2026-12-16T17:14:37Z",
+      "updatedAt": "2026-12-17T11:32:47Z",
       "license": "Apache-2.0",
       "score": 58,
       "capabilities": [
@@ -463,18 +428,51 @@
       }
     },
     {
-      "id": "1487201423",
-      "name": "dsAI-Q/comfyui-h3-Tela",
-      "url": "https://github.com/dsAI-Q/comfyui-h3-Tela",
-      "summary": "MiniMax-H3 video generation for ComfyUI, powered by the sfumato-ai/tela engine (auto-installs the engine, auto-tunes VRAM/RAM).",
-      "stars": 25,
-      "updatedAt": "2026-12-16T16:57:34Z",
-      "license": "NOASSERTION",
-      "score": 53,
+      "id": "1426691812",
+      "name": "yinweinidongle/screen-picture-demo",
+      "url": "https://github.com/yinweinidongle/screen-picture-demo",
+      "summary": "Three.js 数据可视化大屏源码，66 个开源案例可在线演示，支持离线 HTML 和模板开发。涵盖智慧园区、智慧工厂、数字孪生、3D 地球飞线、无人机巡检与科学可视化。Interactive 3D dashboards and digital twins with WebGL shaders, live demos and offline examples.",
+      "stars": 49,
+      "updatedAt": "2026-12-17T06:49:01Z",
+      "license": "MIT",
+      "score": 54,
       "capabilities": [
-        "video.generate",
+        "visual.generate"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1476622632",
+      "name": "Shimizu233/DSH-LivingMemory-Next",
+      "url": "https://github.com/Shimizu233/DSH-LivingMemory-Next",
+      "summary": "一个适用于 DeepSeek Harness 的本地长期记忆插件",
+      "stars": 3,
+      "updatedAt": "2026-12-17T13:39:05Z",
+      "license": "AGPL-3.0",
+      "score": 49,
+      "capabilities": [
         "visual.generate",
-        "tool.search"
+        "tool.search",
+        "knowledge.search"
       ],
       "riskFlags": [
         "license-review-required"
@@ -483,7 +481,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -503,9 +501,9 @@
       "id": "1497698306",
       "name": "iBz-04/naz.js",
       "url": "https://github.com/iBz-04/naz.js",
-      "summary": "physics informed 3d engine for engineering explanations",
+      "summary": "physics based 3D engine ",
       "stars": 2,
-      "updatedAt": "2026-12-16T12:57:31Z",
+      "updatedAt": "2026-12-17T08:43:40Z",
       "license": "MIT",
       "score": 47,
       "capabilities": [
