@@ -1,0 +1,46 @@
+name: Publisher · Récolte privée des livres
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/notion-book-harvest.mjs
+      - scripts/test-notion-book-harvest.mjs
+      - .github/workflows/notion-book-harvest.yml
+  schedule:
+    - cron: '27 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publisher-private-book-harvest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review-books:
+    name: Lire seulement les fiches des quatre livres
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tester le périmètre et le verrou de diffusion
+        run: node --test scripts/test-notion-book-harvest.mjs
+      - name: Préparer le dossier privé de Gérard
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY || secrets.NOTION_TOKEN || secrets.NOTION_API_TOKEN }}
+        run: node scripts/notion-book-harvest.mjs "$RUNNER_TEMP/private-book-harvest"
+      - name: Conserver seulement le dossier chiffré
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-gerard-book-review-encrypted
+          path: ${{ runner.temp }}/private-book-harvest/gerard-book-review.enc
+          if-no-files-found: error
+          retention-days: 7
