@@ -46,7 +46,9 @@ test('eight requested books are data records; Crotte stays outside the campaign 
  }
  assert.ok(bookIssues(catalogBook('vacances-interdites')).includes('DESTINATION_UNVERIFIED'));
  assert.ok(bookIssues(catalogBook('crotte-de-nez-magique')).includes('BOOK_OUTSIDE_CAMPAIGN'));
- assert.ok(bookIssues(book).includes('DESTINATION_UNVERIFIED'));
+ assert.ok(!bookIssues(book).includes('DESTINATION_UNVERIFIED'));
+ assert.equal(book.asin,'B0HRVW1KS1');
+ assert.ok(bookIssues(book).includes('AVAILABILITY_UNCONFIRMED'));
 });
 test('Publisher reads the exact approved hook with its own integration, including nested blocks',async()=>{
  const calls:string[]=[];
@@ -57,7 +59,8 @@ test('Publisher reads the exact approved hook with its own integration, includin
   return Response.json({results:[{type:'paragraph',paragraph:{rich_text:[{plain_text:book.hook+"\n"+book.summary}]}}]});
  }});
  assert.equal(result.source.integrationVerified,true);assert.equal(result.source.hookFound,true);assert.equal(calls.length,3);
- assert.equal(result.book.verifiedMapping,false,'reading approved copy does not certify store availability');
+ assert.equal(result.book.verifiedMapping,true,'the documented ASIN stays verified');
+ assert.equal(result.book.availability.status,'unconfirmed','reading approved copy does not certify store availability');
 });
 test('Notion outage/429 has no retry storm and fallback states source age and lack of live verification',async()=>{
  let calls=0;
