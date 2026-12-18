@@ -115,8 +115,8 @@
       ],
       "asin": "B0HRVW1KS1",
       "url": "https://www.amazon.fr/dp/B0HRVW1KS1",
-      "providedUrl": "https://amzn.eu/d/0bt1OSA2",
-      "verifiedMapping": false,
+      "providedUrl": "https://www.amazon.fr/dp/B0HRVW1KS1",
+      "verifiedMapping": true,
       "summary": "Dans un futur où chaque risque semble maîtrisé, les maladresses d'Ema déclenchent une chaîne de surprises qui ébranle une société trop parfaite. Avec Sébastien et Cata R6, elle défend le droit de se tromper et de laisser une place à l'imprévu.",
       "editorialAngle": "Le droit de se tromper, le libre arbitre et les imperfections humaines.",
       "hook": "Le monde était parfait. Puis Ema a éternué.",
@@ -211,7 +211,13 @@
           "approved": false,
           "text": "Et si nos plus belles découvertes naissaient de nos erreurs ?\n\nDans FLÛTE ET RE-FLÛTE !, tout est prévu, sécurisé et parfaitement ennuyeux. Jusqu'à ce qu'Ema provoque une chaîne de petits incidents.\n\nEt vous, quelle maladresse a déjà débouché sur une belle surprise ?"
         }
-      ]
+      ],
+      "destinationEvidence": {
+        "source": "amazon-kdp-publication-confirmation",
+        "format": "paperback",
+        "confirmedOn": "2026-12-11",
+        "liveAvailabilityVerified": false
+      }
     },
     {
       "id": "neverland-ltd-1",
