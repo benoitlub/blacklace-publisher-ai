@@ -36,13 +36,15 @@ export async function prepareFluteForGerard(fetcher = fetch) {
       book.inScope !== true) throw Error('unapproved-flute-copy');
 
   const issues = new Set(detail.issues.filter(issue => typeof issue === 'string'));
-  if (!book.verifiedMapping || !/^B[A-Z0-9]{9}$/.test(book.asin ?? '') ||
-      book.url !== 'https://www.amazon.fr/dp/' + book.asin) issues.add('DESTINATION_UNVERIFIED');
+  const matchingDestination = book.verifiedMapping && /^B[A-Z0-9]{9}$/.test(book.asin ?? '') &&
+      book.url === 'https://www.amazon.fr/dp/' + book.asin;
+  if (!matchingDestination) issues.add('DESTINATION_UNVERIFIED');
   if (book.availability?.status !== 'available') issues.add('AVAILABILITY_UNCONFIRMED');
   if (detail.source?.integrationVerified !== true || detail.source.stale !== false)
     issues.add(detail.source?.reason === 'NOTION_HTTP_404' ? 'PUBLISHER_NOTION_HTTP_404' : 'PUBLISHER_SOURCE_UNVERIFIED');
   const blockers = [...issues].sort();
-  const url = blockers.length ? null : book.url;
+  // A verified book identity is not proof of stock or permission to post.
+  const url = matchingDestination && !issues.has('DESTINATION_UNVERIFIED') ? book.url : null;
   const text = [book.title, approvedHook, url].filter(Boolean).join('\n\n');
   return {
     contract:'publisher-gerard-book-handoff-v1', emitter:'blacklace-publisher-ai', recipient:'poulpe-fiction/gerard',
