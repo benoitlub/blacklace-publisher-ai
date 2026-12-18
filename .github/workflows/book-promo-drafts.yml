@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/book-promo-drafts.yml'
+      - 'scripts/prepare-gerard-flute-handoff.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -73,6 +74,9 @@ jobs:
           console.log(JSON.stringify(rows, null, 2));
           assert.ok(rows.every(x => x.publisherVerified), 'One or more Publisher knowledge packages could not be verified');
           JS
+      - name: Prepare the Flûte handoff for Gérard (no sending)
+        if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+        run: node scripts/prepare-gerard-flute-handoff.mjs publisher-worker/draft-packages
       - uses: actions/upload-artifact@v4
         if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
         with:
