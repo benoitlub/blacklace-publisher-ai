@@ -1,7 +1,7 @@
 /** Read the owner's existing Ema rush. No send, label change or publication. */
 export const EMA_SUBJECT = 'Rush Morphic joint — FLÛTE ET RE-FLÛTE ! — montage Publisher';
 const BLACKLACE_LEGACY_SUBJECT = 'Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator';
-const isBlacklaceMission = (subject: string) => subject === BLACKLACE_LEGACY_SUBJECT || /^Mission #[1-9][0-9]* — (?:Décors Blacklace Island|Nouveaux décors Blacklace Island)(?: — .{1,100})?$/u.test(subject);
+const isBlacklaceMission = (subject: string) => subject === BLACKLACE_LEGACY_SUBJECT || /^Mission #[1-9][0-9]* — [^\r\n]{1,180}$/u.test(subject);
 export const EMA_QUERY = 'in:inbox from:benoitlubert@gmail.com subject:"' + EMA_SUBJECT + '"';
 const record = (x: any): any => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
 export function toolData(value: any): any {
