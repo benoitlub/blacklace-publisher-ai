@@ -187,6 +187,17 @@
       "catalogSha256": "8fb92bb292fd6c51b6db7ff3f72b1438d7a96b4261f16f7b0058416101ad2167",
       "verification": "successful-run-and-catalog-matched",
       "status": "reported-success"
+    },
+    {
+      "id": "f4b21b3d1db054a12357b89efa8bc0ac2939b988cad74588ebc1f07a54289087",
+      "resourceId": "qwen3-4b-local",
+      "capability": "json.generate",
+      "createdAt": "2026-12-19T21:18:23.332966+00:00",
+      "seconds": 12.715579297000033,
+      "provenance": "https://github.com/benoitlub/poulpe-fiction/actions/runs/50540726132",
+      "catalogSha256": "8fb92bb292fd6c51b6db7ff3f72b1438d7a96b4261f16f7b0058416101ad2167",
+      "verification": "successful-run-and-catalog-matched",
+      "status": "reported-success"
     }
   ]
 }
