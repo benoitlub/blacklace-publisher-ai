@@ -125,9 +125,11 @@
         "allowPromotion": true
       },
       "availability": {
-        "status": "unconfirmed",
-        "source": "author-notion",
-        "independentlyVerified": false,
+        "status": "available",
+        "source": "amazon-fr-paperback-offer",
+        "independentlyVerified": true,
+        "checkedAt": "2026-12-19T12:47:45Z",
+        "market": "FR",
         "physicalCopiesReportedByAuthor": 4
       },
       "source": {
@@ -166,7 +168,15 @@
           "checkedAt": "2026-12-01",
           "contentType": "image/jpeg"
         },
-        "photos": []
+        "photos": [
+          {
+            "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/flute-et-reflute/instagram-cover-4x5.jpg",
+            "approved": true,
+            "source": "official-cover-on-4x5-canvas-no-crop",
+            "sha256": "6ebe3e842280ef621e81dc4635cfeafa981c20bfe06913456dd26a898100e8d1",
+            "contentType": "image/jpeg"
+          }
+        ]
       },
       "rules": {
         "minimumSpacingHours": 48,
@@ -216,7 +226,7 @@
         "source": "amazon-kdp-publication-confirmation",
         "format": "paperback",
         "confirmedOn": "2026-12-11",
-        "liveAvailabilityVerified": false
+        "liveAvailabilityVerified": true
       }
     },
     {
