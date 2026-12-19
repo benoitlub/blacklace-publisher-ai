@@ -168,7 +168,15 @@
           "checkedAt": "2026-12-01",
           "contentType": "image/jpeg"
         },
-        "photos": []
+        "photos": [
+          {
+            "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/flute-et-reflute/instagram-cover-4x5.jpg",
+            "approved": true,
+            "source": "official-cover-on-4x5-canvas-no-crop",
+            "sha256": "6ebe3e842280ef621e81dc4635cfeafa981c20bfe06913456dd26a898100e8d1",
+            "contentType": "image/jpeg"
+          }
+        ]
       },
       "rules": {
         "minimumSpacingHours": 48,

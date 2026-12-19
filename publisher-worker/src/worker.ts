@@ -2833,7 +2833,8 @@ app.post("/api/social/transports/buffer/book-draft", async (c) => {
       const media = new URL(mediaUrl);
       // GitHub's raw asset delivery may redirect or reject HEAD; fetch and
       // identify actual image bytes for the official Blacklace book covers.
-      const verifiedFluteCover = media.href === "https://raw.githubusercontent.com/benoitlub/poulpe-fiction/main/assets-import/books/flute-et-re-flute.jpg";
+      const verifiedFluteCover = media.href === "https://raw.githubusercontent.com/benoitlub/poulpe-fiction/main/assets-import/books/flute-et-re-flute.jpg"
+        || media.href === "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/flute-et-reflute/instagram-cover-4x5.jpg";
       const githubCover = verifiedFluteCover || media.protocol === "https:" && media.hostname === "raw.githubusercontent.com" &&
         media.pathname.startsWith("/benoitlub/blacklace-publisher-ai/");
       let checked: Response;
