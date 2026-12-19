@@ -32,7 +32,7 @@ test('book selection excludes a missing cover before all image generation and le
 });
 test('eight requested books are data records; Crotte stays outside the campaign and editorial decisions remain active',()=>{
  assert.equal(bookCatalog.references.filter(b=>b.inScope).length,8);
- assert.equal(bookCatalog.references.filter(b=>bookIssues(b).length===0).length,2);
+ assert.equal(bookCatalog.references.filter(b=>bookIssues(b).length===0).length,3);
  assert.equal(catalogBook('kiff-et-molla')?.id,'kif-et-molla');
  for(const id of ['kif-et-molla','vacances-interdites']) {
   const book=catalogBook(id)!;const issues=bookIssues(book);
@@ -48,7 +48,8 @@ test('eight requested books are data records; Crotte stays outside the campaign 
  assert.ok(bookIssues(catalogBook('crotte-de-nez-magique')).includes('BOOK_OUTSIDE_CAMPAIGN'));
  assert.ok(!bookIssues(book).includes('DESTINATION_UNVERIFIED'));
  assert.equal(book.asin,'B0HRVW1KS1');
- assert.ok(bookIssues(book).includes('AVAILABILITY_UNCONFIRMED'));
+ assert.ok(!bookIssues(book).includes('AVAILABILITY_UNCONFIRMED'));
+ assert.equal(book.availability.source,'amazon-fr-paperback-offer');
 });
 test('Publisher reads the exact approved hook with its own integration, including nested blocks',async()=>{
  const calls:string[]=[];
@@ -60,7 +61,7 @@ test('Publisher reads the exact approved hook with its own integration, includin
  }});
  assert.equal(result.source.integrationVerified,true);assert.equal(result.source.hookFound,true);assert.equal(calls.length,3);
  assert.equal(result.book.verifiedMapping,true,'the documented ASIN stays verified');
- assert.equal(result.book.availability.status,'unconfirmed','reading approved copy does not certify store availability');
+ assert.deepEqual(result.book.availability,book.availability,'reading approved copy does not certify or change store availability');
 });
 test('Notion outage/429 has no retry storm and fallback states source age and lack of live verification',async()=>{
  let calls=0;

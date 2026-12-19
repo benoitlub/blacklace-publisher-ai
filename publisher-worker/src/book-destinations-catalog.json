@@ -125,9 +125,11 @@
         "allowPromotion": true
       },
       "availability": {
-        "status": "unconfirmed",
-        "source": "author-notion",
-        "independentlyVerified": false,
+        "status": "available",
+        "source": "amazon-fr-paperback-offer",
+        "independentlyVerified": true,
+        "checkedAt": "2026-12-19T12:47:45Z",
+        "market": "FR",
         "physicalCopiesReportedByAuthor": 4
       },
       "source": {
@@ -216,7 +218,7 @@
         "source": "amazon-kdp-publication-confirmation",
         "format": "paperback",
         "confirmedOn": "2026-12-11",
-        "liveAvailabilityVerified": false
+        "liveAvailabilityVerified": true
       }
     },
     {

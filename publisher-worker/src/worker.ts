@@ -2833,12 +2833,13 @@ app.post("/api/social/transports/buffer/book-draft", async (c) => {
       const media = new URL(mediaUrl);
       // GitHub's raw asset delivery may redirect or reject HEAD; fetch and
       // identify actual image bytes for the official Blacklace book covers.
-      const githubCover = media.protocol === "https:" && media.hostname === "raw.githubusercontent.com" &&
+      const verifiedFluteCover = media.href === "https://raw.githubusercontent.com/benoitlub/poulpe-fiction/main/assets-import/books/flute-et-re-flute.jpg";
+      const githubCover = verifiedFluteCover || media.protocol === "https:" && media.hostname === "raw.githubusercontent.com" &&
         media.pathname.startsWith("/benoitlub/blacklace-publisher-ai/");
       let checked: Response;
       try {
         checked = await fetch(mediaUrl,{method:githubCover ? "GET" : "HEAD",
-          redirect:githubCover ? "follow" : "error",signal:AbortSignal.timeout(10000)});
+          redirect:verifiedFluteCover ? "manual" : githubCover ? "follow" : "error",signal:AbortSignal.timeout(10000)});
       } catch {
         throw new BufferTransportError("BUFFER_MEDIA_FETCH_FAILED");
       }
