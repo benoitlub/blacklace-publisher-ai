@@ -2,64 +2,31 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-18",
+  "generatedDate": "2026-12-19",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1434365270",
-      "name": "ThinkFlowLab/OpenDirector",
-      "url": "https://github.com/ThinkFlowLab/OpenDirector",
-      "summary": "Build an easy-to-use workflow for the next generation of video creation with agent",
-      "stars": 938,
-      "updatedAt": "2026-12-18T13:12:12Z",
-      "license": "Apache-2.0",
-      "score": 90,
+      "id": "1502826504",
+      "name": "simonzhang-film/minimax-h3-comfyui-workflows",
+      "url": "https://github.com/simonzhang-film/minimax-h3-comfyui-workflows",
+      "summary": "100% Native ComfyUI 6-slot Multi-Reference workflows for MiniMax H3 Ref2VA (Video+Audio): RTX 3060 12GB 8-step Turbo & A100/Colab G4 10s Flagship.",
+      "stars": 1,
+      "updatedAt": "2026-12-19T12:06:53Z",
+      "license": "MIT",
+      "score": 88,
       "capabilities": [
         "video.generate",
         "visual.generate",
-        "tool.search"
+        "tool.search",
+        "knowledge.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1321408165",
-      "name": "doorlessai/stickman-video-director",
-      "url": "https://github.com/doorlessai/stickman-video-director",
-      "summary": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
-      "stars": 12465,
-      "updatedAt": "2026-12-18T13:13:25Z",
-      "license": "MIT",
-      "score": 80,
-      "capabilities": [
-        "video.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -81,7 +48,7 @@
       "url": "https://github.com/khalidsaidi/ragmap",
       "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
       "stars": 8,
-      "updatedAt": "2026-12-18T13:10:08Z",
+      "updatedAt": "2026-12-19T12:29:30Z",
       "license": "MIT",
       "score": 78,
       "capabilities": [
@@ -111,12 +78,47 @@
       }
     },
     {
-      "id": "1475638070",
-      "name": "koala-penguin/VideoFactory",
-      "url": "https://github.com/koala-penguin/VideoFactory",
-      "summary": "Text prompt in, finished 1080p video out. Multi-backend AI video pipeline (CLI/MCP/Studio) with automatic character consistency, 48 kHz audio & ComfyUI fallback.",
+      "id": "1344913636",
+      "name": "theinfluencecompany/realtime-avatar-sdk",
+      "url": "https://github.com/theinfluencecompany/realtime-avatar-sdk",
+      "summary": "Live voice and video characters you can interrupt. Full-duplex realtime avatars for web, React and React Native.",
+      "stars": 4,
+      "updatedAt": "2026-12-19T10:48:43Z",
+      "license": "MIT",
+      "score": 76,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1503207848",
+      "name": "Anil-matcha/seedance-2.6-flash-comfyui",
+      "url": "https://github.com/Anil-matcha/seedance-2.6-flash-comfyui",
+      "summary": "Seedance 2.6 Flash ComfyUI custom nodes: text-to-video, image-to-video, first/last frame, reference-to-video, video edit and extend, Intl + Spicy routes, 720p/1080p, 4-30s with native audio. No GPU needed, via MuAPI.",
       "stars": 1,
-      "updatedAt": "2026-12-18T13:11:16Z",
+      "updatedAt": "2026-12-19T12:08:17Z",
       "license": "MIT",
       "score": 74,
       "capabilities": [
@@ -146,12 +148,82 @@
       }
     },
     {
-      "id": "1500813568",
-      "name": "BeatAPI/muse-video-2-mcp",
-      "url": "https://github.com/BeatAPI/muse-video-2-mcp",
-      "summary": "Muse Video 2 ($0.01/s) & Muse Image 2 ($0.008/img) stdio MCP server for Claude Code, Cursor & Windsurf via BeatAPI",
+      "id": "1503207781",
+      "name": "Anil-matcha/seedance-2.6-flash-mcp",
+      "url": "https://github.com/Anil-matcha/seedance-2.6-flash-mcp",
+      "summary": "Seedance 2.6 Flash MCP server for Claude, Cursor and any MCP client: text-to-video, image-to-video, first/last frame, reference, edit and extend at 720p/1080p with native audio via MuAPI. 12 endpoints incl. spicy tier.",
+      "stars": 1,
+      "updatedAt": "2026-12-19T12:08:13Z",
+      "license": "MIT",
+      "score": 74,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1414477236",
+      "name": "haoaoqikf/material2video",
+      "url": "https://github.com/haoaoqikf/material2video",
+      "summary": "把文章、数据和素材做成可编辑的短视频 · Editable videos from articles, data, and media",
+      "stars": 1,
+      "updatedAt": "2026-12-19T12:08:03Z",
+      "license": "MIT",
+      "score": 74,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1462391898",
+      "name": "mhsatgit/compasslink",
+      "url": "https://github.com/mhsatgit/compasslink",
+      "summary": "CompassLink3D is a real-time Android-to-PC sensor streaming application that transforms your smartphone into a 3D orientation tracker. Connect via USB or wireless ADB debugging to visualize live 360° device rotations, monitor motion sensor data, and explore interactive 3D visualization through a desktop dashboard.",
       "stars": 0,
-      "updatedAt": "2026-12-18T12:25:18Z",
+      "updatedAt": "2026-12-19T11:16:16Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
@@ -181,13 +253,13 @@
       }
     },
     {
-      "id": "1462265657",
-      "name": "bitscoid/bits-motion",
-      "url": "https://github.com/bitscoid/bits-motion",
-      "summary": "🎬 AI skill that turns a single topic into a finished motion-graphics MP4 — voiceover-driven timing, measured QC gates, zero template.",
+      "id": "1484553885",
+      "name": "ViraXVespa/DepthDriver",
+      "url": "https://github.com/ViraXVespa/DepthDriver",
+      "summary": "Media pipeline built for agents — it tells you what's broken: consistent characters and subjects across images and video, driven by your agent's own tools or DepthDriver's local AI.",
       "stars": 0,
-      "updatedAt": "2026-12-18T13:21:56Z",
-      "license": "MIT",
+      "updatedAt": "2026-12-19T12:45:03Z",
+      "license": "Apache-2.0",
       "score": 72,
       "capabilities": [
         "video.generate",
@@ -216,25 +288,24 @@
       }
     },
     {
-      "id": "1471036625",
-      "name": "saywhy-dev/inkade",
-      "url": "https://github.com/saywhy-dev/inkade",
-      "summary": "Inkade — ADE-Native Personal Knowledge Hub",
-      "stars": 0,
-      "updatedAt": "2026-12-18T11:12:23Z",
-      "license": "MIT",
-      "score": 72,
+      "id": "1325025859",
+      "name": "animede/Diffusers_minimax-h3",
+      "url": "https://github.com/animede/Diffusers_minimax-h3",
+      "summary": "MiniMax-H3 (video + synchronized audio, 33B) on diffusers — 9.7s per still, 44.2s per 5s clip on 48GB, with every speedup verified byte-identical",
+      "stars": 115,
+      "updatedAt": "2026-12-19T12:27:00Z",
+      "license": "Apache-2.0",
+      "score": 70,
       "capabilities": [
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
+        "video.generate",
+        "visual.generate"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -251,27 +322,24 @@
       }
     },
     {
-      "id": "254328371",
-      "name": "NangoHQ/nango",
-      "url": "https://github.com/NangoHQ/nango",
-      "summary": "Connect your agents to 1,800+ APIs.",
-      "stars": 13493,
-      "updatedAt": "2026-12-18T13:21:54Z",
-      "license": "NOASSERTION",
-      "score": 67,
+      "id": "1172211006",
+      "name": "LastSearch-HQ/lastsearch",
+      "url": "https://github.com/LastSearch-HQ/lastsearch",
+      "summary": "Reliable research infrastructure for AI agents. Evidence-backed web search with citations, confidence scores, and Clarity anti-hallucination. MCP server, REST API, Python SDK.",
+      "stars": 20,
+      "updatedAt": "2026-12-19T10:32:40Z",
+      "license": "Apache-2.0",
+      "score": 66,
       "capabilities": [
-        "visual.generate",
         "tool.search",
         "knowledge.search"
       ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
+      "riskFlags": [],
+      "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -292,8 +360,8 @@
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
-      "stars": 4057,
-      "updatedAt": "2026-12-18T13:16:21Z",
+      "stars": 4062,
+      "updatedAt": "2026-12-19T12:12:02Z",
       "license": "Apache-2.0",
       "score": 66,
       "capabilities": [
@@ -326,9 +394,43 @@
       "url": "https://github.com/lzehrung/codegraph",
       "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
       "stars": 13,
-      "updatedAt": "2026-12-18T10:44:37Z",
+      "updatedAt": "2026-12-19T09:55:44Z",
       "license": "MIT",
       "score": 65,
+      "capabilities": [
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1205267694",
+      "name": "LanNguyenSi/agent-dx",
+      "url": "https://github.com/LanNguyenSi/agent-dx",
+      "summary": "Monorepo workshop for agent-development tooling: orchestrator-workflow and okf-kit ship on npm; slop-detector is the AI-slop linter for PRs.",
+      "stars": 6,
+      "updatedAt": "2026-12-19T11:11:01Z",
+      "license": "MIT",
+      "score": 63,
       "capabilities": [
         "tool.search",
         "knowledge.search"
@@ -360,7 +462,7 @@
       "url": "https://github.com/localune/localune",
       "summary": "Local AI in one chat. Create films, images and music, clone a voice or schedule an agent. Localune picks the tools and loads models on your hardware. No platform content filter.",
       "stars": 2,
-      "updatedAt": "2026-12-18T12:47:37Z",
+      "updatedAt": "2026-12-19T12:46:16Z",
       "license": "NOASSERTION",
       "score": 62,
       "capabilities": [
@@ -398,111 +500,9 @@
       "url": "https://github.com/goodnighttt335/digital-twin-pro-skill",
       "summary": "Turn any coding agent (even lightweight or domestic LLMs) into a photorealistic 3D industrial digital twin studio with Three.js prefabs, pure-function simulation, and automated guardrails.",
       "stars": 1,
-      "updatedAt": "2026-12-18T13:15:09Z",
+      "updatedAt": "2026-12-19T03:09:36Z",
       "license": "MIT",
       "score": 60,
-      "capabilities": [
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1459587676",
-      "name": "magrify/moonfactory",
-      "url": "https://github.com/magrify/moonfactory",
-      "summary": "Create AI videos and images in one studio. More than 160 models, five free clips, and simple pricing.",
-      "stars": 1,
-      "updatedAt": "2026-12-18T12:20:51Z",
-      "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1500582804",
-      "name": "concealme/city-promo-film",
-      "url": "https://github.com/concealme/city-promo-film",
-      "summary": "AI-powered cinematic city promo film generation skill for Codex. 从城市调研、创意分镜到动态合成与 4K 视频交付。",
-      "stars": 0,
-      "updatedAt": "2026-12-18T13:14:50Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "video.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1491749996",
-      "name": "zarc-labs/ZARC-Studio",
-      "url": "https://github.com/zarc-labs/ZARC-Studio",
-      "summary": "Vendor-neutral visual automotive engineering development candidate for virtual vehicles, synthetic signals, architecture visualization and software verification.",
-      "stars": 0,
-      "updatedAt": "2026-12-18T13:10:52Z",
-      "license": "Apache-2.0",
-      "score": 58,
       "capabilities": [
         "visual.generate",
         "tool.search"
