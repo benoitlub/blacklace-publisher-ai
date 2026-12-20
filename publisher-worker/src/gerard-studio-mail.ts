@@ -102,3 +102,27 @@ export async function missionStudioSource(execute: (slug: string, args: Record<s
   }
   return {contract:'gerard-mission-studio-source-v1',status:'source-located',messageId,missionNumber:source.missionNumber,subject,attachments,publicationEnabled:false};
 }
+
+export const BLACKLACE_RELAY_SUBJECT = /^Mission #[1-9][0-9]{0,8} — \[Blacklace\] [^"\\\r\n]{1,140}$/u;
+const BLACKLACE_RELAY_QUERY = 'in:inbox newer_than:3d from:benoitlubert@gmail.com to:gerardpoulpefiction@gmail.com subject:Blacklace has:attachment';
+
+/** List only opt-in authenticated missions. Never return body text or attachment URLs. */
+export async function discoverBlacklaceMissions(execute: (slug: string, args: Record<string, unknown>) => Promise<unknown>) {
+  const listing = toolData(await execute('GMAIL_FETCH_EMAILS', {user_id:'me',query:BLACKLACE_RELAY_QUERY,max_results:20,ids_only:true}));
+  if (!Array.isArray(listing.messages) || listing.messages.length>20 || listing.nextPageToken || listing.next_page_token) throw Error('gmail-mission-list-incomplete');
+  const ids = [...new Set<string>(listing.messages.map((m:any)=>m?.messageId??m?.id).filter((id:any)=>typeof id==='string'&&/^[a-f0-9]{10,32}$/.test(id)))];
+  const candidates: {messageId:string;subject:string;missionNumber:number}[] = [];
+  let rejected = 0;
+  for (const id of ids.reverse()) {
+    const data = toolData(await execute('GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID',{user_id:'me',message_id:id,format:'full'}));
+    const subject = data?.payload?.headers?.find((h:any)=>h.name?.toLowerCase()==='subject')?.value;
+    if (typeof subject!=='string' || !BLACKLACE_RELAY_SUBJECT.test(subject)) continue;
+    try {
+      if (!data.labelIds?.includes('INBOX')) throw Error('not-inbox');
+      const result = verifiedMissionMessage(data, subject);
+      if (result.messageId!==id || result.files.some(f=>!['zip','png','jpg'].includes(f.extension))) throw Error('invalid-mission');
+      candidates.push({messageId:id,subject,missionNumber:result.missionNumber});
+    } catch { rejected++; }
+  }
+  return {contract:'gerard-blacklace-mission-list-v1',status:'listed',publicationEnabled:false,candidates,rejected};
+}
