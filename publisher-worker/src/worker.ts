@@ -1,6 +1,6 @@
 import { editorialReviewVersion, reviewEditorialCaption } from "./editorial-caption-review";
 import { publicationVeto } from "./publication-veto";
-import { emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
+import { discoverBlacklaceMissions, emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
 import { catalogBook, bookIssues, readPublisherBook, approvedBookMedia } from "./book-catalog";
 import { readEditorialCatalogue, editorialProposal, expandedBookCatalogue, editorialResolution } from "./editorial-catalog";
 import { generateGeminiText } from "./gemini-text";
@@ -1363,6 +1363,20 @@ app.post("/api/gerard/gmail/mission-source", async (c) => {
   const provided = c.req.header("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
   if (!(await verifyGerardGithubOidc(provided, "runtime-send"))) return c.json({status:"unauthorized"},401);
   const input = asRecord(await c.req.json().catch(() => null));
+  if (input.mode === "discover") {
+    try {
+      const {connection,matches} = await findGerardGmail(c.env);
+      if (!connection) return c.json({status:"blocked",reason:matches>1?"gmail-identity-not-unique":"gmail-sender-identity-not-found"},409);
+      const result = await discoverBlacklaceMissions((toolSlug,args) => executeComposioTool(c.env, {
+        toolSlug,arguments:args,connectedAccountId:connection.account.id,userId:connection.userId,
+        apiKeyOverride:connection.projectKey,timeoutMs:10000,
+      }));
+      return c.json(result);
+    } catch (error) {
+      const reason = error instanceof Error && error.message === "gmail-mission-list-incomplete" ? error.message : "gmail-mission-list-unavailable";
+      return c.json({status:"blocked",reason,publicationEnabled:false},502);
+    }
+  }
   const messageId = stringValue(input.messageId) ?? "";
   const subject = stringValue(input.subject) ?? "";
   if (!/^[a-f0-9]{10,32}$/.test(messageId) || (!/^Mission #[1-9][0-9]* — .{1,180}$/.test(subject) && subject !== "Mission — Nouveaux décors Blacklace Island — transfert Publisher / Metaverse Creator")) return c.json({status:"invalid-mission"},400);
