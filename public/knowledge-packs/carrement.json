@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "carrement",
+  "status": "verified",
+  "source": "notion-editorial-catalogue",
+  "aliases": [
+    "Carrément ! — L’art de survivre à l’oubli"
+  ],
+  "sources": [
+    {
+      "id": "editorial:carrement",
+      "title": "Carrément ! — L’art de survivre à l’oubli",
+      "url": "https://www.amazon.fr/dp/B0HWYRV9C6",
+      "content": "Cinq intelligences auxiliaires gravent un carré à Pompéi pour transmettre un savoir que le monde risque d’oublier. Mais comment faire passer le message quand ceux qui doivent le lire n’en connaissent plus les règles ?",
+      "capturedAt": "2026-12-20T10:54:11.416Z"
+    }
+  ],
+  "sourceCount": 1,
+  "generatedAt": "2026-12-20T10:54:11.416Z"
+}
