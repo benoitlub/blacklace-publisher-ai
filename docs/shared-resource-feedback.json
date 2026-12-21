@@ -231,6 +231,28 @@
       "catalogSha256": "8fb92bb292fd6c51b6db7ff3f72b1438d7a96b4261f16f7b0058416101ad2167",
       "verification": "successful-run-and-catalog-matched",
       "status": "reported-success"
+    },
+    {
+      "id": "e5b1e87b515f1f3e59edc4ceda75862d83c19fe2121d42168a8490538e795356",
+      "resourceId": "qwen3-4b-local",
+      "capability": "json.generate",
+      "createdAt": "2026-12-21T15:19:52.900905+00:00",
+      "seconds": 26.819952122000018,
+      "provenance": "https://github.com/benoitlub/poulpe-fiction/actions/runs/50831813244",
+      "catalogSha256": "8fb92bb292fd6c51b6db7ff3f72b1438d7a96b4261f16f7b0058416101ad2167",
+      "verification": "successful-run-and-catalog-matched",
+      "status": "reported-success"
+    },
+    {
+      "id": "aa8c7f87a7b83e228346c8f1b6a5cb6e09b64bb7cbe969e3eacd479048c4006a",
+      "resourceId": "qwen3-4b-local",
+      "capability": "json.generate",
+      "createdAt": "2026-12-21T05:41:37.487379+00:00",
+      "seconds": 23.81579070099997,
+      "provenance": "https://github.com/benoitlub/poulpe-fiction/actions/runs/50736762757",
+      "catalogSha256": "8fb92bb292fd6c51b6db7ff3f72b1438d7a96b4261f16f7b0058416101ad2167",
+      "verification": "successful-run-and-catalog-matched",
+      "status": "reported-success"
     }
   ]
 }
