@@ -10,6 +10,7 @@ export interface StudioRequest {
   operationId: string;
   durationSeconds: number;
   assetId?: string;
+  voiceAssetIds?: string[];
   shotAssetIds?: string[];
   videoAssetId?: string;
   imagePrompt?: string;
@@ -34,6 +35,7 @@ export function validateRequest(v: any): StudioRequest {
     "operationId",
     "durationSeconds",
     "assetId",
+    "voiceAssetIds",
     "shotAssetIds",
     "videoAssetId",
     "imagePrompt",
@@ -66,6 +68,7 @@ export function validateRequest(v: any): StudioRequest {
       new Set(v.shotAssetIds).size !== v.shotAssetIds.length ||
       v.assetId !== undefined || v.videoAssetId !== undefined || v.imagePrompt !== undefined
     )) ||
+    (v.voiceAssetIds !== undefined && (!Array.isArray(v.voiceAssetIds) || !Array.isArray(v.segments) || v.voiceAssetIds.length !== v.segments.length || !v.voiceAssetIds.every((id: unknown) => text(id, 100)))) ||
     (v.assetId !== undefined && !text(v.assetId, 100)) ||
     (v.videoAssetId !== undefined && !text(v.videoAssetId, 100)) ||
     (v.videoAssetId !== undefined && v.assetId !== undefined) ||
