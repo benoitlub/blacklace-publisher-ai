@@ -2,17 +2,89 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-21",
+  "generatedDate": "2026-12-22",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1368913638",
-      "name": "FlashML-org/FreeVideo",
-      "url": "https://github.com/FlashML-org/FreeVideo",
-      "summary": "Make videos on the computer you already own. FreeVideo runs MiniMax H3 in as little as 8 GB of VRAM and 16 GB of RAM, and adapts its acceleration path to your hardware.",
-      "stars": 6501,
-      "updatedAt": "2026-12-21T15:48:54Z",
+      "id": "1321544757",
+      "name": "openvetta/open-vetta",
+      "url": "https://github.com/openvetta/open-vetta",
+      "summary": "Open-source, local-first AI agent for real work.",
+      "stars": 895,
+      "updatedAt": "2026-12-22T12:45:22Z",
+      "license": "Apache-2.0",
+      "score": 100,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1502051246",
+      "name": "MiniH3/video-skills",
+      "url": "https://github.com/MiniH3/video-skills",
+      "summary": "Make your first MiniH3 video from one photo. API examples, updates & 287 video projects. 一张图做第一条视频，快速开通、调用和版本更新见 README。 Sign up / 注册 https://minih3.dev/sign-up",
+      "stars": 75,
+      "updatedAt": "2026-12-22T14:22:53Z",
+      "license": "MIT",
+      "score": 97,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1054512829",
+      "name": "vllm-project/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "summary": "A framework for efficient model inference with omni-modality models",
+      "stars": 8486,
+      "updatedAt": "2026-12-22T14:02:30Z",
       "license": "Apache-2.0",
       "score": 94,
       "capabilities": [
@@ -46,8 +118,8 @@
       "name": "ThinkFlowLab/OpenDirector",
       "url": "https://github.com/ThinkFlowLab/OpenDirector",
       "summary": "Build an easy-to-use workflow for the next generation of video creation with agent",
-      "stars": 1026,
-      "updatedAt": "2026-12-21T16:06:31Z",
+      "stars": 1058,
+      "updatedAt": "2026-12-22T14:32:57Z",
       "license": "Apache-2.0",
       "score": 90,
       "capabilities": [
@@ -77,14 +149,84 @@
       }
     },
     {
-      "id": "1451580593",
-      "name": "AdrianAntico/DiagramEngine",
-      "url": "https://github.com/AdrianAntico/DiagramEngine",
-      "summary": "Build interactive flowcharts, architecture diagrams, networks and 3D scenes in R and Python. Edit in your browser, share offline HTML or export editable PowerPoint slides.",
-      "stars": 1,
-      "updatedAt": "2026-12-20T16:45:26Z",
-      "license": "Apache-2.0",
-      "score": 74,
+      "id": "1397753114",
+      "name": "R0zumnik/memglow",
+      "url": "https://github.com/R0zumnik/memglow",
+      "summary": "Watch your AI's memory come alive — a live 3D brain of your Markdown notes that lights up as Claude Code, Cursor & other agents read, search and write.",
+      "stars": 2,
+      "updatedAt": "2026-12-22T07:17:08Z",
+      "license": "MIT",
+      "score": 75,
+      "capabilities": [
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1357441231",
+      "name": "jimmybr-PDX/x402-seller",
+      "url": "https://github.com/jimmybr-PDX/x402-seller",
+      "summary": "Pay-per-call x402 research tools for AI agents: cited research brief, web page to markdown, x402 endpoint check. USDC on Base.",
+      "stars": 0,
+      "updatedAt": "2026-12-22T11:57:23Z",
+      "license": "MIT",
+      "score": 72,
+      "capabilities": [
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1507259314",
+      "name": "shanmugamshnker/code-cinema",
+      "url": "https://github.com/shanmugamshnker/code-cinema",
+      "summary": "Narrated animated films made entirely with Python code: Skia frames, local text-to-speech, generated sound",
+      "stars": 0,
+      "updatedAt": "2026-12-22T14:31:50Z",
+      "license": "MIT",
+      "score": 72,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -112,12 +254,83 @@
       }
     },
     {
+      "id": "1426691812",
+      "name": "yinweinidongle/screen-picture-demo",
+      "url": "https://github.com/yinweinidongle/screen-picture-demo",
+      "summary": "Three.js 数据可视化大屏模板与源码，66 个开源案例可在线预览、离线运行。涵盖数字孪生、智慧园区、智慧工厂、3D 地图、地球飞线、光伏无人机巡检与科学可视化。Three.js examples for interactive 3D dashboards, digital twins, maps, globes and WebGL shaders. Offline HTML included.",
+      "stars": 51,
+      "updatedAt": "2026-12-22T06:53:11Z",
+      "license": "MIT",
+      "score": 68,
+      "capabilities": [
+        "video.generate",
+        "visual.generate"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1152014383",
+      "name": "ArcReel/ArcReel",
+      "url": "https://github.com/ArcReel/ArcReel",
+      "summary": "AI Agent 驱动的开源可自部署视频工作台：将小说与剧本转为角色、场景、道具资产、分镜、视频和剪映草稿，支持跨镜头一致性、多供应商与费用追踪 | Self-hosted AI video workspace for stories, storyboards and short-form video production",
+      "stars": 7747,
+      "updatedAt": "2026-12-22T14:38:10Z",
+      "license": "AGPL-3.0",
+      "score": 67,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [
+        "license-review-required"
+      ],
+      "decision": "needs-review",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
       "id": "254328371",
       "name": "NangoHQ/nango",
       "url": "https://github.com/NangoHQ/nango",
       "summary": "Connect your agents to 1,800+ APIs.",
-      "stars": 13519,
-      "updatedAt": "2026-12-21T16:08:48Z",
+      "stars": 13532,
+      "updatedAt": "2026-12-22T14:32:46Z",
       "license": "NOASSERTION",
       "score": 67,
       "capabilities": [
@@ -153,8 +366,8 @@
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
-      "stars": 4067,
-      "updatedAt": "2026-12-21T14:56:18Z",
+      "stars": 4068,
+      "updatedAt": "2026-12-22T14:36:50Z",
       "license": "Apache-2.0",
       "score": 66,
       "capabilities": [
@@ -182,12 +395,46 @@
       }
     },
     {
+      "id": "1077757315",
+      "name": "lzehrung/codegraph",
+      "url": "https://github.com/lzehrung/codegraph",
+      "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
+      "stars": 13,
+      "updatedAt": "2026-12-22T13:43:35Z",
+      "license": "MIT",
+      "score": 65,
+      "capabilities": [
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
       "id": "1153981814",
       "name": "khalidsaidi/ragmap",
       "url": "https://github.com/khalidsaidi/ragmap",
       "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
       "stars": 8,
-      "updatedAt": "2026-12-21T15:50:54Z",
+      "updatedAt": "2026-12-22T14:22:24Z",
       "license": "MIT",
       "score": 64,
       "capabilities": [
@@ -221,7 +468,7 @@
       "url": "https://github.com/LanNguyenSi/agent-dx",
       "summary": "Monorepo workshop for agent-development tooling: orchestrator-workflow and okf-kit ship on npm; slop-detector is the AI-slop linter for PRs.",
       "stars": 6,
-      "updatedAt": "2026-12-21T14:58:32Z",
+      "updatedAt": "2026-12-22T13:49:37Z",
       "license": "MIT",
       "score": 63,
       "capabilities": [
@@ -250,84 +497,16 @@
       }
     },
     {
-      "id": "1500044500",
-      "name": "mustafa-aydemir-tr/otonom-video-studyosu",
-      "url": "https://github.com/mustafa-aydemir-tr/otonom-video-studyosu",
-      "summary": "Metin yazarları ve uzmanlar için yerel render odaklı, açık kaynaklı YouTube (16:9) & Reels/Shorts (9:16) video üretim stüdyosu (v2.2)",
-      "stars": 2,
-      "updatedAt": "2026-12-21T16:14:30Z",
+      "id": "1414687060",
+      "name": "Toshik1978/videokit",
+      "url": "https://github.com/Toshik1978/videokit",
+      "summary": "Self-hosted video tools in one Docker container: YouTube Prep (titles, description, tags and chapters in the video's spoken language or one you pick), Audio Extract (MP3) and optional AI Video Generation.",
+      "stars": 0,
+      "updatedAt": "2026-12-22T14:01:52Z",
       "license": "MIT",
-      "score": 61,
+      "score": 58,
       "capabilities": [
         "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1120442091",
-      "name": "Ajayprakashk7/solar-system-emulator",
-      "url": "https://github.com/Ajayprakashk7/solar-system-emulator",
-      "summary": "Interactive 3D Solar System visualization built with Next.js, React Three Fiber, and NASA APIs. Explore planets, moons, and real astronomical data in stunning WebGL.",
-      "stars": 1,
-      "updatedAt": "2026-12-21T07:20:54Z",
-      "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1470998922",
-      "name": "hintcnuie/vibe-k12",
-      "url": "https://github.com/hintcnuie/vibe-k12",
-      "summary": "K12 知识动画生产线：剧本 JSON → TTS 配音 → 时间轴 → 无头浏览器逐帧渲染 → MP4。不用视频生成模型，画面由代码精确渲染。",
-      "stars": 1,
-      "updatedAt": "2026-12-21T15:59:42Z",
-      "license": "MIT",
-      "score": 60,
-      "capabilities": [
-        "visual.generate",
         "tool.search"
       ],
       "riskFlags": [],
@@ -335,181 +514,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1468964820",
-      "name": "avtomaster24bot-lab/trend-hunter",
-      "url": "https://github.com/avtomaster24bot-lab/trend-hunter",
-      "summary": "Trend Hunter — находит самые горячие темы прямо сейчас (Google Тренды, YouTube, новости, Reddit, Instagram), делает видео 1–30 мин с мужской озвучкой и публикует в Telegram",
-      "stars": 0,
-      "updatedAt": "2026-12-21T15:50:32Z",
-      "license": "UNKNOWN",
-      "score": 59,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [
-        "license-review-required"
-      ],
-      "decision": "needs-review",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1505865399",
-      "name": "fan2IST/how-to-use-your-v100",
-      "url": "https://github.com/fan2IST/how-to-use-your-v100",
-      "summary": "如何使用你的 V100：Tesla V100 16GB (sm_70) 全栈 AI 压榨与避坑实战指南 — Qwen4-35B-A3B (111–138 tok/s / 512K)、CUDA 13 (volta-forever/vf)、MiniMax H3 + Tela、MOSS/Z-Image/Flux/SDXL、Ming-3.0-TTS FP32 & LoRA",
-      "stars": 0,
-      "updatedAt": "2026-12-21T15:59:19Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1467092346",
-      "name": "FINNSEEFLY/opencode-tool-templates",
-      "url": "https://github.com/FINNSEEFLY/opencode-tool-templates",
-      "summary": "OpenCode V2 plugin that renders Handlebars templates into another tool's arguments, calls that tool, and assembles template objects into text or files.",
-      "stars": 0,
-      "updatedAt": "2026-12-21T15:12:27Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1505301830",
-      "name": "fsy1sfas/GlobeFlow",
-      "url": "https://github.com/fsy1sfas/GlobeFlow",
-      "summary": "离线三维地球仪，按中英文地名或坐标定位，按需开启卫星影像。Interactive WebGL globe with offline maps and local place search for Windows and the web.",
-      "stars": 0,
-      "updatedAt": "2026-12-21T15:02:02Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "visual.generate",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1503569641",
-      "name": "rajathgadagkar/cubeverse",
-      "url": "https://github.com/rajathgadagkar/cubeverse",
-      "summary": "Interactive browser-based twisty-puzzle studio with 3D puzzles, scrambles, guided lessons, and a speedcubing timer.",
-      "stars": 0,
-      "updatedAt": "2026-12-21T07:37:29Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
