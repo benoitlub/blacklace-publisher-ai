@@ -3382,6 +3382,22 @@ app.get("/api/production/innovation-atelier", async (c) => {
   }
 });
 
+// Read-only bounded diagnostic: surface the database error class without leaking SQL,
+// credentials, URLs or raw exception messages. A 200 response means the diagnostic ran,
+// NOT that the innovation-memory feature is healthy.
+app.get("/api/diagnostics/innovation-memory", async (c) => {
+  if (!(await isDatabaseConfigured(c.env))) return c.json({ status: "degraded", reason: "database-not-configured" });
+  try {
+    const sql = await getSql(c.env);
+    const items = await listInnovationMemory(sql, 1);
+    return c.json({ status: "ready", sampleCount: items.length });
+  } catch (error) {
+    const code = error && typeof error === "object" && "code" in error && typeof error.code === "string"
+      ? error.code.slice(0, 10) : "unknown";
+    return c.json({ status: "degraded", reason: "innovation-memory-query-failed", databaseCode: code });
+  }
+});
+
 app.get("/api/production/innovation-memory", async (c) => {
   if (!(await isDatabaseConfigured(c.env))) return c.json({ status: "unavailable", error: "Publisher database is not configured." }, 503);
   try {
