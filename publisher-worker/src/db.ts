@@ -687,6 +687,23 @@ export async function listInnovationMemory(
   sql: NeonQueryFunction<false, false>,
   limit = 100,
 ): Promise<Record<string, unknown>[]> {
+  // The innovation-memory reader may be called before the first radar write.
+  // Ensure the table exists, without modifying or deleting existing records.
+  await sql`
+    CREATE TABLE IF NOT EXISTS innovation_memory (
+      tool_slug TEXT PRIMARY KEY,
+      toolkit_slug TEXT NOT NULL,
+      name TEXT NOT NULL,
+      description TEXT,
+      score INTEGER NOT NULL DEFAULT 0,
+      verdict TEXT NOT NULL,
+      connected BOOLEAN NOT NULL DEFAULT false,
+      first_seen_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      last_seen_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      observations INTEGER NOT NULL DEFAULT 1
+    )
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS innovation_memory_last_seen_idx ON innovation_memory (last_seen_at DESC)`;
   const rows = await sql`
     SELECT tool_slug, toolkit_slug, name, description, score, verdict, connected,
            first_seen_at, last_seen_at, observations
