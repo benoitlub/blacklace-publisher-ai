@@ -49,7 +49,7 @@ metaverse.post("/generate", async (c) => {
   try {
     recipe = planProceduralAsset(intent);
   } catch {
-    return c.json({ error: "Describe one supported asset: a crate or a robot." }, 400);
+    return c.json({ error: "Describe exactly one supported asset: crate, robot, stool, pontoon, lantern or book." }, 400);
   }
 
   const engine = c.env.OCTOPUS_ENGINE_URL;

@@ -9,7 +9,26 @@ const palette = {
   gold: [0.85, 0.49, 0.07, 1],
 };
 
-const templates: Record<"crate" | "robot", Part[]> = {
+const templates: Record<"crate" | "robot" | "stool" | "pontoon" | "lantern" | "book", Part[]> = {
+  stool: [
+    {name:"Seat",translation:[0,0.76,0],scale:[0.42,0.08,0.42]},
+    ...[-1,1].flatMap(x=>[-1,1].map((z):Part=>({name:"Leg",translation:[x*0.15,0.36,z*0.15],scale:[0.055,0.72,0.055],accent:true}))),
+  ],
+  pontoon: [
+    ...Array.from({length:8},(_,i):Part=>({name:"Deck plank",translation:[0,0.35,(i-3.5)*0.25],scale:[1.5,0.09,0.24]})),
+    ...[-1,1].map((x):Part=>({name:"Float",translation:[x*0.52,0.13,0],scale:[0.35,0.26,2],accent:true})),
+  ],
+  lantern: [
+    {name:"Base",translation:[0,0.04,0],scale:[0.24,0.08,0.24],accent:true},
+    {name:"Light chamber",translation:[0,0.21,0],scale:[0.17,0.26,0.17]},
+    {name:"Cap",translation:[0,0.37,0],scale:[0.26,0.06,0.26],accent:true},
+    ...[-1,1].flatMap(x=>[-1,1].map((z):Part=>({name:"Frame",translation:[x*0.1,0.21,z*0.1],scale:[0.025,0.3,0.025],accent:true}))),
+  ],
+  book: [
+    {name:"Pages",translation:[0,0.035,0],scale:[0.19,0.05,0.27],accent:true},
+    ...[0.005,0.065].map((y):Part=>({name:"Cover",translation:[0,y,0],scale:[0.21,0.01,0.29]})),
+    {name:"Spine",translation:[-0.1,0.035,0],scale:[0.02,0.07,0.29]},
+  ],
   crate: [
     { name: "Crate", translation: [0, 0.5, 0], scale: [1, 1, 1] },
     ...[-0.33, 0.33].map((x): Part => ({
@@ -32,16 +51,17 @@ export function planProceduralAsset(intent: string): string {
   const text = intent.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
   const robot = /\b(robot|androide|android|personnage|character)\b/.test(text);
   const crate = /\b(crate|box|caisse|cajon)\b/.test(text);
-  if (robot === crate) throw new Error("Describe one supported asset: a crate or a robot.");
+  const matches = [robot && "robot", crate && "crate", /\b(stool|tabouret)\b/.test(text) && "stool", /\b(pontoon|ponton)\b/.test(text) && "pontoon", /\b(lantern|lanterne)\b/.test(text) && "lantern", /\b(book|livre)\b/.test(text) && "book"].filter(Boolean);
+  if(matches.length!==1) throw new Error("Describe exactly one supported asset.");
   const color = text.match(/\b(bleu\w*|blue|rouge\w*|red|vert\w*|green|gold|dore\w*)\b/)?.[0];
   let material = "blue";
   if (color && /^(rouge|red)/.test(color)) material = "red";
   if (color && /^(vert|green)/.test(color)) material = "green";
   if (color && /^(dore|gold)/.test(color)) material = "gold";
-  return `v1-${robot ? "robot" : "crate"}-${material}`;
+  return `v1-${matches[0]}-${material}`;
 }
 
-export const recipePattern = /^v1-(robot|crate)-(blue|red|green|gold)$/;
+export const recipePattern = /^v1-(robot|crate|stool|pontoon|lantern|book)-(blue|red|green|gold)$/;
 const positions = [
   -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5,
   -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
