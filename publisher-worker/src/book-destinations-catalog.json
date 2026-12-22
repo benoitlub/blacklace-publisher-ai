@@ -1,7 +1,7 @@
 {
   "version": 2,
   "contract": "author-book-editorial-catalog-v1",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-22",
   "source": "author-notion-and-existing-reviewed-assets",
   "note": "Editorial snapshots, not a live commercial availability certification. No generated covers. Publisher integration access is independently verified at read time.",
   "references": [
@@ -529,6 +529,192 @@
           "feulette tachetée"
         ],
         "approvedCopyOnly": false
+      }
+    },
+    {
+      "id": "la-grammaire-du-reel",
+      "seedId": "la-grammaire-du-reel",
+      "title": "La Grammaire du réel",
+      "aliases": [],
+      "asin": "B0HVQ7Z5BB",
+      "url": "https://www.amazon.fr/dp/B0HVQ7Z5BB",
+      "verifiedMapping": true,
+      "author": "Benoît Lubert",
+      "summary": "Une fiction spéculative dans les univers SOL-1 et SOL-2, où la logique ternaire, le Triloball et les dieux interrogent les règles qui structurent le réel.",
+      "editorialAngle": "Une fiction spéculative dans les univers SOL-1 et SOL-2, où la logique ternaire, le Triloball et les dieux interrogent les règles qui structurent le réel.",
+      "hook": "À sept heures vingt, l’armoire d’Eugénie Troline annonça qu’elle démissionnait.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion-paperback-confirmation",
+        "independentlyVerified": false,
+        "market": "FR"
+      },
+      "source": {
+        "url": "https://app.notion.com/p/43839119725381579484fe276622ab6d",
+        "pageId": "43839119725381579484fe276622ab6d",
+        "checkedAt": "2026-12-22",
+        "reader": "chatgpt-notion-connector",
+        "lastEditedAt": "2026-12-22T16:19:40.195Z"
+      },
+      "destinationEvidence": {
+        "source": "author-kdp-and-catalogue-confirmation",
+        "format": "paperback",
+        "confirmedOn": "2026-12-11",
+        "liveAvailabilityVerified": false
+      },
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "À sept heures vingt, l’armoire d’Eugénie Troline annonça qu’elle démissionnait.",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/la-grammaire-du-reel/official-cover.jpg",
+          "approved": true,
+          "source": "author-front-cover-matches-approved-four-book-visual",
+          "sha256": "f8f2fd220c6d07f5c0a85b39f07e72801bab979fbfcec470341cf13349eb8b7d",
+          "bytes": 392663,
+          "checkedAt": "2026-12-22",
+          "contentType": "image/jpeg"
+        },
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": true
+      }
+    },
+    {
+      "id": "les-chroniques-du-feuch",
+      "seedId": "les-chroniques-du-feuch",
+      "title": "Les Chroniques du Feuch",
+      "aliases": [],
+      "asin": "B0HVQ38HNN",
+      "url": "https://www.amazon.fr/dp/B0HVQ38HNN",
+      "verifiedMapping": true,
+      "author": "Benoît Lubert",
+      "summary": "Chroniques de SOL-1 : les récits du Feuch, dieu de la fête, et de son univers, entre mythologie, humour et philosophie.",
+      "editorialAngle": "Chroniques de SOL-1 : les récits du Feuch, dieu de la fête, et de son univers, entre mythologie, humour et philosophie.",
+      "hook": "Au commencement, il y avait le lychen, qui poussait en trois phases…",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion-paperback-confirmation",
+        "independentlyVerified": false,
+        "market": "FR"
+      },
+      "source": {
+        "url": "https://app.notion.com/p/438391197253819890e1d53206f1c29f",
+        "pageId": "438391197253819890e1d53206f1c29f",
+        "checkedAt": "2026-12-22",
+        "reader": "chatgpt-notion-connector",
+        "lastEditedAt": "2026-12-18T22:04:03.326Z"
+      },
+      "destinationEvidence": {
+        "source": "author-kdp-and-catalogue-confirmation",
+        "format": "paperback",
+        "confirmedOn": "2026-12-11",
+        "liveAvailabilityVerified": false
+      },
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "Au commencement, il y avait le lychen, qui poussait en trois phases…",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/les-chroniques-du-feuch/official-cover.jpg",
+          "approved": true,
+          "source": "author-provided-cover-front-extract-matches-approved-four-book-visual",
+          "sha256": "1006af77f78f6d30474157314830f8280b04ebdfe170f6a59e896a1d3dd01e69",
+          "bytes": 335039,
+          "checkedAt": "2026-12-22",
+          "contentType": "image/jpeg"
+        },
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": true
+      }
+    },
+    {
+      "id": "carrement",
+      "seedId": "carrement",
+      "title": "Carrément ! — L’art de survivre à l’oubli",
+      "aliases": [],
+      "asin": "B0HWYRV9C6",
+      "url": "https://www.amazon.fr/dp/B0HWYRV9C6",
+      "verifiedMapping": true,
+      "author": "Benoît Lubert",
+      "summary": "Cinq intelligences auxiliaires gravent un carré à Pompéi pour transmettre un savoir que le monde risque d’oublier. Mais comment faire passer le message quand ceux qui doivent le lire n’en connaissent plus les règles ?",
+      "editorialAngle": "Cinq intelligences auxiliaires gravent un carré à Pompéi pour transmettre un savoir que le monde risque d’oublier. Mais comment faire passer le message quand ceux qui doivent le lire n’en connaissent plus les règles ?",
+      "hook": "À Pompéi, cinq intelligences ont parié qu’un carré survivrait à l’oubli.",
+      "editorial": {
+        "approved": true,
+        "allowPromotion": true
+      },
+      "availability": {
+        "status": "available",
+        "source": "author-notion-paperback-confirmation",
+        "independentlyVerified": false,
+        "market": "FR"
+      },
+      "source": {
+        "url": "https://app.notion.com/p/43b391197253816d9b6dfd78723302bd",
+        "pageId": "43b391197253816d9b6dfd78723302bd",
+        "checkedAt": "2026-12-22",
+        "reader": "chatgpt-notion-connector",
+        "lastEditedAt": "2026-12-20T11:18:47.709Z"
+      },
+      "destinationEvidence": {
+        "source": "author-kdp-and-catalogue-confirmation",
+        "format": "paperback",
+        "confirmedOn": "2026-12-19",
+        "liveAvailabilityVerified": false
+      },
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "À Pompéi, cinq intelligences ont parié qu’un carré survivrait à l’oubli.",
+          "approved": true
+        }
+      ],
+      "inScope": true,
+      "media": {
+        "cover": {
+          "url": "https://raw.githubusercontent.com/benoitlub/blacklace-publisher-ai/main/public/media/books/carrement/official-cover.jpg",
+          "approved": true,
+          "source": "author-final-172-page-kdp-cover-front-extract",
+          "sha256": "d908d09bc421a17c26cdd58480225d5e88d5545ace62fbd484dab193e0f6804a",
+          "bytes": 403084,
+          "checkedAt": "2026-12-22",
+          "contentType": "image/jpeg"
+        },
+        "photos": []
+      },
+      "rules": {
+        "minimumSpacingHours": 48,
+        "noSpoilers": true,
+        "forbiddenMentions": [],
+        "approvedCopyOnly": true
       }
     }
   ]

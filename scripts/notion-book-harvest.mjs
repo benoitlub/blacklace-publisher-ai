@@ -1,4 +1,5 @@
 import { createCipheriv, hkdfSync, randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -6,12 +7,13 @@ import { pathToFileURL } from 'node:url';
 // Only the author's four chosen books. No pages/search, block reads,
 // downloadable manuscript links, or public knowledge-pack writes.
 const catalogue = 'daaaed81-35c1-43e1-a1b6-0f2efa567642';
-const expected = new Map([
- ['flute-et-reflute',{asin:'B0HRVW1KS1',hook:'Le monde était parfait. Puis Ema a éternué.',cover:'https://raw.githubusercontent.com/benoitlub/poulpe-fiction/main/assets-import/books/flute-et-re-flute.jpg'}],
- ['la-grammaire-du-reel',{asin:'B0HVQ7Z5BB',hook:'À sept heures vingt, l’armoire d’Eugénie Troline annonça qu’elle démissionnait.'}],
- ['les-chroniques-du-feuch',{asin:'B0HVQ38HNN',hook:'Au commencement, il y avait le lychen, qui poussait en trois phases…'}],
- ['carrement',{}],
-]);
+// Keep the narrow four-book scope; read approved media and verified mappings from the shared editorial catalogue.
+const catalog = JSON.parse(readFileSync(new URL('../publisher-worker/src/book-destinations-catalog.json', import.meta.url), 'utf8'));
+const expected = new Map(['flute-et-reflute','la-grammaire-du-reel','les-chroniques-du-feuch','carrement'].map(slug=>{
+ const entry=catalog.references.find(r=>r.id===slug);
+ return [slug,{asin:entry?.verifiedMapping===true&&entry?.destinationEvidence?.format==='paperback'?entry.asin:null,
+  hook:entry?.hook,cover:entry?.media?.cover?.approved===true?entry.media.cover.url:null}];
+}));
 const field = (x) => (x?.title ?? x?.rich_text)?.map(v=>v.plain_text??v.text?.content??'').join('').trim() ?? x?.select?.name ?? x?.url ?? '';
 const safe = (value,n) => String(value??'').replace(/[\u0000-\u001f]/g,' ').slice(0,n).trim();
 
