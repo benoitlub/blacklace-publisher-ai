@@ -1,6 +1,6 @@
 {
   "databaseId": "daaaed81-35c1-43e1-a1b6-0f2efa567642",
-  "checkedAt": "2026-12-16",
+  "checkedAt": "2026-12-22",
   "references": [
     {
       "id": "flute-et-reflute",
@@ -8,8 +8,8 @@
       "type": "Livre",
       "status": "Disponible",
       "pitch": "Dans un futur où chaque risque semble maîtrisé, les maladresses d’Ema déclenchent une chaîne de surprises qui ébranle une société trop parfaite. Une comédie de science-fiction tendre sur le droit de se tromper.",
-      "url": "https://amzn.eu/d/0bt1OSA2",
-      "asin": "",
+      "url": "https://www.amazon.fr/dp/B0HRVW1KS1",
+      "asin": "B0HRVW1KS1",
       "featured": true,
       "pageId": "4293911972538185b5d4f54352c707ef"
     },
@@ -305,8 +305,8 @@
       "type": "Livre",
       "status": "Disponible",
       "pitch": "Une fiction spéculative dans les univers SOL-1 et SOL-2, où la logique ternaire, le Triloball et les dieux interrogent les règles qui structurent le réel.",
-      "url": "https://www.amazon.fr/dp/B0HVQ38HNN",
-      "asin": "",
+      "url": "https://www.amazon.fr/dp/B0HVQ7Z5BB",
+      "asin": "B0HVQ7Z5BB",
       "featured": true,
       "pageId": "43839119725381579484fe276622ab6d"
     },
@@ -316,10 +316,21 @@
       "type": "Livre",
       "status": "Disponible",
       "pitch": "Chroniques de SOL-1 : les récits du Feuch, dieu de la fête, et de son univers, entre mythologie, humour et philosophie.",
-      "url": "https://www.amazon.fr/dp/B0HVQ7Z5BB",
-      "asin": "",
+      "url": "https://www.amazon.fr/dp/B0HVQ38HNN",
+      "asin": "B0HVQ38HNN",
       "featured": true,
       "pageId": "438391197253819890e1d53206f1c29f"
+    },
+    {
+      "id": "carrement",
+      "title": "Carrément ! — L’art de survivre à l’oubli",
+      "type": "Livre",
+      "status": "Disponible",
+      "pitch": "Cinq intelligences auxiliaires gravent un carré à Pompéi pour transmettre un savoir que le monde risque d’oublier. Mais comment faire passer le message quand ceux qui doivent le lire n’en connaissent plus les règles ?",
+      "featured": false,
+      "pageId": "43b391197253816d9b6dfd78723302bd",
+      "url": "https://www.amazon.fr/dp/B0HWYRV9C6",
+      "asin": "B0HWYRV9C6"
     }
   ]
 }
