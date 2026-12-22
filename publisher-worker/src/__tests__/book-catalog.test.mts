@@ -30,9 +30,9 @@ test('book selection excludes a missing cover before all image generation and le
  assert.ok(body.blockedBooks.some((entry:any)=>entry.seedId===unready.seedId&&entry.issues.includes('APPROVED_MEDIA_REQUIRED')));
  assert.equal(unexpected,0);
 });
-test('eight requested books are data records; Crotte stays outside the campaign and editorial decisions remain active',()=>{
- assert.equal(bookCatalog.references.filter(b=>b.inScope).length,8);
- assert.equal(bookCatalog.references.filter(b=>bookIssues(b).length===0).length,3);
+test('eleven requested books are data records; Crotte stays outside the campaign and editorial decisions remain active',()=>{
+ assert.equal(bookCatalog.references.filter(b=>b.inScope).length,11);
+ assert.equal(bookCatalog.references.filter(b=>bookIssues(b).length===0).length,6);
  assert.equal(catalogBook('kiff-et-molla')?.id,'kif-et-molla');
  for(const id of ['kif-et-molla','vacances-interdites']) {
   const book=catalogBook(id)!;const issues=bookIssues(book);
@@ -93,4 +93,10 @@ test('Node forwarding and Buffer executor both honor the veto independently',asy
  const fail=async()=>{throw Error('must not call any dependency');};
  const node=await forwardMetricoolPublication({humanVeto:true,dryRun:false},{workerUrl:'https://publisher.test',token:'fixture',fetchImpl:fail});assert.equal(node.reason,'HUMAN_PUBLICATION_VETO');
  const buffer=await executeBufferBookPost({humanVeto:true,harvestId:'fixture',text:'Book',mediaUrl:'https://media.test/cover.jpg',channelId:'fixture',publish:true,dryRun:false},{request:fail,load:fail,claim:fail,transition:fail,verifyMedia:fail});assert.equal(buffer.reason,'HUMAN_PUBLICATION_VETO');
+});
+
+test('three added paperbacks have distinct, exact destination and approved recto; unreviewed wording is still refused',()=>{
+ for(const [id,asin] of [["la-grammaire-du-reel","B0HVQ7Z5BB"],["les-chroniques-du-feuch","B0HVQ38HNN"],["carrement","B0HWYRV9C6"]]){
+  const book=catalogBook(id)!;assert.equal(book.asin,asin);assert.equal(book.url,'https://www.amazon.fr/dp/'+asin);assert.equal(book.media.cover?.approved,true);assert.equal(bookIssues(book).length,0);assert.ok(bookIssues(book,'instagram','Unreviewed copy '+book.url).includes('UNREVIEWED_COPY'));assert.equal(book.availability.independentlyVerified,false);
+ }
 });

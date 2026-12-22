@@ -557,7 +557,8 @@
         "url": "https://app.notion.com/p/43839119725381579484fe276622ab6d",
         "pageId": "43839119725381579484fe276622ab6d",
         "checkedAt": "2026-12-22",
-        "reader": "chatgpt-notion-connector"
+        "reader": "chatgpt-notion-connector",
+        "lastEditedAt": "2026-12-22T16:19:40.195Z"
       },
       "destinationEvidence": {
         "source": "author-kdp-and-catalogue-confirmation",
@@ -565,7 +566,13 @@
         "confirmedOn": "2026-12-11",
         "liveAvailabilityVerified": false
       },
-      "fallbacks": [],
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "À sept heures vingt, l’armoire d’Eugénie Troline annonça qu’elle démissionnait.",
+          "approved": true
+        }
+      ],
       "inScope": true,
       "media": {
         "cover": {
@@ -612,7 +619,8 @@
         "url": "https://app.notion.com/p/438391197253819890e1d53206f1c29f",
         "pageId": "438391197253819890e1d53206f1c29f",
         "checkedAt": "2026-12-22",
-        "reader": "chatgpt-notion-connector"
+        "reader": "chatgpt-notion-connector",
+        "lastEditedAt": "2026-12-18T22:04:03.326Z"
       },
       "destinationEvidence": {
         "source": "author-kdp-and-catalogue-confirmation",
@@ -620,7 +628,13 @@
         "confirmedOn": "2026-12-11",
         "liveAvailabilityVerified": false
       },
-      "fallbacks": [],
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "Au commencement, il y avait le lychen, qui poussait en trois phases…",
+          "approved": true
+        }
+      ],
       "inScope": true,
       "media": {
         "cover": {
@@ -667,7 +681,8 @@
         "url": "https://app.notion.com/p/43b391197253816d9b6dfd78723302bd",
         "pageId": "43b391197253816d9b6dfd78723302bd",
         "checkedAt": "2026-12-22",
-        "reader": "chatgpt-notion-connector"
+        "reader": "chatgpt-notion-connector",
+        "lastEditedAt": "2026-12-20T11:18:47.709Z"
       },
       "destinationEvidence": {
         "source": "author-kdp-and-catalogue-confirmation",
@@ -675,7 +690,13 @@
         "confirmedOn": "2026-12-19",
         "liveAvailabilityVerified": false
       },
-      "fallbacks": [],
+      "fallbacks": [
+        {
+          "id": "hook",
+          "text": "À Pompéi, cinq intelligences ont parié qu’un carré survivrait à l’oubli.",
+          "approved": true
+        }
+      ],
       "inScope": true,
       "media": {
         "cover": {
