@@ -2,19 +2,19 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-25",
+  "generatedDate": "2026-12-26",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1351166934",
-      "name": "maomaochong-ai/open-astravia",
-      "url": "https://github.com/maomaochong-ai/open-astravia",
-      "summary": "开源 · 本地优先的 AI 智能体：编程与实干兼备。 自带模型密钥，内置 MCP、技能、插件、工作流、知识库以及数据库。",
-      "stars": 75,
-      "updatedAt": "2026-12-25T14:06:52Z",
-      "license": "Apache-2.0",
-      "score": 97,
+      "id": "1447521266",
+      "name": "carlocontaldi/buia",
+      "url": "https://github.com/carlocontaldi/buia",
+      "summary": "BUIA - Bottega Unipersonale d'Intelligenza Artificiale. Your personal standalone AI assistant. Multinational-free, senza grassi aggiunti.",
+      "stars": 30,
+      "updatedAt": "2026-12-26T13:17:01Z",
+      "license": "MIT",
+      "score": 95,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -43,47 +43,12 @@
       }
     },
     {
-      "id": "1368913638",
-      "name": "FlashML-org/FreeVideo",
-      "url": "https://github.com/FlashML-org/FreeVideo",
-      "summary": "Make videos on the computer you already own. FreeVideo runs MiniMax H3 in as little as 8 GB of VRAM and 16 GB of RAM, and adapts its acceleration path to your hardware.",
-      "stars": 6643,
-      "updatedAt": "2026-12-25T14:07:58Z",
-      "license": "Apache-2.0",
-      "score": 94,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
       "id": "1434365270",
       "name": "ThinkFlowLab/OpenDirector",
       "url": "https://github.com/ThinkFlowLab/OpenDirector",
       "summary": "Build an easy-to-use workflow for the next generation of video creation with agent",
-      "stars": 1235,
-      "updatedAt": "2026-12-25T14:03:50Z",
+      "stars": 1265,
+      "updatedAt": "2026-12-26T13:41:55Z",
       "license": "Apache-2.0",
       "score": 91,
       "capabilities": [
@@ -113,17 +78,16 @@
       }
     },
     {
-      "id": "1363924774",
-      "name": "openclips/skills",
-      "url": "https://github.com/openclips/skills",
-      "summary": "OpenClips: MIT multi-model AI creative production engine & 9-tool MCP server. Pair video, image, audio & motion models with Brand Memory and exact upfront Credit quotes.",
-      "stars": 73,
-      "updatedAt": "2026-12-25T14:13:24Z",
+      "id": "1321408165",
+      "name": "doorlessai/stickman-video-director",
+      "url": "https://github.com/doorlessai/stickman-video-director",
+      "summary": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
+      "stars": 14209,
+      "updatedAt": "2026-12-26T13:18:59Z",
       "license": "MIT",
-      "score": 83,
+      "score": 80,
       "capabilities": [
         "video.generate",
-        "visual.generate",
         "tool.search"
       ],
       "riskFlags": [],
@@ -131,7 +95,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -148,14 +112,49 @@
       }
     },
     {
-      "id": "1170979379",
-      "name": "wictorwilen/MRSF",
-      "url": "https://github.com/wictorwilen/MRSF",
-      "summary": "Markdown Review Sidecar Format (MRSF) v1.0 - Sidemark",
-      "stars": 34,
-      "updatedAt": "2026-12-25T12:25:50Z",
+      "id": "1495992204",
+      "name": "trontronicent/reats-video-studio",
+      "url": "https://github.com/trontronicent/reats-video-studio",
+      "summary": "A comfortable orchestrator-GUI for local image/video generation with FLUX Klein & LTX 2.3, with an on-site video editor",
+      "stars": 2,
+      "updatedAt": "2026-12-26T13:21:04Z",
+      "license": "Apache-2.0",
+      "score": 75,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1510748522",
+      "name": "aiagentstore/ai-agent-hosting-finder",
+      "url": "https://github.com/aiagentstore/ai-agent-hosting-finder",
+      "summary": "Compare OpenClaw, Hermes Agent and Paperclip hosting on a shareable 3D map. Explore multi-agent teams, browser automation, white-label resale and Stripe billing with sources and open JSON.",
+      "stars": 1,
+      "updatedAt": "2026-12-26T11:31:54Z",
       "license": "MIT",
-      "score": 81,
+      "score": 74,
       "capabilities": [
         "visual.generate",
         "tool.search",
@@ -183,47 +182,12 @@
       }
     },
     {
-      "id": "1475408777",
-      "name": "taisukey/keifu-3d",
-      "url": "https://github.com/taisukey/keifu-3d",
-      "summary": "A 3D viewer for keifu lineage data, built on three.js alone — BOM as photo tiles, lineage as layers along a time axis, with a bloodline lens and time playback.",
-      "stars": 2,
-      "updatedAt": "2026-12-25T04:48:34Z",
-      "license": "MIT",
-      "score": 75,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1510748522",
-      "name": "aiagentstore/ai-agent-hosting-finder",
-      "url": "https://github.com/aiagentstore/ai-agent-hosting-finder",
-      "summary": "Compare OpenClaw, Hermes Agent and Paperclip hosting on a shareable 3D map. Explore multi-agent teams, browser automation, white-label resale and Stripe billing with sources and open JSON.",
+      "id": "1340815495",
+      "name": "daslabhq/asset-providers",
+      "url": "https://github.com/daslabhq/asset-providers",
+      "summary": "Open integrations for Daslab: the provider format, a validator, and worked examples. Merged providers ship in the app as community integrations.",
       "stars": 0,
-      "updatedAt": "2026-12-25T14:14:50Z",
+      "updatedAt": "2026-12-26T13:43:36Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
@@ -258,7 +222,7 @@
       "url": "https://github.com/ViraXVespa/DepthDriver",
       "summary": "Media pipeline built for agents — it tells you what's broken: consistent characters and subjects across images and video, driven by your agent's own tools or DepthDriver's local AI.",
       "stars": 0,
-      "updatedAt": "2026-12-25T14:15:21Z",
+      "updatedAt": "2026-12-26T13:44:37Z",
       "license": "Apache-2.0",
       "score": 72,
       "capabilities": [
@@ -288,12 +252,46 @@
       }
     },
     {
+      "id": "1346023527",
+      "name": "xixihhhh/ai-short-drama-skill",
+      "url": "https://github.com/xixihhhh/ai-short-drama-skill",
+      "summary": "Dramake — Open-source AI short-drama director skill for Claude Code, Codex, Cursor & WorkBuddy. Script, character bible, storyboard, Wan 3 / Seedance 2.5 / MiniMax H3 routing, dubbing & offline QA | 文字转 AI 短剧开源导演 Skill",
+      "stars": 159,
+      "updatedAt": "2026-12-26T13:22:05Z",
+      "license": "MIT",
+      "score": 71,
+      "capabilities": [
+        "video.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
       "id": "1231135337",
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
-      "stars": 4076,
-      "updatedAt": "2026-12-25T14:14:57Z",
+      "stars": 4078,
+      "updatedAt": "2026-12-26T13:42:20Z",
       "license": "Apache-2.0",
       "score": 66,
       "capabilities": [
@@ -321,46 +319,12 @@
       }
     },
     {
-      "id": "1077757315",
-      "name": "lzehrung/codegraph",
-      "url": "https://github.com/lzehrung/codegraph",
-      "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
-      "stars": 14,
-      "updatedAt": "2026-12-25T11:42:45Z",
-      "license": "MIT",
-      "score": 65,
-      "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
       "id": "1153981814",
       "name": "khalidsaidi/ragmap",
       "url": "https://github.com/khalidsaidi/ragmap",
       "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
       "stars": 8,
-      "updatedAt": "2026-12-25T14:17:16Z",
+      "updatedAt": "2026-12-26T13:29:41Z",
       "license": "MIT",
       "score": 64,
       "capabilities": [
@@ -389,14 +353,14 @@
       }
     },
     {
-      "id": "1471571394",
-      "name": "saywhy-dev/warren",
-      "url": "https://github.com/saywhy-dev/warren",
-      "summary": "Agent-first isolated browser workbench — per-environment storage, proxy egress, dual Person/Agent spaces & CLI · 面向 AI Agent 的本地隔离浏览器工作台",
-      "stars": 2,
-      "updatedAt": "2026-12-25T13:24:50Z",
-      "license": "MIT",
-      "score": 61,
+      "id": "1466123015",
+      "name": "zhangkaixuan01/Lumen",
+      "url": "https://github.com/zhangkaixuan01/Lumen",
+      "summary": "多模态无限画布 AI 创作工作台 — 集成空间 Agent 编排、文/图/视/音节点流水线、框选局部批注、角色一致性锚定、内置精修工坊与故事板粗剪 | Multimodal Infinite Canvas AI Studio",
+      "stars": 6,
+      "updatedAt": "2026-12-26T13:26:19Z",
+      "license": "Apache-2.0",
+      "score": 63,
       "capabilities": [
         "visual.generate",
         "tool.search"
@@ -423,16 +387,16 @@
       }
     },
     {
-      "id": "1473994825",
-      "name": "study8677/ai-video-drama",
-      "url": "https://github.com/study8677/ai-video-drama",
-      "summary": "🎬 MiniMax-H3 原生音画一体 AI 短剧流水线｜小说一键转剧本/角色锚点/分镜 JSON，本地质检 + Colab A100 (stable-diffusion.cpp) 首尾帧链式续演自动成片，内置 8 部即跑剧目",
-      "stars": 2,
-      "updatedAt": "2026-12-25T13:55:11Z",
-      "license": "MIT",
-      "score": 61,
+      "id": "1421324273",
+      "name": "bitilia/es3d",
+      "url": "https://github.com/bitilia/es3d",
+      "summary": "Extensible Scalable 3D",
+      "stars": 4,
+      "updatedAt": "2026-12-26T11:18:18Z",
+      "license": "Apache-2.0",
+      "score": 62,
       "capabilities": [
-        "video.generate",
+        "visual.generate",
         "tool.search"
       ],
       "riskFlags": [],
@@ -440,7 +404,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -462,7 +426,7 @@
       "url": "https://github.com/zzj815/zuotu-youshi",
       "summary": "左图右史 · 3D 历史地理伴读沙盘与低 Token 本地原典 MCP 工作台 (MapLibre 3D + 战史推演 + 原典/CHGIS/谭图检索)",
       "stars": 1,
-      "updatedAt": "2026-12-25T10:34:43Z",
+      "updatedAt": "2026-12-26T13:39:53Z",
       "license": "MIT",
       "score": 60,
       "capabilities": [
@@ -491,24 +455,58 @@
       }
     },
     {
-      "id": "1495766148",
-      "name": "mirendex/shortloop",
-      "url": "https://github.com/mirendex/shortloop",
-      "summary": "Short vertical videos that write, voice and render themselves, then learn from retention what to make next.",
+      "id": "1512394774",
+      "name": "arsenyyt908-byte/CodeWorld",
+      "url": "https://github.com/arsenyyt908-byte/CodeWorld",
+      "summary": "Turn a GitHub repo or a local folder into an interactive 3D city. Fly through code, explore commits and export a skyline. Runs offline in one HTML file.",
       "stars": 0,
-      "updatedAt": "2026-12-25T14:06:56Z",
+      "updatedAt": "2026-12-26T10:30:13Z",
       "license": "MIT",
       "score": 58,
       "capabilities": [
-        "video.generate",
-        "visual.generate"
+        "visual.generate",
+        "knowledge.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1504848743",
+      "name": "BimContour/bimcontour-viewer",
+      "url": "https://github.com/BimContour/bimcontour-viewer",
+      "summary": "Open-source 3D viewer for BIM model geometry from BimContour Storage",
+      "stars": 0,
+      "updatedAt": "2026-12-26T12:16:44Z",
+      "license": "MIT",
+      "score": 58,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
