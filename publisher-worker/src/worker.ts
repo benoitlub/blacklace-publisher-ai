@@ -1,3 +1,4 @@
+import { publisherCronPlan } from "./scheduled-cadence";
 import { editorialReviewVersion, reviewEditorialCaption } from "./editorial-caption-review";
 import { publicationVeto } from "./publication-veto";
 import { discoverBlacklaceMissions, emaStudioSource, missionStudioSource } from "./gerard-studio-mail";
@@ -5169,8 +5170,9 @@ app.get("/media/books/terra/teaser.mp4", async (c) => {
 
 export default {
   fetch: app.fetch,
-  async scheduled(event: { cron: string }, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }) {
-    if (event.cron === "37 * * * *") {
+  async scheduled(event: { cron: string; scheduledTime?: number }, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }) {
+    const plan = publisherCronPlan(event.cron, event.scheduledTime);
+    if (plan.observeLearning) {
       ctx.waitUntil((async () => {
         if (!(await isDatabaseConfigured(env))) {
           console.info("publisher-learning", { status: "database-unavailable" });
@@ -5186,8 +5188,8 @@ export default {
           recentDeliveries: cohorts.reduce((sum, row) => sum + row.recent_deliveries, 0),
         });
       })().catch(() => console.error("publisher-learning", { status: "observation-failed" })));
-      return;
     }
+    if (!plan.runTentacle) return;
     ctx.waitUntil(runTentacleCycle(env, { limit: 1 }).catch(() => {}));
     // Octopus keeps adapters in an in-memory Map that does not survive isolate
     // recycling, so the registration has to be renewed. Every cron tick is the
