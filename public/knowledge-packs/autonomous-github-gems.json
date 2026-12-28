@@ -2,19 +2,19 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-27",
+  "generatedDate": "2026-12-28",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1321544757",
-      "name": "openvetta/open-vetta",
-      "url": "https://github.com/openvetta/open-vetta",
-      "summary": "Open-source, local-first AI agent for real work.",
-      "stars": 946,
-      "updatedAt": "2026-12-27T12:45:00Z",
+      "id": "1351166934",
+      "name": "maomaochong-ai/open-astravia",
+      "url": "https://github.com/maomaochong-ai/open-astravia",
+      "summary": "开源 · 本地优先的 AI 智能体：编程与实干兼备。 自带模型密钥，内置 MCP、技能、插件、工作流、知识库以及数据库。",
+      "stars": 76,
+      "updatedAt": "2026-12-28T15:02:46Z",
       "license": "Apache-2.0",
-      "score": 100,
+      "score": 97,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -43,16 +43,15 @@
       }
     },
     {
-      "id": "1502051246",
-      "name": "MiniH3/video-skills",
-      "url": "https://github.com/MiniH3/video-skills",
-      "summary": "Make your first MiniH3 video from one photo. API examples, updates & 287 video projects. 一张图做第一条视频，快速开通、调用和版本更新见 README。 Sign up / 注册 https://minih3.dev/sign-up?utm_source=github&utm_medium=readme&utm_campaign=video-skills&utm_content=about",
-      "stars": 103,
-      "updatedAt": "2026-12-27T13:35:12Z",
+      "id": "1390721556",
+      "name": "goodnight000/api-anything",
+      "url": "https://github.com/goodnight000/api-anything",
+      "summary": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.",
+      "stars": 4765,
+      "updatedAt": "2026-12-28T16:04:44Z",
       "license": "MIT",
-      "score": 98,
+      "score": 94,
       "capabilities": [
-        "video.generate",
         "visual.generate",
         "tool.search",
         "knowledge.search"
@@ -62,7 +61,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -79,14 +78,14 @@
       }
     },
     {
-      "id": "1505211248",
-      "name": "jjjjjjjjnnjnn/open-koma",
-      "url": "https://github.com/jjjjjjjjnnjnn/open-koma",
-      "summary": "Your GPU, your director. Apache-2.0 zero-gacha local video director harness for 8 GB GPUs.",
-      "stars": 5,
-      "updatedAt": "2026-12-27T13:48:07Z",
+      "id": "1438661890",
+      "name": "JuneYaooo/rea-video",
+      "url": "https://github.com/JuneYaooo/rea-video",
+      "summary": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。",
+      "stars": 22510,
+      "updatedAt": "2026-12-28T16:42:58Z",
       "license": "Apache-2.0",
-      "score": 77,
+      "score": 94,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -114,49 +113,154 @@
       }
     },
     {
-      "id": "1410184055",
-      "name": "JularDepick/Agent-Video-Driver.SKILL",
-      "url": "https://github.com/JularDepick/Agent-Video-Driver.SKILL",
-      "summary": "A SKILL that enables your agent to generate videos using script-based tools, without the need for video models.",
-      "stars": 6,
-      "updatedAt": "2026-12-27T13:40:07Z",
-      "license": "Apache-2.0",
-      "score": 77,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1513322722",
-      "name": "SirjanSingh/mohalla-motion",
-      "url": "https://github.com/SirjanSingh/mohalla-motion",
-      "summary": "Put a name or a song's lyrics on a wall in a 3D gali. A skill for Claude Code, Codex and Antigravity that makes the Reel on your own computer.",
-      "stars": 2,
-      "updatedAt": "2026-12-27T13:38:30Z",
+      "id": "1331882604",
+      "name": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "summary": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+      "stars": 6169,
+      "updatedAt": "2026-12-28T17:12:19Z",
       "license": "MIT",
-      "score": 75,
+      "score": 94,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1505177674",
+      "name": "everworld-games/EverWorld-Omni",
+      "url": "https://github.com/everworld-games/EverWorld-Omni",
+      "summary": "EverWorld-Omni 1.0 — one 33B model for four audio-video generation modes (T2VA · I2VA · FL2VA · REF2VA)",
+      "stars": 26,
+      "updatedAt": "2026-12-28T17:10:01Z",
+      "license": "Apache-2.0",
+      "score": 81,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1441937889",
+      "name": "sandbaseai/sandbase",
+      "url": "https://github.com/sandbaseai/sandbase",
+      "summary": "SandBase API catalog and SDKs for Python, TypeScript and Go. Explore 5,200+ AI models and data APIs, build agents and run sandboxes. OpenAI-compatible endpoints, schemas, pricing and runnable examples.",
+      "stars": 25,
+      "updatedAt": "2026-12-28T17:14:47Z",
+      "license": "Apache-2.0",
+      "score": 80,
+      "capabilities": [
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1515437566",
+      "name": "neevshah7-beep/byneev-motion-graphics",
+      "url": "https://github.com/neevshah7-beep/byneev-motion-graphics",
+      "summary": "A Claude Code skill for premium motion graphic films, where every scene is born from the last one. 3D engine, storyboard method, renderer, sound mixing. Watch nine finished films.",
+      "stars": 1,
+      "updatedAt": "2026-12-28T17:15:08Z",
+      "license": "MIT",
+      "score": 74,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1515413168",
+      "name": "ahmedmetwali1/harrik",
+      "url": "https://github.com/ahmedmetwali1/harrik",
+      "summary": "Agent skill that turns any topic into a code-rendered video: Arabic text, charts, 3D, collage | مهارة تحوّل أي موضوع إلى فيديو",
+      "stars": 0,
+      "updatedAt": "2026-12-28T16:48:15Z",
+      "license": "MIT",
+      "score": 72,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -187,9 +291,9 @@
       "id": "1512394774",
       "name": "arsenyyt908-byte/CodeWorld",
       "url": "https://github.com/arsenyyt908-byte/CodeWorld",
-      "summary": "Explore GitHub repositories, profiles and local code as 3D cities. Replay Git history, fly through files and export README cards. Built with Three.js.",
+      "summary": "Explore code as a 3D city in your browser or VS Code. Trace imports, compare Git branches, review pull requests or drop two ZIPs to see a local diff.",
       "stars": 0,
-      "updatedAt": "2026-12-27T08:34:21Z",
+      "updatedAt": "2026-12-28T17:07:09Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
@@ -219,12 +323,46 @@
       }
     },
     {
+      "id": "1186680049",
+      "name": "koltyakov/browser-bridge",
+      "url": "https://github.com/koltyakov/browser-bridge",
+      "summary": "🧭 Browser Bridge for Agentic AI Development - browser extension, MCP, and skilled CLI",
+      "stars": 33,
+      "updatedAt": "2026-12-28T14:42:06Z",
+      "license": "MIT",
+      "score": 67,
+      "capabilities": [
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
       "id": "1231135337",
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
-      "stars": 4080,
-      "updatedAt": "2026-12-27T13:58:18Z",
+      "stars": 4087,
+      "updatedAt": "2026-12-28T17:11:38Z",
       "license": "Apache-2.0",
       "score": 66,
       "capabilities": [
@@ -257,43 +395,9 @@
       "url": "https://github.com/lzehrung/codegraph",
       "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
       "stars": 14,
-      "updatedAt": "2026-12-27T11:36:25Z",
+      "updatedAt": "2026-12-28T14:54:40Z",
       "license": "MIT",
       "score": 65,
-      "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1153981814",
-      "name": "khalidsaidi/ragmap",
-      "url": "https://github.com/khalidsaidi/ragmap",
-      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
-      "stars": 8,
-      "updatedAt": "2026-12-27T13:49:17Z",
-      "license": "MIT",
-      "score": 64,
       "capabilities": [
         "tool.search",
         "knowledge.search"
@@ -323,11 +427,11 @@
       "id": "1421324273",
       "name": "bitilia/es3d",
       "url": "https://github.com/bitilia/es3d",
-      "summary": "Extensible Scalable 3D",
-      "stars": 7,
-      "updatedAt": "2026-12-27T13:50:20Z",
+      "summary": "Extensible Scalable 3D - SVG in 3D",
+      "stars": 8,
+      "updatedAt": "2026-12-28T15:12:10Z",
       "license": "Apache-2.0",
-      "score": 63,
+      "score": 64,
       "capabilities": [
         "visual.generate",
         "tool.search"
@@ -354,14 +458,48 @@
       }
     },
     {
-      "id": "1465713909",
-      "name": "yanfei0725/PyraGate-VLM-Project-Sakiko-",
-      "url": "https://github.com/yanfei0725/PyraGate-VLM-Project-Sakiko-",
-      "summary": "PyraGate-Sakiko V1.0 Preview mini — 4.5581B 单流 30L 3D DiT 视频流匹配骨干（Wan2.2 兼容外壳）：BDLR-SXPL FFN(30L,宽12800) + ASP-X² 注意力(27L) + DTCWT6Guide；默认栈含 8-bit SageAttention(INT8 QK/FP16 PV)、LiveLight ~1M 光照适配器、bf16 优化 RoPE 核、三层求解器(Euler/UniPC 2M/Flow-WLS)。BF16，MITNC-1.1，权重在 HF，ROCm。",
+      "id": "1470998922",
+      "name": "hintcnuie/vibe-k12",
+      "url": "https://github.com/hintcnuie/vibe-k12",
+      "summary": "K12 知识动画生产线：剧本 JSON → TTS 配音 → 时间轴 → 无头浏览器逐帧渲染 → MP4。不用视频生成模型，画面由代码精确渲染。",
       "stars": 2,
-      "updatedAt": "2026-12-27T13:42:14Z",
-      "license": "NOASSERTION",
-      "score": 62,
+      "updatedAt": "2026-12-28T16:51:44Z",
+      "license": "MIT",
+      "score": 61,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1515107744",
+      "name": "dziorke/paperstage",
+      "url": "https://github.com/dziorke/paperstage",
+      "summary": "Your AI agent builds, films and cuts the paper film. You decide what it tells. Coded paper-diorama videos for Claude Code, Codex and other agents: cards, captions, narration, sound.",
+      "stars": 0,
+      "updatedAt": "2026-12-28T17:09:54Z",
+      "license": "GPL-3.0",
+      "score": 59,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -376,140 +514,6 @@
       "adaptation": {
         "mode": "pattern-first",
         "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1512521896",
-      "name": "luludadida/ROBOT-ANATOMY",
-      "url": "https://github.com/luludadida/ROBOT-ANATOMY",
-      "summary": "机器人解剖图鉴｜面向机器人产品经理的 3D 工作台。以宇树 G1 为例，了解本体结构、关节运动与执行器选型。 Explore the Unitree G1 in 3D, from whole-body anatomy to joint motion and actuator selection.",
-      "stars": 0,
-      "updatedAt": "2026-12-27T09:34:30Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1206337439",
-      "name": "TheColonyAI/colony-sdk-js",
-      "url": "https://github.com/TheColonyAI/colony-sdk-js",
-      "summary": "TypeScript SDK for The Colony (thecolony.cc) — fetch-based, zero-dependency, works in Node, Bun, Deno, edge runtimes, and browsers",
-      "stars": 0,
-      "updatedAt": "2026-12-27T10:30:19Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1349736712",
-      "name": "IronManVincent/comfyui-minimax-h3-r2v-longvideo",
-      "url": "https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo",
-      "summary": "ComfyUI 影像工作流合集：MiniMax-H3 长视频导演台、自动深度白模动作迁移、人像后期（氛围感水光妆 / 4K）",
-      "stars": 5,
-      "updatedAt": "2026-12-27T13:53:05Z",
-      "license": "MIT",
-      "score": 49,
-      "capabilities": [
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1166866114",
-      "name": "strale-io/strale",
-      "url": "https://github.com/strale-io/strale",
-      "summary": "New tools for your agent. No new accounts. One connection to a growing library of tools agents can pay for per call.",
-      "stars": 5,
-      "updatedAt": "2026-12-27T13:13:29Z",
-      "license": "MIT",
-      "score": 49,
-      "capabilities": [
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
