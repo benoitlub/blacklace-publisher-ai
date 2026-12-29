@@ -2,19 +2,19 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-28",
+  "generatedDate": "2026-12-29",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1351166934",
-      "name": "maomaochong-ai/open-astravia",
-      "url": "https://github.com/maomaochong-ai/open-astravia",
-      "summary": "开源 · 本地优先的 AI 智能体：编程与实干兼备。 自带模型密钥，内置 MCP、技能、插件、工作流、知识库以及数据库。",
-      "stars": 76,
-      "updatedAt": "2026-12-28T15:02:46Z",
+      "id": "1321544757",
+      "name": "openvetta/open-vetta",
+      "url": "https://github.com/openvetta/open-vetta",
+      "summary": "Open-source, local-first AI agent for real work.",
+      "stars": 966,
+      "updatedAt": "2026-12-29T14:48:09Z",
       "license": "Apache-2.0",
-      "score": 97,
+      "score": 100,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -43,15 +43,86 @@
       }
     },
     {
-      "id": "1390721556",
-      "name": "goodnight000/api-anything",
-      "url": "https://github.com/goodnight000/api-anything",
-      "summary": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.",
-      "stars": 4765,
-      "updatedAt": "2026-12-28T16:04:44Z",
-      "license": "MIT",
+      "id": "1054512829",
+      "name": "vllm-project/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "summary": "A framework for efficient model inference with omni-modality models",
+      "stars": 8687,
+      "updatedAt": "2026-12-29T15:25:47Z",
+      "license": "Apache-2.0",
       "score": 94,
       "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1224559109",
+      "name": "mrbizarro/Phosphene",
+      "url": "https://github.com/mrbizarro/Phosphene",
+      "summary": "Phosphene is a free, open-source Mac app for making AI videos, pictures, speech and songs offline. Run LTX-2.5 and MiniMax H3 (Hailuo) locally on Apple Silicon: text-to-video and image-to-video with sound, lip-sync, character LoRA training. Mac app or Pinokio. No cloud, no API key, no NVIDIA GPU. Works with Claude Code, Codex and any MCP agent.",
+      "stars": 823,
+      "updatedAt": "2026-12-29T15:27:37Z",
+      "license": "MIT",
+      "score": 89,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1509300267",
+      "name": "aivrar/rocko-talking-studio",
+      "url": "https://github.com/aivrar/rocko-talking-studio",
+      "summary": "Audio-driven lip-sync & portrait expression studio for Agent Rocko: 1-click isolated MuseTalk & LivePortrait installers, native TTS integration & VME handoff.",
+      "stars": 0,
+      "updatedAt": "2026-12-29T14:58:21Z",
+      "license": "MIT",
+      "score": 86,
+      "capabilities": [
+        "video.generate",
         "visual.generate",
         "tool.search",
         "knowledge.search"
@@ -61,112 +132,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1438661890",
-      "name": "JuneYaooo/rea-video",
-      "url": "https://github.com/JuneYaooo/rea-video",
-      "summary": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。",
-      "stars": 22510,
-      "updatedAt": "2026-12-28T16:42:58Z",
-      "license": "Apache-2.0",
-      "score": 94,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1331882604",
-      "name": "scenario-labs/skills",
-      "url": "https://github.com/scenario-labs/skills",
-      "summary": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
-      "stars": 6169,
-      "updatedAt": "2026-12-28T17:12:19Z",
-      "license": "MIT",
-      "score": 94,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1505177674",
-      "name": "everworld-games/EverWorld-Omni",
-      "url": "https://github.com/everworld-games/EverWorld-Omni",
-      "summary": "EverWorld-Omni 1.0 — one 33B model for four audio-video generation modes (T2VA · I2VA · FL2VA · REF2VA)",
-      "stars": 26,
-      "updatedAt": "2026-12-28T17:10:01Z",
-      "license": "Apache-2.0",
-      "score": 81,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -186,11 +152,11 @@
       "id": "1441937889",
       "name": "sandbaseai/sandbase",
       "url": "https://github.com/sandbaseai/sandbase",
-      "summary": "SandBase API catalog and SDKs for Python, TypeScript and Go. Explore 5,200+ AI models and data APIs, build agents and run sandboxes. OpenAI-compatible endpoints, schemas, pricing and runnable examples.",
-      "stars": 25,
-      "updatedAt": "2026-12-28T17:14:47Z",
+      "summary": "SandBase SDKs for Python, TypeScript and Go. Explore 5,200+ models and data APIs, OpenAI-compatible endpoints, pricing and code examples. Build agents and run sandboxes.",
+      "stars": 27,
+      "updatedAt": "2026-12-29T15:24:00Z",
       "license": "Apache-2.0",
-      "score": 80,
+      "score": 81,
       "capabilities": [
         "visual.generate",
         "tool.search",
@@ -218,47 +184,12 @@
       }
     },
     {
-      "id": "1515437566",
-      "name": "neevshah7-beep/byneev-motion-graphics",
-      "url": "https://github.com/neevshah7-beep/byneev-motion-graphics",
-      "summary": "A Claude Code skill for premium motion graphic films, where every scene is born from the last one. 3D engine, storyboard method, renderer, sound mixing. Watch nine finished films.",
-      "stars": 1,
-      "updatedAt": "2026-12-28T17:15:08Z",
-      "license": "MIT",
-      "score": 74,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1515413168",
-      "name": "ahmedmetwali1/harrik",
-      "url": "https://github.com/ahmedmetwali1/harrik",
-      "summary": "Agent skill that turns any topic into a code-rendered video: Arabic text, charts, 3D, collage | مهارة تحوّل أي موضوع إلى فيديو",
+      "id": "1512366409",
+      "name": "aivrar/rocko-motion-studio",
+      "url": "https://github.com/aivrar/rocko-motion-studio",
+      "summary": "Code-first 60 FPS motion graphics, explainers & launch video studio for Agent Rocko: Raea, Ashen Core, OpenMontage, Bloodshot, beat-sync timeline & VME export.",
       "stars": 0,
-      "updatedAt": "2026-12-28T16:48:15Z",
+      "updatedAt": "2026-12-29T14:58:19Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
@@ -293,7 +224,7 @@
       "url": "https://github.com/arsenyyt908-byte/CodeWorld",
       "summary": "Explore code as a 3D city in your browser or VS Code. Trace imports, compare Git branches, review pull requests or drop two ZIPs to see a local diff.",
       "stars": 0,
-      "updatedAt": "2026-12-28T17:07:09Z",
+      "updatedAt": "2026-12-29T13:00:39Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
@@ -323,24 +254,96 @@
       }
     },
     {
-      "id": "1186680049",
-      "name": "koltyakov/browser-bridge",
-      "url": "https://github.com/koltyakov/browser-bridge",
-      "summary": "🧭 Browser Bridge for Agentic AI Development - browser extension, MCP, and skilled CLI",
-      "stars": 33,
-      "updatedAt": "2026-12-28T14:42:06Z",
+      "id": "1509742324",
+      "name": "loopling-ai/seedance-api",
+      "url": "https://github.com/loopling-ai/seedance-api",
+      "summary": "Seedance API by loopling: pricing per second and cost per video (2026–2027): Seedance 2.6 from $0.1690 a second, 2.5 from $0.0775, 2.0 from $0.0541, 23% to 33% below the official price. Text to video, image to video and references, up to 4K, with sound. One API key, pay as you go, no subscription; curl, Python and Node.",
+      "stars": 0,
+      "updatedAt": "2026-12-29T14:56:22Z",
       "license": "MIT",
-      "score": 67,
+      "score": 72,
       "capabilities": [
-        "tool.search",
-        "knowledge.search"
+        "video.generate",
+        "visual.generate",
+        "tool.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "254328371",
+      "name": "NangoHQ/nango",
+      "url": "https://github.com/NangoHQ/nango",
+      "summary": "Connect your agents to 1,800+ APIs.",
+      "stars": 13574,
+      "updatedAt": "2026-12-29T14:22:04Z",
+      "license": "NOASSERTION",
+      "score": 67,
+      "capabilities": [
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [
+        "license-review-required"
+      ],
+      "decision": "needs-review",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1333091000",
+      "name": "dream-num/univer-cli",
+      "url": "https://github.com/dream-num/univer-cli",
+      "summary": "An open-source Office CLI for AI agents built with Univer Office SDK. Create, edit, and verify spreadsheets, docs, slides, relational tables, and canvases. Local-first, with agent skills, isolated drafts, and visual review.",
+      "stars": 23,
+      "updatedAt": "2026-12-29T12:41:30Z",
+      "license": "Apache-2.0",
+      "score": 66,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -361,8 +364,8 @@
       "name": "strukto-ai/mirage",
       "url": "https://github.com/strukto-ai/mirage",
       "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
-      "stars": 4087,
-      "updatedAt": "2026-12-28T17:11:38Z",
+      "stars": 4088,
+      "updatedAt": "2026-12-29T15:26:56Z",
       "license": "Apache-2.0",
       "score": 66,
       "capabilities": [
@@ -395,7 +398,7 @@
       "url": "https://github.com/lzehrung/codegraph",
       "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
       "stars": 14,
-      "updatedAt": "2026-12-28T14:54:40Z",
+      "updatedAt": "2026-12-29T14:59:51Z",
       "license": "MIT",
       "score": 65,
       "capabilities": [
@@ -429,7 +432,7 @@
       "url": "https://github.com/bitilia/es3d",
       "summary": "Extensible Scalable 3D - SVG in 3D",
       "stars": 8,
-      "updatedAt": "2026-12-28T15:12:10Z",
+      "updatedAt": "2026-12-29T14:02:34Z",
       "license": "Apache-2.0",
       "score": 64,
       "capabilities": [
@@ -458,24 +461,24 @@
       }
     },
     {
-      "id": "1470998922",
-      "name": "hintcnuie/vibe-k12",
-      "url": "https://github.com/hintcnuie/vibe-k12",
-      "summary": "K12 知识动画生产线：剧本 JSON → TTS 配音 → 时间轴 → 无头浏览器逐帧渲染 → MP4。不用视频生成模型，画面由代码精确渲染。",
-      "stars": 2,
-      "updatedAt": "2026-12-28T16:51:44Z",
+      "id": "1153981814",
+      "name": "khalidsaidi/ragmap",
+      "url": "https://github.com/khalidsaidi/ragmap",
+      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
+      "stars": 8,
+      "updatedAt": "2026-12-29T15:25:00Z",
       "license": "MIT",
-      "score": 61,
+      "score": 64,
       "capabilities": [
-        "visual.generate",
-        "tool.search"
+        "tool.search",
+        "knowledge.search"
       ],
       "riskFlags": [],
       "decision": "candidate",
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -492,13 +495,13 @@
       }
     },
     {
-      "id": "1515107744",
-      "name": "dziorke/paperstage",
-      "url": "https://github.com/dziorke/paperstage",
-      "summary": "Your AI agent builds, films and cuts the paper film. You decide what it tells. Coded paper-diorama videos for Claude Code, Codex and other agents: cards, captions, narration, sound.",
+      "id": "1513276884",
+      "name": "goyaljai/one-minute-edge",
+      "url": "https://github.com/goyaljai/one-minute-edge",
+      "summary": "Self-hosted educational video studio with agent-led scripting, Hinglish narration, Remotion animation and review of rendered MP4s.",
       "stars": 0,
-      "updatedAt": "2026-12-28T17:09:54Z",
-      "license": "GPL-3.0",
+      "updatedAt": "2026-12-29T15:23:42Z",
+      "license": "UNKNOWN",
       "score": 59,
       "capabilities": [
         "video.generate",
