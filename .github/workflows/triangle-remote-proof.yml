@@ -1,0 +1,25 @@
+name: One private Publisher creative proof
+on:
+  push:
+    branches: ['proof/triangle-remote-publisher-20261229']
+    paths: ['proof/triangle-remote-job.json']
+permissions:
+  contents: read
+jobs:
+  relay:
+    if: github.repository == 'benoitlub/blacklace-publisher-ai' && github.ref == 'refs/heads/proof/triangle-remote-publisher-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test scripts/test-request-shared-creative.mjs
+      - run: node scripts/request-shared-creative.mjs proof/triangle-remote-job.json
+      - name: Submit the authorized private request if a relay exists
+        env:
+          METAVERSE_CREATOR_PUSH_TOKEN: ${{ secrets.METAVERSE_CREATOR_PUSH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$METAVERSE_CREATOR_PUSH_TOKEN" ]]; then echo "No direct authorized private route; no submission"; exit 1; fi
+          node scripts/request-shared-creative.mjs proof/triangle-remote-job.json --submit

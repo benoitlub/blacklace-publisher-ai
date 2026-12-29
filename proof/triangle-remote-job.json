@@ -1,0 +1,16 @@
+{
+  "contract": "shared-creative-geometry-v1",
+  "id": "publisher-auto-proof-20261229",
+  "origin": "blacklace-publisher-ai",
+  "capability": "geometry.audio-sculpture",
+  "visibility": "private",
+  "publicationEnabled": false,
+  "maxPaidSpend": 0,
+  "inputs": [
+    {
+      "role": "audio",
+      "path": "studio/creative-inputs/publisher-auto-proof-20261229/pulse.wav",
+      "sha256": "57c668958137a4f4cb5cf59b8a85073795d2f08a44ca6016742414f68f7aab65"
+    }
+  ]
+}
