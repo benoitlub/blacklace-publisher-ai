@@ -44,6 +44,34 @@
         "Browser validation pending",
         "No live Octopus adapter"
       ]
+    },
+    {
+      "id": "shared-triangle-creative-passes",
+      "capabilities": [
+        "geometry.sculta",
+        "geometry.sculta-finished",
+        "geometry.finish-pbr",
+        "geometry.audio-sculpture",
+        "geometry.pointcloud",
+        "scene.material-pass"
+      ],
+      "cost": {
+        "kind": "free-local-executor",
+        "incrementalApiCostEur": 0
+      },
+      "license": "Sculta MIT; Blender GPL; original local adapters",
+      "runtime": "private authorized local/CI relay",
+      "status": "tested",
+      "evidence": [
+        "https://github.com/benoitlub/metaverse-creator/pull/137"
+      ],
+      "implementation": "scripts/request-shared-creative.mjs",
+      "limitations": [
+        "Local actual outputs verified; remote production dispatch unverified",
+        "Existing authorized private relay and free quota required",
+        "No automatic publication or transfer of private creative works",
+        "Animation authoring and rig generation separate"
+      ]
     }
   ]
 }
