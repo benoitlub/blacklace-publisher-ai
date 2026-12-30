@@ -1,6 +1,11 @@
 name: Publisher site agent audit
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/site-agent-audit.mjs
+      - scripts/site-agent-audit.test.mjs
+      - .github/workflows/publisher-site-agent-audit.yml
   schedule:
     - cron: "30 8 * * 1"
 permissions:
@@ -10,9 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test audit with offline fixtures
+        run: node --test scripts/site-agent-audit.test.mjs
       - name: Audit public portal (read-only)
+        if: github.event_name != 'pull_request'
         run: node scripts/site-agent-audit.mjs https://benoitlub.github.io/prohibited-portal/ --out=publisher-site-agent-audit.json
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: publisher-site-agent-audit
           path: publisher-site-agent-audit.json
