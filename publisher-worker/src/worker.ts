@@ -13,6 +13,8 @@ import { generateMistralImage, downloadMistralImage, MistralImageError } from ".
 import { candidatureAddress, candidatureId, candidatureRevision, GERARD_GMAIL, gmailCandidatureReceipt, parseCandidatureMail } from "./candidature-mail";
 import { verifyPoulpeOwner } from "./poulpe-google-owner";
 import { verifyGerardGithubOidc } from "./gerard-github-oidc";
+import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNewsletterEdition,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
+import {newsletterStore} from "./blacklace-newsletter-db";
 import { readGarden } from "./garden-readonly";
 import { writeAcquisitionReview } from "./notion-client-acquisition";
 import { discoverBusinessTools, executeBusinessSearch, executeLinkedInJobSearch } from "./composio-discovery";
@@ -105,6 +107,10 @@ type Env = {
   METRICOOL_EXECUTION_TOKEN?: string | SecretsStoreSecret;
   METRICOOL_PUBLISHING_ENABLED?: string;
   DATABASE_URL?: string | SecretsStoreSecret;
+  BLACKLACE_NEWSLETTER_MANAGE?: string;
+  BLACKLACE_NEWSLETTER_ACCEPTING?: string;
+  BLACKLACE_NEWSLETTER_DELIVERY?: string;
+  BLACKLACE_NEWSLETTER_APPROVED_ISSUE?: string;
   GITHUB_TOKEN?: string | SecretsStoreSecret;
   NOTION_API_KEY?: string | SecretsStoreSecret;
   NOTION_DATABASE_ID?: string;
@@ -1334,6 +1340,75 @@ async function findGerardGmail(env: Env) {
   }
   return { matches: verified.size, connection: verified.size === 1 ? [...verified.values()][0] : null };
 }
+
+
+// Newsletter is a deliberately distinct, private consent list. Existing Gérard
+// OAuth/OIDC sender only; the general outreach route CCs Benoît and is not used.
+function blacklaceNewsletterFlags(env:Env){
+  return {manage:env.BLACKLACE_NEWSLETTER_MANAGE,accepting:env.BLACKLACE_NEWSLETTER_ACCEPTING,
+    delivery:env.BLACKLACE_NEWSLETTER_DELIVERY,approvedIssue:env.BLACKLACE_NEWSLETTER_APPROVED_ISSUE};
+}
+app.get("/api/blacklace-newsletter/status",async c=>{
+  c.header("Cache-Control","no-store");c.header("Vary","Origin");
+  if(c.req.header("Origin")!==NEWSLETTER_ORIGIN)return c.json({status:"forbidden"},403);
+  c.header("Access-Control-Allow-Origin",NEWSLETTER_ORIGIN);
+  const state=newsletterStatus(blacklaceNewsletterFlags(c.env));
+  if(state.status!=="accepting")return c.json({status:"closed"},503);
+  // Only after explicit activation; establish that the isolated schema exists.
+  try{
+    const sql=await getSql(c.env);
+    await sql`SELECT 1 FROM blacklace_newsletter_contacts LIMIT 1`;
+    return c.json({status:state.status,consentVersion:state.consentVersion});
+  }catch{return c.json({status:"unavailable"},503);}
+});
+app.post("/api/blacklace-newsletter/:action",async c=>{
+  c.header("Cache-Control","no-store");c.header("Vary","Origin");
+  if(c.req.header("Origin")!==NEWSLETTER_ORIGIN)return c.json({status:"forbidden"},403);
+  c.header("Access-Control-Allow-Origin",NEWSLETTER_ORIGIN);
+  const action=c.req.param("action"),flags=blacklaceNewsletterFlags(c.env);
+  if(!["request","confirm","unsubscribe"].includes(action))return c.json({status:"unknown-action"},404);
+  if(flags.manage!=="enabled"||(action==="request"&&newsletterStatus(flags).status!=="accepting"))return c.json({status:"closed"},503);
+  const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"invalid-request"},400);
+  let input:unknown;try{input=JSON.parse(raw);}catch{return c.json({status:"invalid-request"},400);}
+  try{
+    const store=newsletterStore(await getSql(c.env));
+    const r=await newsletterPublicAction(action,input,flags,store);
+    return c.json({status:r.status},r.http);
+  }catch{return c.json({status:"unavailable"},503);}
+});
+app.post("/api/gerard/newsletter/dispatch",async c=>{
+  c.header("Cache-Control","no-store");c.header("Vary","Authorization");
+  const flags=blacklaceNewsletterFlags(c.env);
+  // Closed by default and before 1 January. Existing trusted runtime identity,
+  // not a new token, not an arbitrary recipient or campaign supplied by caller.
+  if(!newsletterDeliveryReady(flags))return c.json({status:"closed"},503);
+  const provided=c.req.header("Authorization")?.replace(/^Bearer\s+/i,"")??"";
+  if(!(await verifyGerardGithubOidc(provided,"runtime-send")))return c.json({status:"unauthorized"},401);
+  const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"invalid-request"},400);
+  let input:Record<string,unknown>;try{input=asRecord(JSON.parse(raw));}catch{return c.json({status:"invalid-request"},400);}
+  const mode=input.mode;
+  if(mode!=="confirmation"&&mode!=="issue")return c.json({status:"invalid-request"},400);
+  if(Object.keys(input).some(k=>!["mode","issueId"].includes(k)))return c.json({status:"invalid-request"},400);
+  if(mode==="issue"&&!approvedNewsletterEdition(flags,input.issueId))return c.json({status:"edition-not-approved-or-expired"},409);
+  try{
+    const store=newsletterStore(await getSql(c.env));
+    const {connection}=await findGerardGmail(c.env);
+    if(!connection)return c.json({status:"gmail-sender-unverified"},503);
+    const send:NewsletterSender=async mail=>{
+      // Send exactly one email to the database-selected address. No CC/BCC,
+      // no prospecting, no generic Gmail route, no automatic uncertain retries.
+      const result=await executeComposioTool(c.env,{
+        toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:connection.account.id,userId:connection.userId,
+        apiKeyOverride:connection.projectKey,timeoutMs:20000,
+        arguments:{user_id:"me",recipient_email:mail.recipientEmail,subject:mail.subject,body:mail.body,is_html:false}
+      });
+      return gmailCandidatureReceipt(result);
+    };
+    const r=mode==="confirmation"?await newsletterProcessOneConfirmation(flags,store,send):
+      await newsletterDeliverOne(flags,input.issueId,store,send);
+    return c.json({status:r.status},r.http);
+  }catch{return c.json({status:"unavailable"},503);}
+});
 
 // Gérard's autonomous outreach transport. GitHub OIDC binds this route to the
 // scheduled Gérard runtime on main. Every message includes Benoît in CC;
