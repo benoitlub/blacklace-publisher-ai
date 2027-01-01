@@ -116,7 +116,7 @@ export async function newsletterDeliverOne(flags:NewsletterFlags,issueId:unknown
   if(!claim)return response("no-eligible-or-cap");
   // No recipient comes from the caller. Re-check the active opt-in immediately before delivery.
   if(!await store.isConfirmed(claim.id))return response("consent-withdrawn");
-  const receipt=await send("format" in issue&&issue.format==="html"
+  const receipt=await send(issue.id===ILLUSTRATED_GAZETTE_ID
    ? {recipientEmail:claim.email,subject:issue.subject,body:renderIllustratedGazette(link("unsubscribe",unsub)),isHtml:true}
    : {recipientEmail:claim.email,subject:issue.subject,body:issue.body+"\n\nVous recevez cette Gazette après confirmation de votre abonnement. Désinscription : "+link("unsubscribe",unsub)});
   if(!validReceipt(receipt)){await store.finishIssue(claim.id,issue.id,null);return response("delivery-unknown-no-retry",502);}
