@@ -1471,13 +1471,17 @@ app.post("/api/gerard/newsletter/dispatch",async c=>{
     }else if(!approvedIssue||!await hasEligibleNewsletterIssue(sql,approvedIssue.id))return c.json({status:"no-eligible-or-cap"});
     const store=newsletterStore(sql);
     // Preserve the established confirmation path. For v2, lookup only inside
-    // send(), after the atomic claim and fresh consent check, even on a race.
-    const connection=mode==="confirmation"?(await findGerardGmail(c.env)).connection:null;
+    // prepareIssueSender(), after the atomic claim and fresh consent check.
+    let connection=mode==="confirmation"?(await findGerardGmail(c.env)).connection:null;
     if(mode==="confirmation"&&!connection)return c.json({status:"gmail-sender-unverified"},503);
+    const prepareIssueSender=async()=>{
+      connection=(await findGerardGmail(c.env)).connection;
+      if(!connection)throw Error("gmail-sender-unverified");
+    };
     const send:NewsletterSender=async mail=>{
       // Send exactly one email to the database-selected address. No CC/BCC,
       // no prospecting, no generic Gmail route, no automatic uncertain retries.
-      const ready=connection??(await findGerardGmail(c.env)).connection;
+      const ready=connection;
       if(!ready)throw Error("gmail-sender-unverified");
       const result=await executeComposioTool(c.env,{
         toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:ready.account.id,userId:ready.userId,
@@ -1487,7 +1491,7 @@ app.post("/api/gerard/newsletter/dispatch",async c=>{
       return gmailCandidatureReceipt(result);
     };
     const r=mode==="confirmation"?await newsletterProcessOneConfirmation(flags,store,send):
-      await newsletterDeliverOne(flags,input.issueId,store,send);
+      await newsletterDeliverOne(flags,input.issueId,store,send,Date.now(),prepareIssueSender);
     return c.json({status:r.status},r.http);
   }catch{return c.json({status:"unavailable"},503);}
 });
