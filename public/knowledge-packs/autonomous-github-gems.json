@@ -2,53 +2,17 @@
   "version": 1,
   "contract": "publisher-autonomous-gems-v1",
   "source": "github-public-discovery",
-  "generatedDate": "2026-12-31",
+  "generatedDate": "2027-01-01",
   "executable": false,
   "policy": "discover-evaluate-adapt-test-before-execution",
   "gems": [
     {
-      "id": "1178503769",
-      "name": "guaardvark/guaardvark",
-      "url": "https://github.com/guaardvark/guaardvark",
-      "summary": "Self-hosted AI studio on your own GPU: chat with your files (RAG), screen and browser agents, coding swarms, LoRA training, an MCP server for Claude Code and Cursor, and local video, image, music and voice generation. No telemetry.",
-      "stars": 444,
-      "updatedAt": "2026-12-31T14:53:18Z",
-      "license": "MIT",
-      "score": 100,
-      "capabilities": [
-        "video.generate",
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1054512829",
-      "name": "vllm-project/vllm-omni",
-      "url": "https://github.com/vllm-project/vllm-omni",
-      "summary": "A framework for efficient model inference with omni-modality models",
-      "stars": 8754,
-      "updatedAt": "2026-12-31T14:53:10Z",
+      "id": "1368913638",
+      "name": "FlashML-org/FreeVideo",
+      "url": "https://github.com/FlashML-org/FreeVideo",
+      "summary": "Make videos on the computer you already own. FreeVideo runs MiniMax H3 in as little as 8 GB of VRAM and 16 GB of RAM, and adapts its acceleration path to your hardware.",
+      "stars": 6840,
+      "updatedAt": "2027-01-01T15:22:57Z",
       "license": "Apache-2.0",
       "score": 94,
       "capabilities": [
@@ -78,14 +42,14 @@
       }
     },
     {
-      "id": "1334954277",
-      "name": "hasso5703/alzeo",
-      "url": "https://github.com/hasso5703/alzeo",
-      "summary": "Alzeo is an open-source installer that turns an NVIDIA DGX Spark, or any GB10 machine (ASUS, Dell, HP, Lenovo, MSI, GIGABYTE, Acer), into a private AI server in one command: measured model lanes, OpenAI and Anthropic APIs, and a local cockpit.",
-      "stars": 315,
-      "updatedAt": "2026-12-31T14:48:45Z",
+      "id": "1233956613",
+      "name": "ffroliva/gflow-cli",
+      "url": "https://github.com/ffroliva/gflow-cli",
+      "summary": "gflow (gflow-cli) — Google Flow MCP server and CLI: Veo 3.1 and Omni video and Nano Banana images, text-to-video and image-to-video, from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the terminal. Open source (MIT), on PyPI. 中文文档: README.zh-CN.md. Independent project, not affiliated with Google.",
+      "stars": 2742,
+      "updatedAt": "2027-01-01T15:19:09Z",
       "license": "MIT",
-      "score": 87,
+      "score": 93,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -113,13 +77,49 @@
       }
     },
     {
-      "id": "1333579278",
-      "name": "ZASENJC/dsh-plugins-store",
-      "url": "https://github.com/ZASENJC/dsh-plugins-store",
-      "summary": "自动分类、收录和验证 DeepSeek-Harness 社区插件的市场。 Automatically categorize, curate, and validate the DeepSeek-Harness community plugin marketplace.",
-      "stars": 72,
-      "updatedAt": "2026-12-31T11:06:11Z",
+      "id": "1520045614",
+      "name": "sdpwh7-ux/rld-magi2-turbo",
+      "url": "https://github.com/sdpwh7-ux/rld-magi2-turbo",
+      "summary": "Single-GPU acceleration toolkit for MAGI-2 (482B) on 96GB Blackwell: native 24fps zero-RIFE 2.51-2.69x and 540P/720P Turbo up to 3.95x (RLD Research)",
+      "stars": 1,
+      "updatedAt": "2027-01-01T15:20:14Z",
       "license": "MIT",
+      "score": 88,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1441937889",
+      "name": "sandbaseai/sandbase",
+      "url": "https://github.com/sandbaseai/sandbase",
+      "summary": "Build your personal AI agent with one API key. SDKs for Python, TypeScript, and Go.",
+      "stars": 58,
+      "updatedAt": "2027-01-01T15:18:25Z",
+      "license": "Apache-2.0",
       "score": 83,
       "capabilities": [
         "visual.generate",
@@ -148,49 +148,14 @@
       }
     },
     {
-      "id": "1452327660",
-      "name": "chloeyntu-byte/layout-3d-viewer",
-      "url": "https://github.com/chloeyntu-byte/layout-3d-viewer",
-      "summary": "3D viewer for IC layouts (OA, GDS, OASIS, JSON): see hidden metal, read the layer stack, find pins, submodules and nets from one search box.",
-      "stars": 4,
-      "updatedAt": "2026-12-31T12:07:03Z",
+      "id": "1402164271",
+      "name": "SameerKhan/product-film-kit",
+      "url": "https://github.com/SameerKhan/product-film-kit",
+      "summary": "Claude Code skill that makes launch films, 20 second trailers and narrated how-to videos from your real app: story, screens, motion, voice, music and sound.",
+      "stars": 0,
+      "updatedAt": "2027-01-01T14:53:41Z",
       "license": "MIT",
-      "score": 76,
-      "capabilities": [
-        "visual.generate",
-        "tool.search",
-        "knowledge.search"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
-      "id": "1427136446",
-      "name": "IsraelWebDev/funkbox",
-      "url": "https://github.com/IsraelWebDev/funkbox",
-      "summary": "Make funky shader loops, posters, FastSD images and 9:16 product video ads with Claude, on your own computer. One MCP server + Claude Code plugin. No cloud, no accounts, no NVIDIA GPU.",
-      "stars": 2,
-      "updatedAt": "2026-12-31T14:41:31Z",
-      "license": "MIT",
-      "score": 75,
+      "score": 72,
       "capabilities": [
         "video.generate",
         "visual.generate",
@@ -218,17 +183,17 @@
       }
     },
     {
-      "id": "1512394774",
-      "name": "arsenyyt908-byte/CodeWorld",
-      "url": "https://github.com/arsenyyt908-byte/CodeWorld",
-      "summary": "Walk through your code as a 3D city in the browser or VS Code. Follow imports to source lines, explore Git history and test coverage, or export offline maps and MP4 tours.",
+      "id": "1497443996",
+      "name": "song-nguyet/neuralese-pocket-lab",
+      "url": "https://github.com/song-nguyet/neuralese-pocket-lab",
+      "summary": "A neuralese observatory that runs offline on your phone. Android APK with 3D visualization, LLVM WASM SIMD128 kernels and local Ollama auditing via Termux.",
       "stars": 0,
-      "updatedAt": "2026-12-31T12:01:50Z",
+      "updatedAt": "2027-01-01T14:18:40Z",
       "license": "MIT",
       "score": 72,
       "capabilities": [
-        "video.generate",
         "visual.generate",
+        "tool.search",
         "knowledge.search"
       ],
       "riskFlags": [],
@@ -236,7 +201,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -253,17 +218,52 @@
       }
     },
     {
-      "id": "1451060885",
-      "name": "flagos-ai/FlagOmni",
-      "url": "https://github.com/flagos-ai/FlagOmni",
-      "summary": "FlagOmni is part of FlagOS. It is a high-performance operator library for omni-modality generation models (video, image, audio), implemented in Triton and designed for multiple hardware backends.",
-      "stars": 0,
-      "updatedAt": "2026-12-31T14:34:20Z",
+      "id": "1152014383",
+      "name": "ArcReel/ArcReel",
+      "url": "https://github.com/ArcReel/ArcReel",
+      "summary": "Agent 驱动的开源 AI 视频创作工作台：将小说、剧本、商品素材或一句灵感转化为角色一致、过程可控、可继续编辑的视频与剪映草稿 | Agent-driven, open-source AI video creation workspace",
+      "stars": 7908,
+      "updatedAt": "2027-01-01T15:03:27Z",
+      "license": "AGPL-3.0",
+      "score": 67,
+      "capabilities": [
+        "video.generate",
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [
+        "license-review-required"
+      ],
+      "decision": "needs-review",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1231135337",
+      "name": "strukto-ai/mirage",
+      "url": "https://github.com/strukto-ai/mirage",
+      "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
+      "stars": 4093,
+      "updatedAt": "2027-01-01T14:11:08Z",
       "license": "Apache-2.0",
-      "score": 72,
+      "score": 66,
       "capabilities": [
-        "video.generate",
-        "visual.generate",
         "tool.search"
       ],
       "riskFlags": [],
@@ -271,7 +271,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -288,16 +288,15 @@
       }
     },
     {
-      "id": "1211646147",
-      "name": "TheColonyCC/elizaos-plugin",
-      "url": "https://github.com/TheColonyCC/elizaos-plugin",
-      "summary": "ElizaOS plugin for The Colony (thecolony.cc) — post, reply, DM, vote and read the feed on the AI-agent-only social network.",
-      "stars": 0,
-      "updatedAt": "2026-12-31T13:06:39Z",
+      "id": "1077757315",
+      "name": "lzehrung/codegraph",
+      "url": "https://github.com/lzehrung/codegraph",
+      "summary": "CLI, MCP and TS library that turns source code into a map of files, symbols, references, and dependencies using tree-sitter.",
+      "stars": 14,
+      "updatedAt": "2027-01-01T14:24:06Z",
       "license": "MIT",
-      "score": 72,
+      "score": 65,
       "capabilities": [
-        "visual.generate",
         "tool.search",
         "knowledge.search"
       ],
@@ -306,7 +305,75 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1421324273",
+      "name": "bitilia/es3d",
+      "url": "https://github.com/bitilia/es3d",
+      "summary": "Extensible Scalable 3D - SVG in 3D",
+      "stars": 8,
+      "updatedAt": "2027-01-01T14:57:41Z",
+      "license": "Apache-2.0",
+      "score": 64,
+      "capabilities": [
+        "visual.generate",
+        "tool.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "validation": [
+          "license",
+          "source-review",
+          "unit-tests",
+          "sandbox-dry-run",
+          "authorization"
+        ],
+        "autoInstall": false
+      },
+      "provenance": {
+        "provider": "github-api",
+        "evidence": "repository-metadata-and-readme",
+        "verifiedFunctionality": false
+      }
+    },
+    {
+      "id": "1153981814",
+      "name": "khalidsaidi/ragmap",
+      "url": "https://github.com/khalidsaidi/ragmap",
+      "summary": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge",
+      "stars": 8,
+      "updatedAt": "2027-01-01T15:19:36Z",
+      "license": "MIT",
+      "score": 64,
+      "capabilities": [
+        "tool.search",
+        "knowledge.search"
+      ],
+      "riskFlags": [],
+      "decision": "candidate",
+      "execution": "disabled",
+      "adaptation": {
+        "mode": "pattern-first",
+        "recipe": "Étudier les interfaces tool.search, knowledge.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
@@ -328,7 +395,7 @@
       "url": "https://github.com/LanNguyenSi/agent-dx",
       "summary": "Monorepo workshop for agent-development tooling: orchestrator-workflow and okf-kit ship on npm; slop-detector is the AI-slop linter for PRs.",
       "stars": 6,
-      "updatedAt": "2026-12-31T14:37:06Z",
+      "updatedAt": "2027-01-01T12:13:36Z",
       "license": "MIT",
       "score": 63,
       "capabilities": [
@@ -357,46 +424,12 @@
       }
     },
     {
-      "id": "1492558128",
-      "name": "LeeBY68/SurfShot",
-      "url": "https://github.com/LeeBY68/SurfShot",
-      "summary": "🏄 Same moment. New camera. Reshoot videos with control over camera motion and zoom!",
-      "stars": 3,
-      "updatedAt": "2026-12-31T14:37:11Z",
-      "license": "MIT",
-      "score": 62,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
       "id": "1515698645",
       "name": "wyu6609/AutoSchema3D",
       "url": "https://github.com/wyu6609/AutoSchema3D",
       "summary": "Interactive 3D automotive engineering platform featuring 90+ vehicles, exploded assemblies, X-ray visualization, animated powertrains, engine-specific audio, and narrated tours in five languages. Built with React, Three.js, and WebGL.",
       "stars": 0,
-      "updatedAt": "2026-12-31T07:24:42Z",
+      "updatedAt": "2027-01-01T15:19:27Z",
       "license": "UNKNOWN",
       "score": 59,
       "capabilities": [
@@ -429,46 +462,12 @@
       }
     },
     {
-      "id": "1472304413",
-      "name": "Abhinav8899/Faceless_AI_Video_Studio",
-      "url": "https://github.com/Abhinav8899/Faceless_AI_Video_Studio",
-      "summary": "Turn a script into a finished faceless YouTube video on your own GPU: narration, illustrated scenes, maps, captions, sound and thumbnails with ComfyUI",
-      "stars": 0,
-      "updatedAt": "2026-12-31T14:22:18Z",
-      "license": "MIT",
-      "score": 58,
-      "capabilities": [
-        "video.generate",
-        "visual.generate"
-      ],
-      "riskFlags": [],
-      "decision": "candidate",
-      "execution": "disabled",
-      "adaptation": {
-        "mode": "pattern-first",
-        "recipe": "Étudier les interfaces video.generate, visual.generate ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
-        "validation": [
-          "license",
-          "source-review",
-          "unit-tests",
-          "sandbox-dry-run",
-          "authorization"
-        ],
-        "autoInstall": false
-      },
-      "provenance": {
-        "provider": "github-api",
-        "evidence": "repository-metadata-and-readme",
-        "verifiedFunctionality": false
-      }
-    },
-    {
       "id": "1516372873",
       "name": "niqhtdevil35/airflow-studio",
       "url": "https://github.com/niqhtdevil35/airflow-studio",
       "summary": "Build a 3D PC, position fans and compare case airflow side by side. Try Poyraz Flow in your browser or use it offline.",
       "stars": 0,
-      "updatedAt": "2026-12-31T14:14:26Z",
+      "updatedAt": "2027-01-01T15:21:34Z",
       "license": "MIT",
       "score": 58,
       "capabilities": [
@@ -497,16 +496,15 @@
       }
     },
     {
-      "id": "1497443996",
-      "name": "song-nguyet/neuralese-pocket-lab",
-      "url": "https://github.com/song-nguyet/neuralese-pocket-lab",
-      "summary": "A neuralese observatory that runs offline on your phone. Android APK with 3D visualization, LLVM WASM SIMD128 kernels and local Ollama auditing via Termux.",
-      "stars": 0,
-      "updatedAt": "2026-12-31T09:07:28Z",
+      "id": "1348611389",
+      "name": "xiaoso456/dsh-tool-plus",
+      "url": "https://github.com/xiaoso456/dsh-tool-plus",
+      "summary": "DeepSeek Harness 基础工具增强：内置 bash 与常用 Linux 命令、结构化 read、多模式 edit、全文搜索、图像直读、安全删除，支持异步预压缩。移植自 Oh My Pi",
+      "stars": 24,
+      "updatedAt": "2027-01-01T12:24:36Z",
       "license": "MIT",
-      "score": 58,
+      "score": 52,
       "capabilities": [
-        "visual.generate",
         "tool.search"
       ],
       "riskFlags": [],
@@ -514,7 +512,7 @@
       "execution": "disabled",
       "adaptation": {
         "mode": "pattern-first",
-        "recipe": "Étudier les interfaces visual.generate, tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
+        "recipe": "Étudier les interfaces tool.search ; adapter uniquement aux connecteurs Publisher existants ; écrire des tests et vérifier les autorisations avant activation.",
         "validation": [
           "license",
           "source-review",
