@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {ownerTestReady} from "../blacklace-newsletter-owner-test.ts";
-import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,newsletterGmailArguments,type NewsletterMail,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
+import {ILLUSTRATED_GAZETTE_ID,ILLUSTRATED_GAZETTE_IMAGES,renderIllustratedGazette} from "../blacklace-gazette-illustrated.ts";
 const now=MAIL_NOT_BEFORE+1000,issue="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:issue};
 class Fixture implements NewsletterStore {
@@ -99,4 +100,47 @@ test("tracked Wrangler acceptance requires DOI, never sends on request, no issue
  assert.equal((await newsletterProcessOneConfirmation(rollout,store,neverSend,now)).status,"no-eligible-or-cap");
  assert.equal((await newsletterPublicAction("unsubscribe",{token},{...rollout,accepting:"disabled",delivery:"disabled"},store,now)).status,"unsubscribed");
  assert.equal(store.email,"");
+});
+
+test("illustrated v2 requires its own approval and exact Gmail HTML contract; ordinary confirmations stay plain",async()=>{
+ const store=new Fixture(),mails:NewsletterMail[]=[];
+ const send=async(mail:NewsletterMail)=>{mails.push(mail);return "gmail-fixture-html";};
+ const v2flags={...flags,approvedIssue:ILLUSTRATED_GAZETTE_ID};
+ await newsletterPublicAction("request",request,v2flags,store,now);
+ assert.equal((await newsletterDeliverOne(flags,ILLUSTRATED_GAZETTE_ID,store,send,now)).status,"edition-not-approved-or-expired");
+ assert.equal((await newsletterDeliverOne({...v2flags,approvedIssue:undefined},ILLUSTRATED_GAZETTE_ID,store,send,now)).status,"edition-not-approved-or-expired");
+ assert.equal((await newsletterDeliverOne(v2flags,issue,store,send,now)).status,"edition-not-approved-or-expired");
+ assert.equal((await newsletterDeliverOne(v2flags,ILLUSTRATED_GAZETTE_ID,store,send,now)).status,"no-eligible-or-cap");
+ assert.equal(mails.length,0);
+ assert.equal((await newsletterProcessOneConfirmation(v2flags,store,send,now)).status,"confirmation-sent");
+ const plain=newsletterGmailArguments(mails[0]);
+ assert.deepEqual(Object.keys(plain).sort(),["body","is_html","recipient_email","subject","user_id"]);
+ assert.equal(plain.is_html,false);
+ const token=mails[0].body.match(/#confirm=([a-f0-9]{64})/)?.[1];assert.ok(token);
+ assert.equal((await newsletterPublicAction("confirm",{token},v2flags,store,now)).status,"confirmed");
+ assert.equal((await newsletterDeliverOne(v2flags,ILLUSTRATED_GAZETTE_ID,store,send,now)).status,"sent");
+ assert.equal(mails.length,2);
+ const html=newsletterGmailArguments(mails[1]);
+ assert.deepEqual(Object.keys(html).sort(),["body","include_signature","is_html","recipient_email","subject","user_id"]);
+ assert.equal(html.is_html,true);assert.equal(html.include_signature,false);assert.equal(html.recipient_email,"fixture@example.invalid");
+ assert.equal((await newsletterDeliverOne(v2flags,ILLUSTRATED_GAZETTE_ID,store,send,now)).status,"no-eligible-or-cap");
+ const unsub=html.body.match(/#unsubscribe=([a-f0-9]{64})/)?.[1];assert.ok(unsub);
+ assert.equal((await newsletterPublicAction("unsubscribe",{token:unsub},v2flags,store,now)).status,"unsubscribed");
+ assert.equal(store.email,"");assert.equal(mails.length,2);
+});
+
+test("v2 markup uses three fixed public JPEG images, meaningful captions and no tracking or individual asset URLs",()=>{
+ const mockUnsubscribe="https://benoitlub.github.io/blacklace-echo/newsletter/#unsubscribe="+"c".repeat(64);
+ const secondUnsubscribe=mockUnsubscribe.replace(/c{64}$/,"d".repeat(64));
+ const html=renderIllustratedGazette(mockUnsubscribe);
+ const images=[...html.matchAll(/<img src="([^"]+)" width="552" height="(\d+)" alt="([^"]+)"/g)];
+ assert.equal(images.length,3);
+ assert.deepEqual(images.map(m=>m[1]),Object.values(ILLUSTRATED_GAZETTE_IMAGES).map(a=>a.src));
+ assert.deepEqual(images.map(m=>m[3]),Object.values(ILLUSTRATED_GAZETTE_IMAGES).map(a=>a.alt));
+ for(const image of images){assert.ok(Number(image[2])>=300);assert.match(image[1],/^https:\/\/benoitlub\.github\.io\/blacklace-echo\/newsletter\/images\/[a-z]+\.jpg$/);}
+ assert.doesNotMatch(html,/<(?:script|iframe|form|object|embed)\b|\bcid:|\bdata:image|tracking_pixel/i);
+ assert.ok(html.includes("Lire la Gazette sur le site"));
+ assert.ok(html.includes("pas des contributions autonomes attestées"));
+ assert.equal(html.split(mockUnsubscribe).length,2);
+ assert.equal(html.replace(mockUnsubscribe,secondUnsubscribe),renderIllustratedGazette(secondUnsubscribe));
 });
