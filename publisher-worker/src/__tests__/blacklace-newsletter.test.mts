@@ -67,11 +67,11 @@ test("optional island source is allowlisted, not arbitrary tracking data",()=>{
  assert.equal(normalizeNewsletterRequest({...request,source:"user-IP-or-id"})?.source,"direct");
 });
 
-test("tracked Wrangler phase keeps withdrawal durable without any acceptance, dispatch, issue approval or owner test",async()=>{
+test("tracked Wrangler delivery-preparation phase keeps withdrawal, no acceptance, no eligible mail, no issue approval or owner test",async()=>{
  const config=readFileSync(new URL("../../wrangler.toml",import.meta.url),"utf8");
  const variable=(name:string)=>new RegExp("^BLACKLACE_NEWSLETTER_"+name+'\\s*=\\s*"([^"]*)"\\s*$',"m").exec(config)?.[1];
  const rollout={manage:variable("MANAGE"),delivery:variable("DELIVERY"),accepting:variable("ACCEPTING"),ownerTest:variable("OWNER_TEST"),approvedIssue:variable("APPROVED_ISSUE")};
- assert.deepEqual(rollout,{manage:"enabled",delivery:"disabled",accepting:"disabled",ownerTest:"disabled",approvedIssue:undefined});
+ assert.deepEqual(rollout,{manage:"enabled",delivery:"enabled",accepting:"disabled",ownerTest:"disabled",approvedIssue:undefined});
  assert.doesNotMatch(config,/^\s*keep_vars\s*=\s*true\b/m);
  assert.doesNotMatch(config,/^BLACKLACE_NEWSLETTER_APPROVED_ISSUE\s*=/m);
  const store=new Fixture();
@@ -79,7 +79,7 @@ test("tracked Wrangler phase keeps withdrawal durable without any acceptance, di
  assert.equal((await newsletterPublicAction("request",request,rollout,store,now)).http,503);
  assert.equal(store.requests,0);
  const neverSend=async()=>{throw Error("must not send");};
- assert.equal((await newsletterProcessOneConfirmation(rollout,store,neverSend,now)).status,"closed");
+ assert.equal((await newsletterProcessOneConfirmation(rollout,store,neverSend,now)).status,"no-eligible-or-cap");
  assert.equal((await newsletterDeliverOne(rollout,issue,store,neverSend,now)).status,"edition-not-approved-or-expired");
  assert.equal(ownerTestReady(rollout,now),false);
  const token="c".repeat(64);
