@@ -13,8 +13,8 @@ import { generateMistralImage, downloadMistralImage, MistralImageError } from ".
 import { candidatureAddress, candidatureId, candidatureRevision, GERARD_GMAIL, gmailCandidatureReceipt, parseCandidatureMail } from "./candidature-mail";
 import { verifyPoulpeOwner } from "./poulpe-google-owner";
 import { verifyGerardGithubOidc } from "./gerard-github-oidc";
-import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNewsletterEdition,newsletterGmailArguments,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
-import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation} from "./blacklace-newsletter-db";
+import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNaturalGazetteIssue,newsletterPublicIssueGate,newsletterGmailArguments,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
+import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation,hasEligibleNewsletterIssue} from "./blacklace-newsletter-db";
 import {ownerTestReady,ownerTestApproval,runOwnerTest,ownerTestTokenAction,ownerTestPageHtml,OWNER_TEST_EMAIL,OWNER_TEST_ORIGIN} from "./blacklace-newsletter-owner-test";
 import {ownerTestStore} from "./blacklace-newsletter-owner-test-db";
 import { readGarden } from "./garden-readonly";
@@ -1428,7 +1428,7 @@ app.get("/api/blacklace-newsletter/status",async c=>{
   try{
     const sql=await getSql(c.env);
     if(!await newsletterSchemaReady(sql))return c.json({status:"unavailable"},503);
-    return c.json({status:state.status,consentVersion:state.consentVersion});
+    return c.json({status:state.status,consentVersion:state.consentVersion,...newsletterPublicIssueGate(blacklaceNewsletterFlags(c.env))});
   }catch{return c.json({status:"unavailable"},503);}
 });
 app.post("/api/blacklace-newsletter/:action",async c=>{
@@ -1453,13 +1453,14 @@ app.post("/api/gerard/newsletter/dispatch",async c=>{
   // not a new token, not an arbitrary recipient or campaign supplied by caller.
   if(!newsletterDeliveryReady(flags))return c.json({status:"closed"},503);
   const provided=c.req.header("Authorization")?.replace(/^Bearer\s+/i,"")??"";
-  if(!(await verifyGerardGithubOidc(provided,"runtime-send")))return c.json({status:"unauthorized"},401);
   const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"invalid-request"},400);
   let input:Record<string,unknown>;try{input=asRecord(JSON.parse(raw));}catch{return c.json({status:"invalid-request"},400);}
   const mode=input.mode;
   if(mode!=="confirmation"&&mode!=="issue")return c.json({status:"invalid-request"},400);
   if(mode==="confirmation"?Object.keys(input).length!==1:Object.keys(input).length!==2||Object.keys(input).some(k=>!["mode","issueId"].includes(k)))return c.json({status:"invalid-request"},400);
-  if(mode==="issue"&&!approvedNewsletterEdition(flags,input.issueId))return c.json({status:"edition-not-approved-or-expired"},409);
+  if(!(await verifyGerardGithubOidc(provided,mode==="issue"?"gazette-issue-send":"runtime-send")))return c.json({status:"unauthorized"},401);
+  const approvedIssue=mode==="issue"?approvedNaturalGazetteIssue(flags,input.issueId):null;
+  if(mode==="issue"&&!approvedIssue)return c.json({status:"edition-not-approved-or-expired"},409);
   try{
     const sql=await getSql(c.env);
     if(!await newsletterSchemaReady(sql))return c.json({status:"unavailable"},503);
@@ -1467,22 +1468,30 @@ app.post("/api/gerard/newsletter/dispatch",async c=>{
       // Fail closed on maintenance failure; no provider call for an empty queue.
       await pruneNewsletter(sql);
       if(!await hasEligibleNewsletterConfirmation(sql))return c.json({status:"no-eligible-or-cap"});
-    }
+    }else if(!approvedIssue||!await hasEligibleNewsletterIssue(sql,approvedIssue.id))return c.json({status:"no-eligible-or-cap"});
     const store=newsletterStore(sql);
-    const {connection}=await findGerardGmail(c.env);
-    if(!connection)return c.json({status:"gmail-sender-unverified"},503);
+    // Preserve the established confirmation path. For v2, lookup only inside
+    // prepareIssueSender(), after the atomic claim and fresh consent check.
+    let connection=mode==="confirmation"?(await findGerardGmail(c.env)).connection:null;
+    if(mode==="confirmation"&&!connection)return c.json({status:"gmail-sender-unverified"},503);
+    const prepareIssueSender=async()=>{
+      connection=(await findGerardGmail(c.env)).connection;
+      if(!connection)throw Error("gmail-sender-unverified");
+    };
     const send:NewsletterSender=async mail=>{
       // Send exactly one email to the database-selected address. No CC/BCC,
       // no prospecting, no generic Gmail route, no automatic uncertain retries.
+      const ready=connection;
+      if(!ready)throw Error("gmail-sender-unverified");
       const result=await executeComposioTool(c.env,{
-        toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:connection.account.id,userId:connection.userId,
-        apiKeyOverride:connection.projectKey,timeoutMs:20000,
+        toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:ready.account.id,userId:ready.userId,
+        apiKeyOverride:ready.projectKey,timeoutMs:20000,
         arguments:newsletterGmailArguments(mail)
       });
       return gmailCandidatureReceipt(result);
     };
     const r=mode==="confirmation"?await newsletterProcessOneConfirmation(flags,store,send):
-      await newsletterDeliverOne(flags,input.issueId,store,send);
+      await newsletterDeliverOne(flags,input.issueId,store,send,Date.now(),prepareIssueSender);
     return c.json({status:r.status},r.http);
   }catch{return c.json({status:"unavailable"},503);}
 });

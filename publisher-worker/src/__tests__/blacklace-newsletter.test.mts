@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {ownerTestReady} from "../blacklace-newsletter-owner-test.ts";
-import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,newsletterGmailArguments,type NewsletterMail,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,newsletterGmailArguments,approvedNaturalGazetteIssue,newsletterPublicIssueGate,type NewsletterMail,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
 import {ILLUSTRATED_GAZETTE_ID,ILLUSTRATED_GAZETTE_IMAGES,renderIllustratedGazette} from "../blacklace-gazette-illustrated.ts";
 const now=MAIL_NOT_BEFORE+1000,issue="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:issue};
@@ -143,4 +143,34 @@ test("v2 markup uses three fixed public JPEG images, meaningful captions and no 
  assert.ok(html.includes("pas des contributions autonomes attestées"));
  assert.equal(html.split(mockUnsubscribe).length,2);
  assert.equal(html.replace(mockUnsubscribe,secondUnsubscribe),renderIllustratedGazette(secondUnsubscribe));
+});
+
+test("natural v2 gate is empty for v1, no approval, pause and expiry",()=>{
+ const v2={...flags,approvedIssue:ILLUSTRATED_GAZETTE_ID};
+ assert.deepEqual(newsletterPublicIssueGate(flags,now),{});
+ assert.deepEqual(newsletterPublicIssueGate({...v2,approvedIssue:undefined},now),{});
+ assert.deepEqual(newsletterPublicIssueGate(v2,now),{issueId:ILLUSTRATED_GAZETTE_ID});
+ assert.deepEqual(newsletterPublicIssueGate({...v2,accepting:"disabled"},now),{});
+ assert.deepEqual(newsletterPublicIssueGate(v2,Date.parse("2027-01-08T23:00:00Z")),{});
+ assert.equal(approvedNaturalGazetteIssue(flags,issue,now),null);
+ assert.equal(approvedNaturalGazetteIssue(v2,ILLUSTRATED_GAZETTE_ID,Date.parse("2027-01-08T23:00:00Z")),null);
+});
+test("no sender prep without claim; after prep withdrawal or expiry prevents transport and ambiguity never retries",async t=>{
+ let clock=now;t.mock.method(Date,"now",()=>clock);
+ const v2={...flags,approvedIssue:ILLUSTRATED_GAZETTE_ID};
+ let prepared=0,sent=0;
+ const send=async()=>{sent++;return "gmail-fixture-receipt";};
+ const ready=async()=>{prepared++;};
+ const store=new Fixture();
+ assert.equal((await newsletterDeliverOne(v2,ILLUSTRATED_GAZETTE_ID,store,send,clock,ready)).status,"no-eligible-or-cap");assert.equal(prepared,0);
+ store.state="confirmed";store.email="fixture@example.invalid";
+ assert.equal((await newsletterDeliverOne(v2,ILLUSTRATED_GAZETTE_ID,store,send,clock,async()=>{prepared++;store.state="";})).status,"consent-withdrawn");
+ assert.equal(sent,0);assert.equal(prepared,1);
+ const expired=new Fixture();expired.state="confirmed";expired.email="fixture@example.invalid";
+ assert.equal((await newsletterDeliverOne(v2,ILLUSTRATED_GAZETTE_ID,expired,send,clock,async()=>{prepared++;clock=Date.parse("2027-01-08T23:00:00Z");})).status,"edition-not-approved-or-expired");
+ assert.equal(sent,0);
+ clock=now;const uncertain=new Fixture();uncertain.state="confirmed";uncertain.email="fixture@example.invalid";
+ assert.equal((await newsletterDeliverOne(v2,ILLUSTRATED_GAZETTE_ID,uncertain,send,clock,async()=>{prepared++;throw Error("fixture unavailable");})).status,"delivery-unknown-no-retry");
+ assert.equal((await newsletterDeliverOne(v2,ILLUSTRATED_GAZETTE_ID,uncertain,send,clock,ready)).status,"no-eligible-or-cap");
+ assert.equal(sent,0);assert.equal(prepared,3);
 });

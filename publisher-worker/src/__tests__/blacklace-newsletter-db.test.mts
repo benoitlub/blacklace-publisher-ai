@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import pg from "pg";
 import type {NeonQueryFunction} from "@neondatabase/serverless";
-import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation} from "../blacklace-newsletter-db.ts";
+import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation,hasEligibleNewsletterIssue} from "../blacklace-newsletter-db.ts";
 import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,hashNewsletterToken} from "../blacklace-newsletter.ts";
 const now=MAIL_NOT_BEFORE+1000,id="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:id};
@@ -27,6 +27,7 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  assert.equal(durable.approvedIssue,undefined);
  assert.equal(await newsletterSchemaReady(db),true);
  assert.equal(await hasEligibleNewsletterConfirmation(db),false);
+ assert.equal(await hasEligibleNewsletterIssue(db,id),false);
  const recipient="newsletter-fixture@example.invalid",request={email:recipient,consent:true,consentVersion:CONSENT_VERSION,source:"bnn24"};
  const mails:{recipientEmail:string;subject:string;body:string}[]=[];
  const send=async(mail:typeof mails[number])=>{mails.push(mail);return "gmail-fixture-"+mails.length;};
@@ -38,6 +39,7 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  assert.equal((await newsletterPublicAction("request",request,flags,store,now)).http,429);
  assert.equal((await pool.query("SELECT count(*)::int AS n FROM blacklace_newsletter_contacts")).rows[0].n,1);
  assert.equal(await hasEligibleNewsletterConfirmation(db),true);
+ assert.equal(await hasEligibleNewsletterIssue(db,id),false);
  assert.equal((await newsletterDeliverOne(flags,id,store,send,now)).status,"no-eligible-or-cap");
  const confirms=await Promise.all([newsletterProcessOneConfirmation(durable,store,send,now),newsletterProcessOneConfirmation(durable,store,send,now)]);
  assert.equal(confirms.filter(x=>x.status==="confirmation-sent").length,1);assert.equal(mails.length,1);
@@ -47,10 +49,12 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  await pool.query("UPDATE blacklace_newsletter_contacts SET confirmation_expires_at=now()+interval '1 minute'");
  assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).status,"confirmed");
  assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).http,409);
+ assert.equal(await hasEligibleNewsletterIssue(db,id),true);
  assert.equal((await newsletterDeliverOne(durable,id,store,send,now)).status,"edition-not-approved-or-expired");
  assert.equal(mails.length,1);
  const deliveries=await Promise.all([newsletterDeliverOne(flags,id,store,send,now),newsletterDeliverOne(flags,id,store,send,now)]);
  assert.equal(deliveries.filter(x=>x.status==="sent").length,1);assert.equal(mails.length,2);
+ assert.equal(await hasEligibleNewsletterIssue(db,id),false);
  assert.equal(mails[1].recipientEmail,recipient);
  const unsub=mails[1].body.match(/#unsubscribe=([a-f0-9]{64})/)?.[1];assert.ok(unsub);
  assert.equal((await newsletterPublicAction("unsubscribe",{token:unsub},flags,store,now)).status,"unsubscribed");
@@ -60,6 +64,7 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  await pool.query("DELETE FROM blacklace_newsletter_request_quota");
  assert.equal((await newsletterPublicAction("request",request,flags,store,now)).status,"request-accepted");
  await pool.query("UPDATE blacklace_newsletter_send_quota SET attempts=20");
+ assert.equal(await hasEligibleNewsletterIssue(db,id),false);
  assert.equal((await newsletterProcessOneConfirmation(flags,store,send,now)).status,"no-eligible-or-cap");
  assert.equal(mails.length,2);
  assert.equal((await pool.query("SELECT status FROM blacklace_newsletter_contacts")).rows[0].status,"pending");
@@ -80,6 +85,7 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
   assert.deepEqual(checks.rows.map(x=>x.age),[0,30]);
  }
  assert.equal(await hasEligibleNewsletterConfirmation(db),false);
+ assert.equal(await hasEligibleNewsletterIssue(db,id),false);
  // The tracked durable deployment configuration must preserve withdrawal in
  // actual PostgreSQL, even with both acceptance and delivery closed.
  const withdrawalToken="c".repeat(64),withdrawalHash=await hashNewsletterToken(withdrawalToken);

@@ -43,6 +43,18 @@ export async function hasEligibleNewsletterConfirmation(sql:Sql):Promise<boolean
  ) AS eligible`;
  return rows[0]?.eligible===true;
 }
+/** Only an aggregate boolean. Existing atomic claim remains authoritative. */
+export async function hasEligibleNewsletterIssue(sql:Sql,issueId:string):Promise<boolean>{
+ const rows=await sql`SELECT EXISTS(
+  SELECT 1 FROM blacklace_newsletter_contacts c WHERE c.status='confirmed'
+   AND c.consent_version=${CONSENT_VERSION} AND c.confirmed_at IS NOT NULL
+   AND NOT EXISTS(SELECT 1 FROM blacklace_newsletter_deliveries d WHERE d.contact_id=c.id AND d.issue_id=${issueId})
+ ) AND NOT EXISTS (
+  SELECT 1 FROM blacklace_newsletter_send_quota
+   WHERE day=timezone('UTC',now())::date AND attempts>=20
+ ) AS eligible`;
+ return rows[0]?.eligible===true;
+}
 /** The migration is deliberately operator-only. No schema creation on public requests. */
 export function newsletterStore(sql:Sql):NewsletterStore{
  return {
