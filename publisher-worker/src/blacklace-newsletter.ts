@@ -114,7 +114,7 @@ export function newsletterPublicIssueGate(flags:NewsletterFlags,now=Date.now()){
  const issue=approvedNaturalGazetteIssue(flags,ILLUSTRATED_GAZETTE_ID,now);
  return newsletterStatus(flags,now).status==="accepting"&&issue?{issueId:issue.id}:{};
 }
-export async function newsletterDeliverOne(flags:NewsletterFlags,issueId:unknown,store:NewsletterStore,send:NewsletterSender,now=Date.now()):Promise<Result>{
+export async function newsletterDeliverOne(flags:NewsletterFlags,issueId:unknown,store:NewsletterStore,send:NewsletterSender,now=Date.now(),prepareSend?:()=>Promise<void>):Promise<Result>{
  const issue=approvedNewsletterEdition(flags,issueId,now);
  if(!issue)return response("edition-not-approved-or-expired",409);
  let claim:ContactClaim|null=null;
@@ -124,6 +124,13 @@ export async function newsletterDeliverOne(flags:NewsletterFlags,issueId:unknown
   if(!claim)return response("no-eligible-or-cap");
   // No recipient comes from the caller. Re-check the active opt-in immediately before delivery.
   if(!await store.isConfirmed(claim.id))return response("consent-withdrawn");
+  if(prepareSend){
+   // Provider identity is discovered only after the actual claim; a withdrawal
+   // during lookup still prevents the real send.
+   await prepareSend();
+   if(!approvedNewsletterEdition(flags,issueId,Date.now()))return response("edition-not-approved-or-expired",409);
+   if(!await store.isConfirmed(claim.id))return response("consent-withdrawn");
+  }
   const receipt=await send(issue.id===ILLUSTRATED_GAZETTE_ID
    ? {recipientEmail:claim.email,subject:issue.subject,body:renderIllustratedGazette(link("unsubscribe",unsub)),isHtml:true}
    : {recipientEmail:claim.email,subject:issue.subject,body:issue.body+"\n\nVous recevez cette Gazette après confirmation de votre abonnement. Désinscription : "+link("unsubscribe",unsub)});
