@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T13:13:14.184Z",
+  "generatedAt": "2027-01-01T13:44:34.437Z",
   "packs": [
     {
       "slug": "terra",
@@ -72,151 +72,157 @@
       "slug": "la-grammaire-du-reel",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.791Z"
+      "generatedAt": "2027-01-01T13:44:33.071Z"
     },
     {
       "slug": "les-chroniques-du-feuch",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.792Z"
+      "generatedAt": "2027-01-01T13:44:33.072Z"
     },
     {
       "slug": "flute-et-reflute",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.792Z"
+      "generatedAt": "2027-01-01T13:44:33.121Z"
     },
     {
       "slug": "feuch-dice",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.793Z"
+      "generatedAt": "2027-01-01T13:44:33.122Z"
     },
     {
       "slug": "feuch-game",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.794Z"
+      "generatedAt": "2027-01-01T13:44:33.122Z"
     },
     {
       "slug": "420-dice-game",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.794Z"
+      "generatedAt": "2027-01-01T13:44:33.122Z"
     },
     {
       "slug": "prohibited-portal",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.795Z"
+      "generatedAt": "2027-01-01T13:44:33.123Z"
     },
     {
       "slug": "drunkards",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.796Z"
+      "generatedAt": "2027-01-01T13:44:33.123Z"
     },
     {
       "slug": "feuch-lab",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.797Z"
+      "generatedAt": "2027-01-01T13:44:33.124Z"
     },
     {
       "slug": "prout-hibited",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.798Z"
+      "generatedAt": "2027-01-01T13:44:33.125Z"
     },
     {
       "slug": "prohibited-original",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.798Z"
+      "generatedAt": "2027-01-01T13:44:33.125Z"
     },
     {
       "slug": "vacances-interdites",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.799Z"
+      "generatedAt": "2027-01-01T13:44:33.125Z"
     },
     {
       "slug": "jointed",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.800Z"
+      "generatedAt": "2027-01-01T13:44:33.126Z"
     },
     {
       "slug": "clochette-lite",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.801Z"
+      "generatedAt": "2027-01-01T13:44:33.127Z"
     },
     {
       "slug": "spectrl",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.802Z"
+      "generatedAt": "2027-01-01T13:44:33.127Z"
     },
     {
       "slug": "blacklace-island",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.803Z"
+      "generatedAt": "2027-01-01T13:44:33.128Z"
     },
     {
       "slug": "kif-et-molla",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.803Z"
+      "generatedAt": "2027-01-01T13:44:33.129Z"
     },
     {
       "slug": "feulette-tachetee",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.804Z"
+      "generatedAt": "2027-01-01T13:44:33.129Z"
     },
     {
       "slug": "crotte-de-nez-magique",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.804Z"
+      "generatedAt": "2027-01-01T13:44:33.129Z"
     },
     {
       "slug": "neverland-ltd-2",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.805Z"
+      "generatedAt": "2027-01-01T13:44:33.129Z"
     },
     {
       "slug": "prohibited-online",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.805Z"
+      "generatedAt": "2027-01-01T13:44:33.130Z"
     },
     {
       "slug": "blacklace-echo",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.806Z"
+      "generatedAt": "2027-01-01T13:44:33.130Z"
     },
     {
       "slug": "neverland-ltd-1",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.806Z"
+      "generatedAt": "2027-01-01T13:44:33.130Z"
     },
     {
       "slug": "support-feuch-institute",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.807Z"
+      "generatedAt": "2027-01-01T13:44:33.131Z"
     },
     {
       "slug": "carrement",
       "status": "verified",
       "sourceCount": 1,
-      "generatedAt": "2026-12-31T13:13:13.790Z"
+      "generatedAt": "2027-01-01T13:44:33.059Z"
+    },
+    {
+      "slug": "observatory-user-sources",
+      "status": "empty",
+      "sourceCount": 0,
+      "generatedAt": "2027-01-01T13:44:34.437Z"
     }
   ]
 }
