@@ -107,7 +107,8 @@ test("tracked Wrangler exact v2 window requires DOI, excludes v1, no owner test,
  assert.equal(mails.length,2);assert.equal(newsletterGmailArguments(mails[1]).is_html,true);
  assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,neverSend,now)).status,"no-eligible-or-cap");
  assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,neverSend,Date.parse("2027-01-08T23:00:00Z"))).status,"edition-not-approved-or-expired");
- assert.equal((await newsletterPublicAction("unsubscribe",{token},{...rollout,accepting:"disabled",delivery:"disabled"},store,now)).status,"unsubscribed");
+ const editionUnsub=mails[1].body.match(/#unsubscribe=([a-f0-9]{64})/)?.[1];assert.ok(editionUnsub);
+ assert.equal((await newsletterPublicAction("unsubscribe",{token:editionUnsub},{...rollout,accepting:"disabled",delivery:"disabled"},store,now)).status,"unsubscribed");
  assert.equal(store.email,"");
 });
 
