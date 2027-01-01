@@ -13,6 +13,10 @@ import { generateMistralImage, downloadMistralImage, MistralImageError } from ".
 import { candidatureAddress, candidatureId, candidatureRevision, GERARD_GMAIL, gmailCandidatureReceipt, parseCandidatureMail } from "./candidature-mail";
 import { verifyPoulpeOwner } from "./poulpe-google-owner";
 import { verifyGerardGithubOidc } from "./gerard-github-oidc";
+import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNewsletterEdition,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
+import {newsletterStore} from "./blacklace-newsletter-db";
+import {ownerTestReady,ownerTestApproval,runOwnerTest,ownerTestTokenAction,ownerTestPageHtml,OWNER_TEST_EMAIL,OWNER_TEST_ORIGIN} from "./blacklace-newsletter-owner-test";
+import {ownerTestStore} from "./blacklace-newsletter-owner-test-db";
 import { readGarden } from "./garden-readonly";
 import { writeAcquisitionReview } from "./notion-client-acquisition";
 import { discoverBusinessTools, executeBusinessSearch, executeLinkedInJobSearch } from "./composio-discovery";
@@ -105,6 +109,11 @@ type Env = {
   METRICOOL_EXECUTION_TOKEN?: string | SecretsStoreSecret;
   METRICOOL_PUBLISHING_ENABLED?: string;
   DATABASE_URL?: string | SecretsStoreSecret;
+  BLACKLACE_NEWSLETTER_MANAGE?: string;
+  BLACKLACE_NEWSLETTER_ACCEPTING?: string;
+  BLACKLACE_NEWSLETTER_DELIVERY?: string;
+  BLACKLACE_NEWSLETTER_APPROVED_ISSUE?: string;
+  BLACKLACE_NEWSLETTER_OWNER_TEST?: string;
   GITHUB_TOKEN?: string | SecretsStoreSecret;
   NOTION_API_KEY?: string | SecretsStoreSecret;
   NOTION_DATABASE_ID?: string;
@@ -1334,6 +1343,142 @@ async function findGerardGmail(env: Env) {
   }
   return { matches: verified.size, connection: verified.size === 1 ? [...verified.values()][0] : null };
 }
+
+
+// Newsletter is a deliberately distinct, private consent list. Existing Gérard
+// OAuth/OIDC sender only; the general outreach route CCs Benoît and is not used.
+function blacklaceNewsletterFlags(env:Env){
+  return {manage:env.BLACKLACE_NEWSLETTER_MANAGE,accepting:env.BLACKLACE_NEWSLETTER_ACCEPTING,
+    delivery:env.BLACKLACE_NEWSLETTER_DELIVERY,approvedIssue:env.BLACKLACE_NEWSLETTER_APPROVED_ISSUE,ownerTest:env.BLACKLACE_NEWSLETTER_OWNER_TEST};
+}
+
+// A strictly separate, one-shot owner test. The existing Google-verified
+// owner identity (email hash + signature + audience) authorizes this path,
+// never caller-provided addresses or the normal runtime campaign authority.
+app.post("/api/gerard/newsletter/owner-test",async c=>{
+ c.header("Cache-Control","no-store");c.header("Vary","Origin, Authorization");
+ const flags=blacklaceNewsletterFlags(c.env);
+ if(!ownerTestReady(flags))return c.json({status:"owner-test-closed"},503);
+ if(c.req.header("Origin")!==NEWSLETTER_ORIGIN)return c.json({status:"owner-test-forbidden"},403);
+ c.header("Access-Control-Allow-Origin",NEWSLETTER_ORIGIN);
+ const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"owner-test-invalid-request"},400);
+ let input:unknown;try{input=JSON.parse(raw);}catch{return c.json({status:"owner-test-invalid-request"},400);}
+ if(!ownerTestApproval(input))return c.json({status:"owner-test-approval-required"},400);
+ const provided=/^Bearer (\S+)$/.exec(c.req.header("Authorization")??"")?.[1];
+ if(!provided||!(await verifyPoulpeOwner(provided)))return c.json({status:"owner-test-forbidden"},403);
+ try{
+  const store=ownerTestStore(await getSql(c.env));
+  // Once reserved, even a failed/unknown outcome cannot invoke Gmail again.
+  if(await store.status())return c.json({status:"owner-test-already-reserved"},409);
+  const {connection}=await findGerardGmail(c.env);
+  if(!connection)return c.json({status:"owner-test-gmail-sender-unverified"},503);
+  const send:NewsletterSender=async mail=>{
+   if(mail.recipientEmail!==OWNER_TEST_EMAIL)throw Error("owner-test-recipient-mismatch");
+   const result=await executeComposioTool(c.env,{
+    toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:connection.account.id,userId:connection.userId,
+    apiKeyOverride:connection.projectKey,timeoutMs:20000,
+    arguments:{user_id:"me",recipient_email:OWNER_TEST_EMAIL,subject:mail.subject,body:mail.body,is_html:false}
+   });
+   return gmailCandidatureReceipt(result);
+  };
+  const r=await runOwnerTest(flags,true,input,store,send);
+  return c.json({status:r.status},r.http);
+ }catch{return c.json({status:"owner-test-unavailable"},503);}
+});
+app.get("/api/gerard/newsletter/owner-test/status",async c=>{
+ c.header("Cache-Control","no-store");c.header("Vary","Origin, Authorization");
+ if(!ownerTestReady(blacklaceNewsletterFlags(c.env)))return c.json({status:"owner-test-closed"},503);
+ if(c.req.header("Origin")!==NEWSLETTER_ORIGIN)return c.json({status:"owner-test-forbidden"},403);
+ c.header("Access-Control-Allow-Origin",NEWSLETTER_ORIGIN);
+ const provided=/^Bearer (\S+)$/.exec(c.req.header("Authorization")??"")?.[1];
+ if(!provided||!(await verifyPoulpeOwner(provided)))return c.json({status:"owner-test-forbidden"},403);
+ try{return c.json({status:await ownerTestStore(await getSql(c.env)).status()??"owner-test-not-requested",testOnly:true});}
+ catch{return c.json({status:"owner-test-unavailable"},503);}
+});
+// The test link presents an explicit same-origin action, never a GET mutation.
+app.get("/api/blacklace-newsletter/owner-test",c=>{
+ c.header("Cache-Control","no-store");c.header("Referrer-Policy","no-referrer");
+ c.header("X-Content-Type-Options","nosniff");
+ c.header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'");
+ if(!ownerTestReady(blacklaceNewsletterFlags(c.env)))return c.json({status:"owner-test-closed"},503);
+ return c.html(ownerTestPageHtml);
+});
+app.post("/api/blacklace-newsletter/owner-test/:action",async c=>{
+ c.header("Cache-Control","no-store");c.header("Vary","Origin");c.header("Referrer-Policy","no-referrer");
+ const flags=blacklaceNewsletterFlags(c.env);
+ if(!ownerTestReady(flags))return c.json({status:"owner-test-closed"},503);
+ if(c.req.header("Origin")!==OWNER_TEST_ORIGIN)return c.json({status:"owner-test-forbidden"},403);
+ c.header("Access-Control-Allow-Origin",OWNER_TEST_ORIGIN);
+ const action=c.req.param("action");if(!["confirm","unsubscribe"].includes(action))return c.json({status:"owner-test-invalid-action"},404);
+ const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"owner-test-invalid-request"},400);
+ let input:unknown;try{input=JSON.parse(raw);}catch{return c.json({status:"owner-test-invalid-request"},400);}
+ try{
+  const r=await ownerTestTokenAction(flags,action,input,ownerTestStore(await getSql(c.env)));
+  return c.json({status:r.status,testOnly:true},r.http);
+ }catch{return c.json({status:"owner-test-unavailable"},503);}
+});
+
+app.get("/api/blacklace-newsletter/status",async c=>{
+  c.header("Cache-Control","no-store");c.header("Vary","Origin");
+  if(c.req.header("Origin")!==NEWSLETTER_ORIGIN)return c.json({status:"forbidden"},403);
+  c.header("Access-Control-Allow-Origin",NEWSLETTER_ORIGIN);
+  const state=newsletterStatus(blacklaceNewsletterFlags(c.env));
+  if(state.status!=="accepting")return c.json({status:"closed"},503);
+  // Only after explicit activation; establish that the isolated schema exists.
+  try{
+    const sql=await getSql(c.env);
+    await sql`SELECT 1 FROM blacklace_newsletter_contacts LIMIT 1`;
+    return c.json({status:state.status,consentVersion:state.consentVersion});
+  }catch{return c.json({status:"unavailable"},503);}
+});
+app.post("/api/blacklace-newsletter/:action",async c=>{
+  c.header("Cache-Control","no-store");c.header("Vary","Origin");
+  if(c.req.header("Origin")!==NEWSLETTER_ORIGIN)return c.json({status:"forbidden"},403);
+  c.header("Access-Control-Allow-Origin",NEWSLETTER_ORIGIN);
+  const action=c.req.param("action"),flags=blacklaceNewsletterFlags(c.env);
+  if(!["request","confirm","unsubscribe"].includes(action))return c.json({status:"unknown-action"},404);
+  if(flags.manage!=="enabled"||(action==="request"&&newsletterStatus(flags).status!=="accepting"))return c.json({status:"closed"},503);
+  const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"invalid-request"},400);
+  let input:unknown;try{input=JSON.parse(raw);}catch{return c.json({status:"invalid-request"},400);}
+  try{
+    const store=newsletterStore(await getSql(c.env));
+    const r=await newsletterPublicAction(action,input,flags,store);
+    return c.json({status:r.status},r.http);
+  }catch{return c.json({status:"unavailable"},503);}
+});
+app.post("/api/gerard/newsletter/dispatch",async c=>{
+  c.header("Cache-Control","no-store");c.header("Vary","Authorization");
+  const flags=blacklaceNewsletterFlags(c.env);
+  // Closed by default and before 1 January. Existing trusted runtime identity,
+  // not a new token, not an arbitrary recipient or campaign supplied by caller.
+  if(!newsletterDeliveryReady(flags))return c.json({status:"closed"},503);
+  const provided=c.req.header("Authorization")?.replace(/^Bearer\s+/i,"")??"";
+  if(!(await verifyGerardGithubOidc(provided,"runtime-send")))return c.json({status:"unauthorized"},401);
+  const raw=await c.req.text();if(raw.length>MAX_REQUEST_BYTES)return c.json({status:"invalid-request"},400);
+  let input:Record<string,unknown>;try{input=asRecord(JSON.parse(raw));}catch{return c.json({status:"invalid-request"},400);}
+  const mode=input.mode;
+  if(mode!=="confirmation"&&mode!=="issue")return c.json({status:"invalid-request"},400);
+  if(Object.keys(input).some(k=>!["mode","issueId"].includes(k)))return c.json({status:"invalid-request"},400);
+  if(mode==="issue"&&!approvedNewsletterEdition(flags,input.issueId))return c.json({status:"edition-not-approved-or-expired"},409);
+  try{
+    const store=newsletterStore(await getSql(c.env));
+    const {connection}=await findGerardGmail(c.env);
+    if(!connection)return c.json({status:"gmail-sender-unverified"},503);
+    const send:NewsletterSender=async mail=>{
+      // Send exactly one email to the database-selected address. No CC/BCC,
+      // no prospecting, no generic Gmail route, no automatic uncertain retries.
+      const result=await executeComposioTool(c.env,{
+        toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:connection.account.id,userId:connection.userId,
+        apiKeyOverride:connection.projectKey,timeoutMs:20000,
+        arguments:{user_id:"me",recipient_email:mail.recipientEmail,subject:mail.subject,body:mail.body,is_html:false}
+      });
+      return gmailCandidatureReceipt(result);
+    };
+    const r=mode==="confirmation"?await newsletterProcessOneConfirmation(flags,store,send):
+      await newsletterDeliverOne(flags,input.issueId,store,send);
+    return c.json({status:r.status},r.http);
+  }catch{return c.json({status:"unavailable"},503);}
+});
 
 // Gérard's autonomous outreach transport. GitHub OIDC binds this route to the
 // scheduled Gérard runtime on main. Every message includes Benoît in CC;

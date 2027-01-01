@@ -1,0 +1,42 @@
+name: Blacklace Gazette consent verification
+on:
+  pull_request:
+    paths:
+      - 'publisher-worker/src/blacklace-newsletter*.ts'
+      - 'publisher-worker/src/worker.ts'
+      - 'publisher-worker/src/__tests__/blacklace-newsletter*.test.mts'
+      - 'publisher-worker/migrations/blacklace-newsletter*.sql'
+      - '.github/workflows/blacklace-newsletter-consent.yml'
+permissions:
+  contents: read
+jobs:
+  consent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: gazette_test
+          POSTGRES_PASSWORD: ephemeral_fixture_only
+          POSTGRES_DB: gazette_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      BLACKLACE_NEWSLETTER_TEST_DATABASE_URL: postgresql://gazette_test:ephemeral_fixture_only@localhost:5432/gazette_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+        working-directory: publisher-worker
+      - run: npm run typecheck
+        working-directory: publisher-worker
+      - name: Synthetic consent and actual disposable PostgreSQL (no Gmail)
+        run: npx --no-install tsx --test src/__tests__/blacklace-newsletter*.test.mts
+        working-directory: publisher-worker
