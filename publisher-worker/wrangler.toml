@@ -17,11 +17,12 @@ METRICOOL_PUBLISHING_ENABLED = "true"
 
 # Gazette: operator migration completed with separate consent. Keep withdrawal
 # durable across ordinary Wrangler deployments; opening and delivery require
-# separately validated changes. Delivery readiness alone is not public acceptance. No editorial approval is present; do not
+# separately validated changes. Only visitor-requested confirmations are open.
+# No editorial approval is present; do not
 # use keep_vars, which would retain stale dashboard settings globally.
 BLACKLACE_NEWSLETTER_MANAGE = "enabled"
 BLACKLACE_NEWSLETTER_DELIVERY = "enabled"
-BLACKLACE_NEWSLETTER_ACCEPTING = "disabled"
+BLACKLACE_NEWSLETTER_ACCEPTING = "enabled"
 BLACKLACE_NEWSLETTER_OWNER_TEST = "disabled"
 
 # Bound from the account-wide Cloudflare Secrets Store (not the classic
