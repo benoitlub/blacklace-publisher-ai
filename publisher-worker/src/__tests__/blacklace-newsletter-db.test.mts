@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import pg from "pg";
 import type {NeonQueryFunction} from "@neondatabase/serverless";
 import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation} from "../blacklace-newsletter-db.ts";
-import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne} from "../blacklace-newsletter.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,hashNewsletterToken} from "../blacklace-newsletter.ts";
 const now=MAIL_NOT_BEFORE+1000,id="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:id};
 test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no send without opt-in",{skip:!process.env.BLACKLACE_NEWSLETTER_TEST_DATABASE_URL},async t=>{
@@ -69,8 +69,14 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
   assert.deepEqual(checks.rows.map(x=>x.age),[0,30]);
  }
  assert.equal(await hasEligibleNewsletterConfirmation(db),false);
- // Pausing acceptance/delivery must not prevent withdrawal.
- assert.equal(await newsletterStore(db).unsubscribe("fixture-active"),true);
+ // The tracked durable deployment configuration must preserve withdrawal in
+ // actual PostgreSQL, even with both acceptance and delivery closed.
+ const tracked=await readFile(new URL("../../wrangler.toml",import.meta.url),"utf8");
+ const value=(name:string)=>new RegExp("^BLACKLACE_NEWSLETTER_"+name+'\\s*=\\s*"([^"]*)"\\s*$',"m").exec(tracked)?.[1];
+ const durable={manage:value("MANAGE"),delivery:value("DELIVERY"),accepting:value("ACCEPTING"),ownerTest:value("OWNER_TEST")};
+ const withdrawalToken="c".repeat(64),withdrawalHash=await hashNewsletterToken(withdrawalToken);
+ await pool.query("INSERT INTO blacklace_newsletter_unsubscribe_tokens(contact_id,token_hash) VALUES($1,$2)",[active,withdrawalHash]);
+ assert.equal((await newsletterPublicAction("unsubscribe",{token:withdrawalToken},durable,store,now)).status,"unsubscribed");
  assert.equal((await pool.query("SELECT 1 FROM blacklace_newsletter_contacts WHERE id=$1",[active])).rowCount,0);
  // A missing isolated relation cannot produce a ready response (and cannot be
  // recreated by a public request). Roll back the TEMP schema change.
