@@ -4,7 +4,8 @@ import {readFile} from "node:fs/promises";
 import pg from "pg";
 import type {NeonQueryFunction} from "@neondatabase/serverless";
 import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation,hasEligibleNewsletterIssue} from "../blacklace-newsletter-db.ts";
-import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,hashNewsletterToken} from "../blacklace-newsletter.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,newsletterPublicIssueGate,hashNewsletterToken} from "../blacklace-newsletter.ts";
+import {ILLUSTRATED_GAZETTE_ID} from "../blacklace-gazette-illustrated.ts";
 const now=MAIL_NOT_BEFORE+1000,id="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:id};
 test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no send without opt-in",{skip:!process.env.BLACKLACE_NEWSLETTER_TEST_DATABASE_URL},async t=>{
@@ -24,10 +25,13 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  const value=(name:string)=>new RegExp("^BLACKLACE_NEWSLETTER_"+name+'\\s*=\\s*"([^"]*)"\\s*$',"m").exec(tracked)?.[1];
  const durable={manage:value("MANAGE"),delivery:value("DELIVERY"),accepting:value("ACCEPTING"),ownerTest:value("OWNER_TEST"),approvedIssue:value("APPROVED_ISSUE")};
  assert.equal(newsletterStatus(durable,now).status,"accepting");
- assert.equal(durable.approvedIssue,undefined);
+ assert.equal(durable.approvedIssue,ILLUSTRATED_GAZETTE_ID);
+ assert.deepEqual(newsletterPublicIssueGate(durable,now),{issueId:ILLUSTRATED_GAZETTE_ID});
+ assert.deepEqual(newsletterPublicIssueGate(durable,Date.parse("2027-01-08T23:00:00Z")),{});
  assert.equal(await newsletterSchemaReady(db),true);
  assert.equal(await hasEligibleNewsletterConfirmation(db),false);
  assert.equal(await hasEligibleNewsletterIssue(db,id),false);
+ assert.equal(await hasEligibleNewsletterIssue(db,ILLUSTRATED_GAZETTE_ID),false);
  const recipient="newsletter-fixture@example.invalid",request={email:recipient,consent:true,consentVersion:CONSENT_VERSION,source:"bnn24"};
  const mails:{recipientEmail:string;subject:string;body:string}[]=[];
  const send=async(mail:typeof mails[number])=>{mails.push(mail);return "gmail-fixture-"+mails.length;};
@@ -50,6 +54,7 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).status,"confirmed");
  assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).http,409);
  assert.equal(await hasEligibleNewsletterIssue(db,id),true);
+ assert.equal(await hasEligibleNewsletterIssue(db,ILLUSTRATED_GAZETTE_ID),true);
  assert.equal((await newsletterDeliverOne(durable,id,store,send,now)).status,"edition-not-approved-or-expired");
  assert.equal(mails.length,1);
  const deliveries=await Promise.all([newsletterDeliverOne(flags,id,store,send,now),newsletterDeliverOne(flags,id,store,send,now)]);
