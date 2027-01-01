@@ -106,6 +106,14 @@ export function approvedNewsletterEdition(flags:NewsletterFlags,issueId:unknown,
  const issue=EDITIONS[issueId as keyof typeof EDITIONS];
  return now>=issue.starts&&now<issue.expires?issue:null;
 }
+/** Public gate exposes only the exact separately approved v2, never subscriber data. */
+export function approvedNaturalGazetteIssue(flags:NewsletterFlags,issueId:unknown,now=Date.now()){
+ return issueId===ILLUSTRATED_GAZETTE_ID?approvedNewsletterEdition(flags,issueId,now):null;
+}
+export function newsletterPublicIssueGate(flags:NewsletterFlags,now=Date.now()){
+ const issue=approvedNaturalGazetteIssue(flags,ILLUSTRATED_GAZETTE_ID,now);
+ return newsletterStatus(flags,now).status==="accepting"&&issue?{issueId:issue.id}:{};
+}
 export async function newsletterDeliverOne(flags:NewsletterFlags,issueId:unknown,store:NewsletterStore,send:NewsletterSender,now=Date.now()):Promise<Result>{
  const issue=approvedNewsletterEdition(flags,issueId,now);
  if(!issue)return response("edition-not-approved-or-expired",409);
