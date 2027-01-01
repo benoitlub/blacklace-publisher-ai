@@ -68,27 +68,32 @@ test("optional island source is allowlisted, not arbitrary tracking data",()=>{
  assert.equal(normalizeNewsletterRequest({...request,source:"user-IP-or-id"})?.source,"direct");
 });
 
-test("tracked Wrangler acceptance requires DOI, never sends on request, no issue approval or owner test",async()=>{
+test("tracked Wrangler exact v2 window requires DOI, excludes v1, no owner test, no send on request",async()=>{
  const config=readFileSync(new URL("../../wrangler.toml",import.meta.url),"utf8");
  const variable=(name:string)=>new RegExp("^BLACKLACE_NEWSLETTER_"+name+'\\s*=\\s*"([^"]*)"\\s*$',"m").exec(config)?.[1];
  const rollout={manage:variable("MANAGE"),delivery:variable("DELIVERY"),accepting:variable("ACCEPTING"),ownerTest:variable("OWNER_TEST"),approvedIssue:variable("APPROVED_ISSUE")};
- assert.deepEqual(rollout,{manage:"enabled",delivery:"enabled",accepting:"enabled",ownerTest:"disabled",approvedIssue:undefined});
+ assert.deepEqual(rollout,{manage:"enabled",delivery:"enabled",accepting:"enabled",ownerTest:"disabled",approvedIssue:ILLUSTRATED_GAZETTE_ID});
  assert.doesNotMatch(config,/^\s*keep_vars\s*=\s*true\b/m);
- assert.doesNotMatch(config,/^BLACKLACE_NEWSLETTER_APPROVED_ISSUE\s*=/m);
+ assert.equal((config.match(/^BLACKLACE_NEWSLETTER_APPROVED_ISSUE\s*=/gm)||[]).length,1);
  const store=new Fixture();
  assert.deepEqual(newsletterStatus(rollout,now),{status:"accepting",http:200,consentVersion:CONSENT_VERSION});
+ assert.deepEqual(newsletterPublicIssueGate(rollout,now),{issueId:ILLUSTRATED_GAZETTE_ID});
+ assert.deepEqual(newsletterPublicIssueGate(rollout,Date.parse("2027-01-08T23:00:00Z")),{});
+ assert.equal(approvedNaturalGazetteIssue(rollout,issue,now),null);
  for(const field of ["manage","delivery","accepting"] as const)assert.equal(newsletterStatus({...rollout,[field]:"disabled"},now).status,"closed");
  assert.equal(newsletterStatus({...rollout,ownerTest:"enabled"},now).status,"closed");
  assert.equal((await newsletterPublicAction("request",{...request,consent:false},rollout,store,now)).http,400);
  assert.equal(store.requests,0);
  const neverSend=async()=>{throw Error("must not send");};
  assert.equal((await newsletterProcessOneConfirmation(rollout,store,neverSend,now)).status,"no-eligible-or-cap");
+ assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,neverSend,now)).status,"no-eligible-or-cap");
  assert.equal((await newsletterDeliverOne(rollout,issue,store,neverSend,now)).status,"edition-not-approved-or-expired");
  assert.equal(ownerTestReady(rollout,now),false);
  assert.equal((await newsletterPublicAction("request",request,rollout,store,now)).status,"request-accepted");
  assert.equal(store.state,"pending");
- const mails:{recipientEmail:string;subject:string;body:string}[]=[];
- const fakeSend=async(mail:typeof mails[number])=>{mails.push(mail);return "gmail-fixture-only";};
+ assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,neverSend,now)).status,"no-eligible-or-cap");
+ const mails:NewsletterMail[]=[];
+ const fakeSend=async(mail:NewsletterMail)=>{mails.push(mail);return "gmail-fixture-only";};
  assert.equal(mails.length,0);
  assert.equal((await newsletterPublicAction("confirm",{token:"c".repeat(64)},rollout,store,now)).http,409);
  assert.equal((await newsletterProcessOneConfirmation(rollout,store,fakeSend,now)).status,"confirmation-sent");
@@ -98,7 +103,12 @@ test("tracked Wrangler acceptance requires DOI, never sends on request, no issue
  assert.equal((await newsletterPublicAction("confirm",{token:confirm},rollout,store,now)).status,"confirmed");
  assert.equal((await newsletterDeliverOne(rollout,issue,store,neverSend,now)).status,"edition-not-approved-or-expired");
  assert.equal((await newsletterProcessOneConfirmation(rollout,store,neverSend,now)).status,"no-eligible-or-cap");
- assert.equal((await newsletterPublicAction("unsubscribe",{token},{...rollout,accepting:"disabled",delivery:"disabled"},store,now)).status,"unsubscribed");
+ assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,fakeSend,now)).status,"sent");
+ assert.equal(mails.length,2);assert.equal(newsletterGmailArguments(mails[1]).is_html,true);
+ assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,neverSend,now)).status,"no-eligible-or-cap");
+ assert.equal((await newsletterDeliverOne(rollout,ILLUSTRATED_GAZETTE_ID,store,neverSend,Date.parse("2027-01-08T23:00:00Z"))).status,"edition-not-approved-or-expired");
+ const editionUnsub=mails[1].body.match(/#unsubscribe=([a-f0-9]{64})/)?.[1];assert.ok(editionUnsub);
+ assert.equal((await newsletterPublicAction("unsubscribe",{token:editionUnsub},{...rollout,accepting:"disabled",delivery:"disabled"},store,now)).status,"unsubscribed");
  assert.equal(store.email,"");
 });
 
