@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
 const now=MAIL_NOT_BEFORE+1000,issue="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:issue};
 class Fixture implements NewsletterStore {
@@ -42,7 +42,7 @@ test("only actual double opt-in permits one approved and bounded mail; no CC; un
  assert.equal((await newsletterDeliverOne(flags,issue,store,send,now)).status,"no-eligible-or-cap");
  const unsub=mails[1].body.match(/#unsubscribe=([a-f0-9]{64})/)?.[1];assert.ok(unsub);
  assert.equal((await newsletterPublicAction("unsubscribe",{token:"b".repeat(64)},flags,store,now)).http,409);
- assert.equal((await newsletterPublicAction("unsubscribe",{token:unsub},{...flags,accepting:""},store,now)).status,"unsubscribed");
+ assert.equal((await newsletterPublicAction("unsubscribe",{token:unsub},{...flags,accepting:"",delivery:""},store,now)).status,"unsubscribed");
  assert.equal(store.email,"");assert.equal((await newsletterDeliverOne(flags,issue,store,send,now)).status,"no-eligible-or-cap");
 });
 test("uncertain provider result remains reserved, no automatic retry or confirmation",async()=>{
@@ -57,4 +57,10 @@ test("subscriber who opts out between reservation and delivery is not sent a mes
  const store=new Fixture();store.email="fixture@example.invalid";store.state="confirmed";store.isConfirmed=async()=>false;
  const send=async()=>{throw Error("must not send");};
  assert.equal((await newsletterDeliverOne(flags,issue,store,send,now)).status,"consent-withdrawn");
+});
+
+test("optional island source is allowlisted, not arbitrary tracking data",()=>{
+ for(const source of ["mj","rotas","loft","boutiques","salon-the","birdy","pepin","bnn24","quai","plateau","direct"])
+  assert.equal(normalizeNewsletterRequest({...request,source})?.source,source);
+ assert.equal(normalizeNewsletterRequest({...request,source:"user-IP-or-id"})?.source,"direct");
 });

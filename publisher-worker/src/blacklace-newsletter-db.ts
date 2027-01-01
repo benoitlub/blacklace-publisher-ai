@@ -3,6 +3,46 @@ import {CONSENT_VERSION,type NewsletterStore,type RequestInput} from "./blacklac
 type Sql=NeonQueryFunction<false,false>;
 const claim=(row:Record<string,unknown>|undefined)=>
  typeof row?.id==="string"&&typeof row.email==="string"?{id:row.id,email:row.email}:null;
+/** Read-only readiness for all five dedicated relations. No contact rows read. */
+export async function newsletterSchemaReady(sql:Sql):Promise<boolean>{
+ const rows=await sql`SELECT
+  to_regclass('public.blacklace_newsletter_contacts') IS NOT NULL AND
+  to_regclass('public.blacklace_newsletter_request_quota') IS NOT NULL AND
+  to_regclass('public.blacklace_newsletter_send_quota') IS NOT NULL AND
+  to_regclass('public.blacklace_newsletter_unsubscribe_tokens') IS NOT NULL AND
+  to_regclass('public.blacklace_newsletter_deliveries') IS NOT NULL AS ready`;
+ return rows[0]?.ready===true;
+}
+/** Maintenance only inside the authorized confirmation routine, never on a
+ * public request. A single atomic statement purges expired non-confirmed
+ * contacts (their tokens cascade), and old non-personal quota counters.
+ * Confirmed contacts, the singleton owner test, and other projects are untouched.
+ */
+export async function pruneNewsletter(sql:Sql):Promise<void>{
+ await sql`WITH abandoned AS (
+  DELETE FROM blacklace_newsletter_contacts
+   WHERE status<>'confirmed' AND requested_at<now()-interval '7 days' RETURNING 1
+ ), old_requests AS (
+  DELETE FROM blacklace_newsletter_request_quota
+   WHERE day<timezone('UTC',now())::date-30 RETURNING 1
+ ), old_sends AS (
+  DELETE FROM blacklace_newsletter_send_quota
+   WHERE day<timezone('UTC',now())::date-30 RETURNING 1
+ ) SELECT 1`;
+}
+/** Avoid any Gmail provider lookup if there is no eligible confirmation or the
+ * daily cap is already exhausted. The real claim remains the atomic quota gate.
+ */
+export async function hasEligibleNewsletterConfirmation(sql:Sql):Promise<boolean>{
+ const rows=await sql`SELECT EXISTS(
+  SELECT 1 FROM blacklace_newsletter_contacts WHERE status='pending'
+   AND consent_version=${CONSENT_VERSION} AND requested_at>=now()-interval '48 hours'
+ ) AND NOT EXISTS (
+  SELECT 1 FROM blacklace_newsletter_send_quota
+   WHERE day=timezone('UTC',now())::date AND attempts>=20
+ ) AS eligible`;
+ return rows[0]?.eligible===true;
+}
 /** The migration is deliberately operator-only. No schema creation on public requests. */
 export function newsletterStore(sql:Sql):NewsletterStore{
  return {

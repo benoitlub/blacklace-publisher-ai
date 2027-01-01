@@ -14,7 +14,7 @@ import { candidatureAddress, candidatureId, candidatureRevision, GERARD_GMAIL, g
 import { verifyPoulpeOwner } from "./poulpe-google-owner";
 import { verifyGerardGithubOidc } from "./gerard-github-oidc";
 import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNewsletterEdition,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
-import {newsletterStore} from "./blacklace-newsletter-db";
+import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation} from "./blacklace-newsletter-db";
 import {ownerTestReady,ownerTestApproval,runOwnerTest,ownerTestTokenAction,ownerTestPageHtml,OWNER_TEST_EMAIL,OWNER_TEST_ORIGIN} from "./blacklace-newsletter-owner-test";
 import {ownerTestStore} from "./blacklace-newsletter-owner-test-db";
 import { readGarden } from "./garden-readonly";
@@ -1427,7 +1427,7 @@ app.get("/api/blacklace-newsletter/status",async c=>{
   // Only after explicit activation; establish that the isolated schema exists.
   try{
     const sql=await getSql(c.env);
-    await sql`SELECT 1 FROM blacklace_newsletter_contacts LIMIT 1`;
+    if(!await newsletterSchemaReady(sql))return c.json({status:"unavailable"},503);
     return c.json({status:state.status,consentVersion:state.consentVersion});
   }catch{return c.json({status:"unavailable"},503);}
 });
@@ -1458,10 +1458,17 @@ app.post("/api/gerard/newsletter/dispatch",async c=>{
   let input:Record<string,unknown>;try{input=asRecord(JSON.parse(raw));}catch{return c.json({status:"invalid-request"},400);}
   const mode=input.mode;
   if(mode!=="confirmation"&&mode!=="issue")return c.json({status:"invalid-request"},400);
-  if(Object.keys(input).some(k=>!["mode","issueId"].includes(k)))return c.json({status:"invalid-request"},400);
+  if(mode==="confirmation"?Object.keys(input).length!==1:Object.keys(input).length!==2||Object.keys(input).some(k=>!["mode","issueId"].includes(k)))return c.json({status:"invalid-request"},400);
   if(mode==="issue"&&!approvedNewsletterEdition(flags,input.issueId))return c.json({status:"edition-not-approved-or-expired"},409);
   try{
-    const store=newsletterStore(await getSql(c.env));
+    const sql=await getSql(c.env);
+    if(!await newsletterSchemaReady(sql))return c.json({status:"unavailable"},503);
+    if(mode==="confirmation"){
+      // Fail closed on maintenance failure; no provider call for an empty queue.
+      await pruneNewsletter(sql);
+      if(!await hasEligibleNewsletterConfirmation(sql))return c.json({status:"no-eligible-or-cap"});
+    }
+    const store=newsletterStore(sql);
     const {connection}=await findGerardGmail(c.env);
     if(!connection)return c.json({status:"gmail-sender-unverified"},503);
     const send:NewsletterSender=async mail=>{
