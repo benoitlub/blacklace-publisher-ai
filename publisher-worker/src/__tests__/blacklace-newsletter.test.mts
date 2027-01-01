@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
+import {readFileSync} from "node:fs";
+import {ownerTestReady} from "../blacklace-newsletter-owner-test.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterStatus,normalizeNewsletterRequest,hashNewsletterToken,type NewsletterStore,type RequestInput} from "../blacklace-newsletter.ts";
 const now=MAIL_NOT_BEFORE+1000,issue="blacklace-gazette-2027-01-01-v1";
 const flags={manage:"enabled",accepting:"enabled",delivery:"enabled",approvedIssue:issue};
 class Fixture implements NewsletterStore {
@@ -63,4 +65,25 @@ test("optional island source is allowlisted, not arbitrary tracking data",()=>{
  for(const source of ["mj","rotas","loft","boutiques","salon-the","birdy","pepin","bnn24","quai","plateau","direct"])
   assert.equal(normalizeNewsletterRequest({...request,source})?.source,source);
  assert.equal(normalizeNewsletterRequest({...request,source:"user-IP-or-id"})?.source,"direct");
+});
+
+test("tracked Wrangler phase keeps withdrawal durable without any acceptance, dispatch, issue approval or owner test",async()=>{
+ const config=readFileSync(new URL("../../wrangler.toml",import.meta.url),"utf8");
+ const variable=(name:string)=>new RegExp("^BLACKLACE_NEWSLETTER_"+name+'\\s*=\\s*"([^"]*)"\\s*$',"m").exec(config)?.[1];
+ const rollout={manage:variable("MANAGE"),delivery:variable("DELIVERY"),accepting:variable("ACCEPTING"),ownerTest:variable("OWNER_TEST"),approvedIssue:variable("APPROVED_ISSUE")};
+ assert.deepEqual(rollout,{manage:"enabled",delivery:"disabled",accepting:"disabled",ownerTest:"disabled",approvedIssue:undefined});
+ assert.doesNotMatch(config,/^\s*keep_vars\s*=\s*true\b/m);
+ assert.doesNotMatch(config,/^BLACKLACE_NEWSLETTER_APPROVED_ISSUE\s*=/m);
+ const store=new Fixture();
+ assert.equal(newsletterStatus(rollout,now).status,"closed");
+ assert.equal((await newsletterPublicAction("request",request,rollout,store,now)).http,503);
+ assert.equal(store.requests,0);
+ const neverSend=async()=>{throw Error("must not send");};
+ assert.equal((await newsletterProcessOneConfirmation(rollout,store,neverSend,now)).status,"closed");
+ assert.equal((await newsletterDeliverOne(rollout,issue,store,neverSend,now)).status,"edition-not-approved-or-expired");
+ assert.equal(ownerTestReady(rollout,now),false);
+ const token="c".repeat(64);
+ store.state="confirmed";store.email="fixture@example.invalid";store.unsubHash=await hashNewsletterToken(token);
+ assert.equal((await newsletterPublicAction("unsubscribe",{token},rollout,store,now)).status,"unsubscribed");
+ assert.equal(store.email,"");
 });
