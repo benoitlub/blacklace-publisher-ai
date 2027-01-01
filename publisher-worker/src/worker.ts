@@ -13,7 +13,7 @@ import { generateMistralImage, downloadMistralImage, MistralImageError } from ".
 import { candidatureAddress, candidatureId, candidatureRevision, GERARD_GMAIL, gmailCandidatureReceipt, parseCandidatureMail } from "./candidature-mail";
 import { verifyPoulpeOwner } from "./poulpe-google-owner";
 import { verifyGerardGithubOidc } from "./gerard-github-oidc";
-import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNewsletterEdition,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
+import {newsletterStatus,newsletterPublicAction,newsletterProcessOneConfirmation,newsletterDeliverOne,newsletterDeliveryReady,approvedNewsletterEdition,newsletterGmailArguments,NEWSLETTER_ORIGIN,MAX_REQUEST_BYTES,type NewsletterSender} from "./blacklace-newsletter";
 import {newsletterStore,newsletterSchemaReady,pruneNewsletter,hasEligibleNewsletterConfirmation} from "./blacklace-newsletter-db";
 import {ownerTestReady,ownerTestApproval,runOwnerTest,ownerTestTokenAction,ownerTestPageHtml,OWNER_TEST_EMAIL,OWNER_TEST_ORIGIN} from "./blacklace-newsletter-owner-test";
 import {ownerTestStore} from "./blacklace-newsletter-owner-test-db";
@@ -1477,7 +1477,7 @@ app.post("/api/gerard/newsletter/dispatch",async c=>{
       const result=await executeComposioTool(c.env,{
         toolSlug:"GMAIL_SEND_EMAIL",connectedAccountId:connection.account.id,userId:connection.userId,
         apiKeyOverride:connection.projectKey,timeoutMs:20000,
-        arguments:{user_id:"me",recipient_email:mail.recipientEmail,subject:mail.subject,body:mail.body,is_html:false}
+        arguments:newsletterGmailArguments(mail)
       });
       return gmailCandidatureReceipt(result);
     };
