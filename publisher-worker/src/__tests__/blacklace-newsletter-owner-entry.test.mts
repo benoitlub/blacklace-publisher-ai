@@ -30,11 +30,13 @@ test("real Worker HTTP entry points: closed defaults, isolated owner-only guard,
   // Execute the actual page script with a minimal DOM and local response fixture:
   // fragment disappears, no fetch until click, no real-subscription claim.
   const source=/<script>([\s\S]+)<\/script>/.exec(html)?.[1];assert.ok(source);
-  const status={textContent:""},button={textContent:"",hidden:true,disabled:false,handler:undefined as undefined|(()=>Promise<void>),addEventListener(_:string,fn:()=>Promise<void>){this.handler=fn;}};
-  const calls:unknown[]=[];const location={hash:"#confirm="+"a".repeat(64),pathname:"/api/blacklace-newsletter/owner-test"};
-  vm.runInNewContext(source,{URLSearchParams,location,history:{replaceState(){location.hash="";}},document:{getElementById(id:string){return id==="status"?status:button;}},fetch:async(...args:unknown[])=>{calls.push(args);return {ok:true,json:async()=>({status:"owner-test-confirmed"})};}});
+  const status={textContent:""},button={textContent:"",hidden:true,disabled:false,onclick:null as null|(()=>Promise<void>)};
+  const calls:unknown[]=[];let hashchange:(()=>void)|undefined;const location={hash:"#confirm="+"a".repeat(64),pathname:"/api/blacklace-newsletter/owner-test"};
+  vm.runInNewContext(source,{URLSearchParams,location,history:{replaceState(){location.hash="";}},window:{addEventListener(event:string,fn:()=>void){assert.equal(event,"hashchange");hashchange=fn;}},document:{getElementById(id:string){return id==="status"?status:button;}},fetch:async(...args:unknown[])=>{calls.push(args);return {ok:true,json:async()=>({status:String(args[0]).endsWith("/confirm")?"owner-test-confirmed":"owner-test-withdrawn"})};}});
   assert.equal(location.hash,"");assert.equal(button.hidden,false);assert.equal(calls.length,0);
-  assert.ok(button.handler);await button.handler();assert.equal(calls.length,1);assert.match(status.textContent,/Aucun abonnement réel/);
+  assert.ok(button.onclick);await button.onclick();assert.equal(calls.length,1);assert.match(status.textContent,/Aucun abonnement réel/);
+  // Reopen the withdrawal link in the same tab: hash-only navigation must not auto-submit or be lost.
+  assert.ok(hashchange);location.hash="#unsubscribe="+"b".repeat(64);hashchange();assert.equal(calls.length,1);assert.equal(location.hash,"");assert.ok(button.onclick);await button.onclick();assert.equal(calls.length,2);assert.match(status.textContent,/Aucune liste réelle modifiée/);
   assert.deepEqual(external,[]);
  }finally{Date.now=previous;globalThis.fetch=fetchBefore;}
 });

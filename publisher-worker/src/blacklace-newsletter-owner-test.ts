@@ -62,19 +62,24 @@ export async function ownerTestTokenAction(flags:NewsletterFlags,action:string,i
 export const ownerTestPageHtml=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Gazette · Test propriétaire uniquement</title><style>:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#061719;color:#f8eed3}main{max-width:620px;margin:10vh auto;padding:24px}h1{color:#e5c779;font-family:Georgia,serif}button{font:inherit;background:#e5c779;color:#162721;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;min-height:44px}[hidden]{display:none!important}</style></head>
 <body><main><p>BLACKLACE · CONTRÔLE PRIVÉ</p><h1>Test propriétaire uniquement</h1><p>Ce contrôle ne vous inscrit pas à la vraie Gazette. Aucune édition ni autre destinataire ne font partie du test.</p><p id="status" role="status" aria-live="polite">Lien de test non valide.</p><button id="action" type="button" hidden></button></main><script>
 "use strict";
-const params=new URLSearchParams(location.hash.slice(1)),mode=params.has("confirm")?"confirm":params.has("unsubscribe")?"unsubscribe":"",token=mode?params.get(mode):null;
 const status=document.getElementById("status"),button=document.getElementById("action");
-if(location.hash)history.replaceState(null,"",location.pathname);
-if(token&&/^[a-f0-9]{64}$/.test(token)){
+let revision=0;
+function loadToken(){
+ const current=++revision,params=new URLSearchParams(location.hash.slice(1)),mode=params.has("confirm")?"confirm":params.has("unsubscribe")?"unsubscribe":"",token=mode?params.get(mode):null;
+ if(location.hash)history.replaceState(null,"",location.pathname);
+ button.onclick=null;button.hidden=true;button.disabled=false;status.textContent="Lien de test non valide.";
+ if(!token||!/^[a-f0-9]{64}$/.test(token))return;
  status.textContent=mode==="confirm"?"Confirmez uniquement ce contrôle propriétaire, pas un abonnement.":"Retirez ce contrôle et supprimez ses jetons.";
  button.hidden=false;button.textContent=mode==="confirm"?"Confirmer le test":"Retirer le test";
- button.addEventListener("click",async()=>{
+ button.onclick=async()=>{
   button.disabled=true;
   try{
    const r=await fetch(location.pathname+"/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token}),cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
    const p=await r.json();if(!r.ok||p.status!==(mode==="confirm"?"owner-test-confirmed":"owner-test-withdrawn"))throw Error("unverified");
+   if(current!==revision)return;
    status.textContent=mode==="confirm"?"Test confirmé. Aucun abonnement réel n’a été créé.":"Test retiré, jetons supprimés. Aucune liste réelle modifiée.";button.hidden=true;
-  }catch{status.textContent="Le résultat du test n’a pas pu être vérifié. Aucun nouvel envoi n’est demandé.";button.disabled=false;}
- });
+  }catch{if(current!==revision)return;status.textContent="Le résultat du test n’a pas pu être vérifié. Aucun nouvel envoi n’est demandé.";button.disabled=false;}
+ };
 }
+window.addEventListener("hashchange",loadToken);loadToken();
 </script></body></html>`;
