@@ -6,15 +6,15 @@ export const ILLUSTRATED_GAZETTE_ID="blacklace-gazette-2027-01-01-v2";
 export const ILLUSTRATED_GAZETTE_SUBJECT="La Gazette de Blacklace · Notre rendez-vous musical et nos haltes de lecture";
 const BASE="https://benoitlub.github.io/blacklace-echo/";
 export const ILLUSTRATED_GAZETTE_IMAGES=Object.freeze({
- reboot:{src:BASE+"newsletter/images/reboot.jpg",alt:"La cascade du Reboot et son bassin, sur Blacklace Island",caption:"La cascade du Reboot · Un décor à explorer",href:BASE+"island/#coastal-walk%2F%23waterfall"},
- birdy:{src:BASE+"newsletter/images/birdy.jpg",alt:"La baie de Rotas depuis la terrasse du Café Birdy",caption:"La terrasse du Café Birdy · Vue sur la baie",href:BASE+"cafe-birdy/#baie"},
- plateau:{src:BASE+"newsletter/images/plateau.jpg",alt:"Le Plateau Céleste dans son décor nocturne",caption:"Le Plateau Céleste · Décor nocturne",href:BASE+"coastal-walk/#celestial-plateau"},
+ reboot:{src:BASE+"newsletter/images/reboot.jpg",height:313,alt:"La cascade du Reboot et son bassin, sur Blacklace Island",caption:"Cascade du Reboot · Décor diurne",href:BASE+"island/#coastal-walk%2F%23waterfall"},
+ birdy:{src:BASE+"newsletter/images/birdy.jpg",height:368,alt:"La baie de Rotas depuis la terrasse du Café Birdy",caption:"Baie de Rotas · Vue depuis le Café Birdy",href:BASE+"cafe-birdy/#baie"},
+ plateau:{src:BASE+"newsletter/images/plateau.jpg",height:311,alt:"Le Plateau Céleste dans son décor nocturne",caption:"Le Plateau Céleste · Décor nocturne",href:BASE+"coastal-walk/#celestial-plateau"},
 });
 const WEB=BASE+"newsletter/#edition-02";
 const esc=(v:string)=>v.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
 const paragraph=(s:string)=>`<p style="font:400 16px/1.6 Arial,sans-serif;color:#f1eee4;margin:0 0 16px">${s}</p>`;
 const textLink=(label:string,href:string)=>`<a href="${esc(href)}" style="color:#e2c784;text-decoration:underline;font-weight:bold">${esc(label)}</a>`;
-const picture=(asset:typeof ILLUSTRATED_GAZETTE_IMAGES.reboot)=>`<a href="${esc(asset.href)}" style="display:block;text-decoration:none"><img src="${esc(asset.src)}" width="552" height="310" alt="${esc(asset.alt)}" style="display:block;width:100%;max-width:552px;height:auto;background-color:#253638;color:#e2c784;border:0;border-radius:10px;font:16px/1.5 Arial,sans-serif"></a><p style="color:#d7cdb5;font:13px/1.5 Arial,sans-serif;margin:8px 0 22px">${textLink(asset.caption,asset.href)}</p>`;
+const picture=(asset:typeof ILLUSTRATED_GAZETTE_IMAGES.reboot)=>`<a href="${esc(asset.href)}" style="display:block;text-decoration:none"><img src="${esc(asset.src)}" width="552" height="${asset.height}" alt="${esc(asset.alt)}" style="display:block;width:100%;max-width:552px;height:auto;background-color:#253638;color:#e2c784;border:0;border-radius:10px;font:16px/1.5 Arial,sans-serif"></a><p style="color:#d7cdb5;font:13px/1.5 Arial,sans-serif;margin:8px 0 22px">${textLink(asset.caption,asset.href)}</p>`;
 /** Gmail html body; use only for the exact v2 edition after independent approval. */
 export function renderIllustratedGazette(unsubscribeUrl:string):string{
  return `<div lang="fr" style="background:#111b20;color:#f1eee4;padding:18px 10px;margin:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#19292d;border:1px solid #536c66;border-radius:16px"><tr><td style="padding:24px">
