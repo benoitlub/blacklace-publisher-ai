@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
-import worker from "../worker.ts";
+import * as workerModule from "../worker.ts";
+// tsx loads this Worker TS entry through CJS interop in the current package.
+const rawWorker=(workerModule as any).default;
+const worker=typeof rawWorker?.fetch==="function"?rawWorker:rawWorker?.default;
+assert.equal(typeof worker?.fetch,"function","real Worker fetch export available");
 import {CONSENT_VERSION,MAIL_NOT_BEFORE,NEWSLETTER_ORIGIN} from "../blacklace-newsletter.ts";
 import {OWNER_TEST_APPROVAL,OWNER_TEST_ORIGIN,OWNER_TEST_PAGE} from "../blacklace-newsletter-owner-test.ts";
 const now=MAIL_NOT_BEFORE+1000,flags={BLACKLACE_NEWSLETTER_OWNER_TEST:"enabled"};
