@@ -1,3 +1,4 @@
+import {ILLUSTRATED_GAZETTE_ID,ILLUSTRATED_GAZETTE_SUBJECT,renderIllustratedGazette} from "./blacklace-gazette-illustrated";
 /** Blacklace-only opt-in. The public route never calls Gmail and never exposes a list. */
 export const CONSENT_VERSION="blacklace-gazette-consent-v1";
 export const NEWSLETTER_ORIGIN="https://benoitlub.github.io";
@@ -18,7 +19,7 @@ export type NewsletterStore={
  isConfirmed(id:string):Promise<boolean>;
  finishIssue(id:string,issueId:string,receipt:string|null):Promise<void>;
 };
-export type NewsletterSender=(mail:{recipientEmail:string;subject:string;body:string})=>Promise<string|null>;
+export type NewsletterSender=(mail:{recipientEmail:string;subject:string;body:string;isHtml?:true})=>Promise<string|null>;
 export type NewsletterFlags={manage?:string;accepting?:string;delivery?:string;approvedIssue?:string;ownerTest?:string};
 export type NewsletterHttpStatus=200|202|400|403|404|409|429|502|503;
 export type Result={status:string;http:NewsletterHttpStatus;consentVersion?:string};
@@ -28,6 +29,10 @@ export const EDITIONS=Object.freeze({
   starts:MAIL_NOT_BEFORE,expires:Date.parse("2027-01-08T23:00:00Z"),
   subject:"La Gazette de Blacklace · Notre rendez-vous musical et nos haltes de lecture",
   body:"Natasha · Faites une pause chez Birdy ou dans le hamac de Noa. Reprenez votre lecture grâce à votre marque-page.\n\nNikolas · Feuch Frequency, tous les jours de 17h30 à 18h00, heure de Paris, sur le Plateau Céleste. Aucun artiste ou public présent n’est annoncé sans vérification.\n\nL’édition du 31/12 est à lire comme une archive, pas un programme à venir. Les rubriques Natasha et Nikolas sont des textes fictionnels éditoriaux, pas des contributions autonomes attestées.\n\nLire la Gazette : "+GAZETTE_URL+"\n\nMise en forme : Publisher. Distribution : Gérard, Blacklace Island."
+ }),
+ [ILLUSTRATED_GAZETTE_ID]:Object.freeze({
+  id:ILLUSTRATED_GAZETTE_ID,starts:MAIL_NOT_BEFORE,expires:Date.parse("2027-01-08T23:00:00Z"),
+  subject:ILLUSTRATED_GAZETTE_SUBJECT,format:"html" as const,
  })
 });
 const typed=(v:unknown):Record<string,unknown>=>v&&typeof v==="object"&&!Array.isArray(v)?v as Record<string,unknown>:{};
@@ -106,7 +111,9 @@ export async function newsletterDeliverOne(flags:NewsletterFlags,issueId:unknown
   if(!claim)return response("no-eligible-or-cap");
   // No recipient comes from the caller. Re-check the active opt-in immediately before delivery.
   if(!await store.isConfirmed(claim.id))return response("consent-withdrawn");
-  const receipt=await send({recipientEmail:claim.email,subject:issue.subject,body:issue.body+"\n\nVous recevez cette Gazette après confirmation de votre abonnement. Désinscription : "+link("unsubscribe",unsub)});
+  const receipt=await send("format" in issue&&issue.format==="html"
+   ? {recipientEmail:claim.email,subject:issue.subject,body:renderIllustratedGazette(link("unsubscribe",unsub)),isHtml:true}
+   : {recipientEmail:claim.email,subject:issue.subject,body:issue.body+"\n\nVous recevez cette Gazette après confirmation de votre abonnement. Désinscription : "+link("unsubscribe",unsub)});
   if(!validReceipt(receipt)){await store.finishIssue(claim.id,issue.id,null);return response("delivery-unknown-no-retry",502);}
   await store.finishIssue(claim.id,issue.id,receipt);
   return response("sent");
