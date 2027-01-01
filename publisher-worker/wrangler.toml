@@ -18,12 +18,14 @@ METRICOOL_PUBLISHING_ENABLED = "true"
 # Gazette: operator migration completed with separate consent. Keep withdrawal
 # durable across ordinary Wrangler deployments; opening and delivery require
 # separately validated changes. Only visitor-requested confirmations are open.
-# No editorial approval is present; do not
+# Benoît has explicitly approved the January 1 v2 edition only, expiring
+# Jan 8 23:00 UTC. Remove only APPROVED_ISSUE after expiry. Do not
 # use keep_vars, which would retain stale dashboard settings globally.
 BLACKLACE_NEWSLETTER_MANAGE = "enabled"
 BLACKLACE_NEWSLETTER_DELIVERY = "enabled"
 BLACKLACE_NEWSLETTER_ACCEPTING = "enabled"
 BLACKLACE_NEWSLETTER_OWNER_TEST = "disabled"
+BLACKLACE_NEWSLETTER_APPROVED_ISSUE = "blacklace-gazette-2027-01-01-v2"
 
 # Bound from the account-wide Cloudflare Secrets Store (not the classic
 # per-Worker "Variables and Secrets" tab). worker.ts resolves this via
