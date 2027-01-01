@@ -1,3 +1,4 @@
+import { discoverSocialAnalytics } from "./social-analytics-discovery";
 import { publisherCronPlan } from "./scheduled-cadence";
 import { editorialReviewVersion, reviewEditorialCaption } from "./editorial-caption-review";
 import { publicationVeto } from "./publication-veto";
@@ -595,8 +596,8 @@ function extractItems(payload: unknown): unknown[] {
   return [];
 }
 
-async function listComposioConnectedAccounts(env: Env): Promise<ComposioConnectedAccount[]> {
-  return discoverComposioAccounts(await composioUserId(env), (path) => composioRequest(env, path));
+async function listComposioConnectedAccounts(env: Env, signal?: AbortSignal): Promise<ComposioConnectedAccount[]> {
+  return discoverComposioAccounts(await composioUserId(env), (path) => composioRequest(env, path, { signal }));
 }
 
 function isActiveComposioStatus(status: string): boolean {
@@ -607,7 +608,7 @@ function accountFor(accounts: ComposioConnectedAccount[], toolkitSlug: string): 
   return accounts.find((account) => (toolkitSlug === "metricool" ? isMetricoolToolkit(account.toolkitSlug) : account.toolkitSlug === toolkitSlug) && isActiveComposioStatus(account.status)) ?? null;
 }
 
-async function listComposioTools(env: Env, toolkitSlug: string, timeoutMs?: number, maxPages = 30): Promise<ComposioTool[]> {
+async function listComposioTools(env: Env, toolkitSlug: string, timeoutMs?: number, maxPages = 30, signal?: AbortSignal): Promise<ComposioTool[]> {
   const normalizedToolkit = normalize(toolkitSlug);
   for (const parameter of ["toolkit_slugs", "toolkit_slug"]) {
     const found = new Map<string, ComposioTool>();
@@ -615,7 +616,7 @@ async function listComposioTools(env: Env, toolkitSlug: string, timeoutMs?: numb
     let cursor = "";
     try {
       for (let page = 0; page < maxPages; page++) {
-        const payload = await composioRequest(env, `/tools?${parameter}=${encodeURIComponent(toolkitSlug)}&limit=250${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`, timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {});
+        const payload = await composioRequest(env, `/tools?${parameter}=${encodeURIComponent(toolkitSlug)}&limit=250${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`, signal ? { signal } : timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {});
         for (const item of extractItems(payload)) {
           const record = asRecord(item);
           const slug = stringValue(record.slug ?? record.name ?? record.tool_slug ?? record.toolSlug);
@@ -4797,6 +4798,27 @@ app.get("/api/observatory/capability-gap", async (c) => {
   const mission = String(c.req.query("mission") || "").slice(0, 250);
   const allowed: PublisherCapability[] = ["content.plan","content.write","content.repurpose","social.publish","visual.generate","video.generate","analytics.read"];
   if (!allowed.includes(capability)) return c.json({ status: "rejected", error: "Unknown capability." }, 400);
+  // Keep generic capability discovery unchanged; bounded social reads use
+  // only the existing relevant connected toolkits, never provider execution.
+  if (capability === "analytics.read" && /social|facebook|instagram|metricool|post.?performance|engagement|reach|impression/i.test(mission)) {
+    const result = await discoverSocialAnalytics({
+      accounts: signal => listComposioConnectedAccounts(c.env, signal),
+      tools: (toolkit, signal) => listComposioTools(c.env, toolkit, undefined, 30, signal),
+      active: account => isActiveComposioStatus(account.status),
+      matches: tool => {
+        const pack = executableToolPack(tool, true);
+        return pack.candidateForExecution && pack.capabilities.includes(capability) && toolMatchesMission(tool, capability, mission) ? pack : null;
+      },
+    });
+    const status = result.matches.length ? "candidates-found" : result.complete ? "gap" : "unavailable";
+    return c.json({
+      status, contract: "publisher-capability-gap-v1", capability,
+      mission: mission || null, matches: result.matches, discoveryRequired: result.complete && !result.matches.length,
+      discoveryComplete: result.complete, failures: result.failures,
+      executionVerified: false, executable: false, measurementsVerified: false,
+      scope: "primary-project-social-tool-inventory",
+    });
+  }
   try {
     const accounts = await listComposioConnectedAccounts(c.env);
     const toolkits = [...new Set(accounts.filter((account) => isActiveComposioStatus(account.status)).map((account) => account.toolkitSlug))];
