@@ -29,6 +29,9 @@ test("isolated PostgreSQL: quota, real consent, deduplication, deletion and no s
  const confirms=await Promise.all([newsletterProcessOneConfirmation(flags,store,send,now),newsletterProcessOneConfirmation(flags,store,send,now)]);
  assert.equal(confirms.filter(x=>x.status==="confirmation-sent").length,1);assert.equal(mails.length,1);
  const token=mails[0].body.match(/#confirm=([a-f0-9]{64})/)?.[1];assert.ok(token);
+ await pool.query("UPDATE blacklace_newsletter_contacts SET confirmation_expires_at=now()-interval '1 second'");
+ assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).http,409);
+ await pool.query("UPDATE blacklace_newsletter_contacts SET confirmation_expires_at=now()+interval '1 minute'");
  assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).status,"confirmed");
  assert.equal((await newsletterPublicAction("confirm",{token},flags,store,now)).http,409);
  const deliveries=await Promise.all([newsletterDeliverOne(flags,id,store,send,now),newsletterDeliverOne(flags,id,store,send,now)]);

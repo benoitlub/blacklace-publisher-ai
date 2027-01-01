@@ -19,7 +19,7 @@ export type NewsletterStore={
  finishIssue(id:string,issueId:string,receipt:string|null):Promise<void>;
 };
 export type NewsletterSender=(mail:{recipientEmail:string;subject:string;body:string})=>Promise<string|null>;
-export type NewsletterFlags={manage?:string;accepting?:string;delivery?:string;approvedIssue?:string};
+export type NewsletterFlags={manage?:string;accepting?:string;delivery?:string;approvedIssue?:string;ownerTest?:string};
 export type NewsletterHttpStatus=200|202|400|403|404|409|429|502|503;
 export type Result={status:string;http:NewsletterHttpStatus;consentVersion?:string};
 export const EDITIONS=Object.freeze({
@@ -33,7 +33,7 @@ export const EDITIONS=Object.freeze({
 const typed=(v:unknown):Record<string,unknown>=>v&&typeof v==="object"&&!Array.isArray(v)?v as Record<string,unknown>:{};
 const response=(status:string,http:NewsletterHttpStatus=200):Result=>({status,http});
 export function newsletterStatus(flags:NewsletterFlags,now=Date.now()):Result{
- return flags.manage==="enabled"&&flags.accepting==="enabled"&&flags.delivery==="enabled"&&now>=MAIL_NOT_BEFORE
+ return flags.ownerTest!=="enabled"&&flags.manage==="enabled"&&flags.accepting==="enabled"&&flags.delivery==="enabled"&&now>=MAIL_NOT_BEFORE
   ? {...response("accepting"),consentVersion:CONSENT_VERSION}:response("closed",503);
 }
 export function normalizeNewsletterRequest(input:unknown):RequestInput|null{
@@ -72,7 +72,7 @@ export async function newsletterPublicAction(action:string,input:unknown,flags:N
 function link(action:string,token:string){return GAZETTE_URL+"#"+action+"="+token;}
 const validReceipt=(v:unknown):v is string=>typeof v==="string"&&/^[a-zA-Z0-9_-]{5,160}$/.test(v);
 export function newsletterDeliveryReady(flags:NewsletterFlags,now=Date.now()){
- return flags.manage==="enabled"&&flags.delivery==="enabled"&&now>=MAIL_NOT_BEFORE;
+ return flags.ownerTest!=="enabled"&&flags.manage==="enabled"&&flags.delivery==="enabled"&&now>=MAIL_NOT_BEFORE;
 }
 export async function newsletterProcessOneConfirmation(flags:NewsletterFlags,store:NewsletterStore,send:NewsletterSender,now=Date.now()):Promise<Result>{
  if(!newsletterDeliveryReady(flags,now))return response("closed",503);

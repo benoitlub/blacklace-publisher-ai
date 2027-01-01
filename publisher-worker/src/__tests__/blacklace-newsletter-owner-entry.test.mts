@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import worker from "../worker.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE,NEWSLETTER_ORIGIN} from "../blacklace-newsletter.ts";
+import {OWNER_TEST_APPROVAL,OWNER_TEST_ORIGIN,OWNER_TEST_PAGE} from "../blacklace-newsletter-owner-test.ts";
+const now=MAIL_NOT_BEFORE+1000,flags={BLACKLACE_NEWSLETTER_OWNER_TEST:"enabled"};
+const approval={consent:true,consentVersion:CONSENT_VERSION,confirm:OWNER_TEST_APPROVAL};
+test("real Worker HTTP entry points: closed defaults, isolated owner-only guard, no production requests or external calls",async()=>{
+ const previous=Date.now,fetchBefore=globalThis.fetch,external:string[]=[];
+ Date.now=()=>now;globalThis.fetch=async (input)=>{external.push(String(input));throw Error("external request forbidden in test");};
+ try{
+  const request=(path:string,env:Record<string,string>,method="GET",origin=NEWSLETTER_ORIGIN,body?:unknown,auth?:string)=>worker.fetch(new Request(OWNER_TEST_ORIGIN+path,{method,headers:{Origin:origin,...(body?{"Content-Type":"application/json"}:{}),...(auth?{Authorization:"Bearer "+auth}:{})},body:body?JSON.stringify(body):undefined}),env,{waitUntil(){}} as any);
+  assert.equal((await request("/api/blacklace-newsletter/owner-test",{})).status,503);
+  assert.equal((await request("/api/gerard/newsletter/owner-test",{},"POST",NEWSLETTER_ORIGIN,approval)).status,503);
+  assert.equal((await request("/api/blacklace-newsletter/status",flags)).status,503);
+  assert.equal((await request("/api/blacklace-newsletter/request",flags,"POST",NEWSLETTER_ORIGIN,{email:"other@example.invalid",consent:true,consentVersion:CONSENT_VERSION})).status,503);
+  assert.equal((await request("/api/gerard/newsletter/dispatch",flags,"POST",NEWSLETTER_ORIGIN,{mode:"issue",issueId:"blacklace-gazette-2027-01-01-v1"})).status,503);
+  assert.equal((await request("/api/gerard/newsletter/owner-test",flags,"POST",NEWSLETTER_ORIGIN,approval,"invalid")).status,403);
+  assert.equal((await request("/api/gerard/newsletter/owner-test",flags,"POST",NEWSLETTER_ORIGIN,{...approval,email:"other@example.invalid"},"invalid")).status,400);
+  assert.equal((await request("/api/blacklace-newsletter/owner-test/confirm",flags,"POST",NEWSLETTER_ORIGIN,{token:"a".repeat(64)})).status,403);
+  assert.equal((await request("/api/blacklace-newsletter/owner-test",{...flags,BLACKLACE_NEWSLETTER_MANAGE:"enabled"})).status,503);
+  const page=await request("/api/blacklace-newsletter/owner-test",flags);
+  assert.equal(page.status,200);assert.equal(page.headers.get("Cache-Control"),"no-store");assert.match(page.headers.get("Referrer-Policy")??"",/no-referrer/);
+  const html=await page.text();assert.match(html,/Test propriétaire uniquement/);assert.doesNotMatch(html,/<form/);
+  // Execute the actual page script with a minimal DOM and local response fixture:
+  // fragment disappears, no fetch until click, no real-subscription claim.
+  const source=/<script>([\s\S]+)<\/script>/.exec(html)?.[1];assert.ok(source);
+  const status={textContent:""},button={textContent:"",hidden:true,disabled:false,handler:undefined as undefined|(()=>Promise<void>),addEventListener(_:string,fn:()=>Promise<void>){this.handler=fn;}};
+  const calls:unknown[]=[];const location={hash:"#confirm="+"a".repeat(64),pathname:"/api/blacklace-newsletter/owner-test"};
+  vm.runInNewContext(source,{URLSearchParams,location,history:{replaceState(){location.hash="";}},document:{getElementById(id:string){return id==="status"?status:button;}},fetch:async(...args:unknown[])=>{calls.push(args);return {ok:true,json:async()=>({status:"owner-test-confirmed"})};}});
+  assert.equal(location.hash,"");assert.equal(button.hidden,false);assert.equal(calls.length,0);
+  assert.ok(button.handler);await button.handler();assert.equal(calls.length,1);assert.match(status.textContent,/Aucun abonnement réel/);
+  assert.deepEqual(external,[]);
+ }finally{Date.now=previous;globalThis.fetch=fetchBefore;}
+});

@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import pg from "pg";
+import type {NeonQueryFunction} from "@neondatabase/serverless";
+import {ownerTestStore} from "../blacklace-newsletter-owner-test-db.ts";
+import {CONSENT_VERSION,MAIL_NOT_BEFORE} from "../blacklace-newsletter.ts";
+import {OWNER_TEST_APPROVAL,OWNER_TEST_EMAIL,runOwnerTest,ownerTestTokenAction} from "../blacklace-newsletter-owner-test.ts";
+const flags={ownerTest:"enabled"},now=MAIL_NOT_BEFORE+1000,approval={consent:true,consentVersion:CONSENT_VERSION,confirm:OWNER_TEST_APPROVAL};
+test("isolated PostgreSQL owner test: one reservation, 48h expiry, withdrawal clears material, no production table",{skip:!process.env.BLACKLACE_NEWSLETTER_TEST_DATABASE_URL},async t=>{
+ const url=new URL(process.env.BLACKLACE_NEWSLETTER_TEST_DATABASE_URL!);
+ assert.ok(["localhost","127.0.0.1"].includes(url.hostname)&&url.pathname==="/gazette_test","require a local disposable Gazette DB");
+ const setup=new pg.Pool({connectionString:url.href});
+ await setup.query("CREATE SCHEMA gazette_owner_fixture");await setup.end();
+ const pool=new pg.Pool({connectionString:url.href,options:"-c search_path=gazette_owner_fixture"});
+ t.after(async()=>pool.end());
+ await pool.query(await readFile(new URL("../../migrations/blacklace-newsletter-owner-test-v1.sql",import.meta.url),"utf8"));
+ const tag=async(parts:TemplateStringsArray,...values:unknown[])=>{
+  const statement=parts.reduce((s,p,i)=>s+(i?"$"+i:"")+p,"");return (await pool.query(statement,values)).rows;
+ };
+ const store=ownerTestStore(tag as unknown as NeonQueryFunction<false,false>),mails:{recipientEmail:string;subject:string;body:string}[]=[];
+ const send=async(mail:typeof mails[number])=>{mails.push(mail);return "gmail-fixture-owner";};
+ const results=await Promise.all([runOwnerTest(flags,true,approval,store,send,now),runOwnerTest(flags,true,approval,store,send,now)]);
+ assert.equal(results.filter(x=>x.status==="owner-test-confirmation-sent").length,1);
+ assert.equal(mails.length,1);assert.equal(mails[0].recipientEmail,OWNER_TEST_EMAIL);
+ const token=mails[0].body.match(/#confirm=([a-f0-9]{64})/)?.[1],unsub=mails[0].body.match(/#unsubscribe=([a-f0-9]{64})/)?.[1];assert.ok(token&&unsub);
+ const before=(await pool.query("SELECT * FROM blacklace_newsletter_owner_test")).rows[0];
+ assert.equal(before.status,"sent");assert.equal(before.confirm_hash.length,64);assert.notEqual(before.confirm_hash,token);
+ assert.ok(new Date(before.confirm_expires_at).getTime()-new Date(before.requested_at).getTime()<=48*3600000+1000);
+ // Expiry branch executed against the actual store, then reset only the disposable fixture.
+ await pool.query("UPDATE blacklace_newsletter_owner_test SET confirm_expires_at=now()-interval '1 second'");
+ assert.equal((await ownerTestTokenAction(flags,"confirm",{token},store,now)).http,409);
+ await pool.query("UPDATE blacklace_newsletter_owner_test SET confirm_expires_at=now()+interval '1 minute'");
+ assert.equal((await ownerTestTokenAction(flags,"confirm",{token},store,now)).status,"owner-test-confirmed");
+ assert.equal((await ownerTestTokenAction(flags,"unsubscribe",{token:unsub},store,now)).status,"owner-test-withdrawn");
+ const after=(await pool.query("SELECT * FROM blacklace_newsletter_owner_test")).rows[0];
+ assert.equal(after.status,"withdrawn");
+ for(const k of ["confirm_hash","unsubscribe_hash","receipt","confirmed_at","requested_at","confirm_expires_at"])assert.equal(after[k],null);
+ assert.equal((await runOwnerTest(flags,true,approval,store,send,now)).http,409);
+ assert.equal(mails.length,1);
+ const noProd=(await pool.query("SELECT to_regclass('gazette_owner_fixture.blacklace_newsletter_contacts') AS x")).rows[0].x;
+ assert.equal(noProd,null);
+});

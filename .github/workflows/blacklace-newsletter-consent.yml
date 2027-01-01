@@ -5,7 +5,7 @@ on:
       - 'publisher-worker/src/blacklace-newsletter*.ts'
       - 'publisher-worker/src/worker.ts'
       - 'publisher-worker/src/__tests__/blacklace-newsletter*.test.mts'
-      - 'publisher-worker/migrations/blacklace-newsletter-v1.sql'
+      - 'publisher-worker/migrations/blacklace-newsletter*.sql'
       - '.github/workflows/blacklace-newsletter-consent.yml'
 permissions:
   contents: read
