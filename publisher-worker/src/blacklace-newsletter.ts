@@ -19,7 +19,12 @@ export type NewsletterStore={
  isConfirmed(id:string):Promise<boolean>;
  finishIssue(id:string,issueId:string,receipt:string|null):Promise<void>;
 };
-export type NewsletterSender=(mail:{recipientEmail:string;subject:string;body:string;isHtml?:true})=>Promise<string|null>;
+export type NewsletterMail={recipientEmail:string;subject:string;body:string;isHtml?:true};
+export type NewsletterSender=(mail:NewsletterMail)=>Promise<string|null>;
+/** Exact existing Gmail Composio transport, HTML only when the server-rendered edition asks for it. */
+export function newsletterGmailArguments(mail:NewsletterMail){
+ return {user_id:"me",recipient_email:mail.recipientEmail,subject:mail.subject,body:mail.body,is_html:mail.isHtml===true,...(mail.isHtml===true?{include_signature:false}:{})};
+}
 export type NewsletterFlags={manage?:string;accepting?:string;delivery?:string;approvedIssue?:string;ownerTest?:string};
 export type NewsletterHttpStatus=200|202|400|403|404|409|429|502|503;
 export type Result={status:string;http:NewsletterHttpStatus;consentVersion?:string};
